@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore two camera-driven TouchDesigner works by Ziyang Zhang and see how they were made.">
+  <title>张子阳 · TouchDesigner 交互作品</title>
+  <link rel="stylesheet" href="experience.css?v=9">
+  <script defer src="media-player.js?v=1"></script>
+  <script type="module" src="experience.js?v=12"></script>
+</head>
+<body>
+  <a class="skip" href="#experience" data-en="Skip to the experience">跳到在线体验</a>
+  <header class="masthead">
+    <a class="wordmark" href="#" data-en="Ziyang Zhang">张子阳</a>
+    <nav aria-label="导航" data-label-en="Navigation">
+      <a href="#experience" data-en="Experience">在线体验</a>
+      <a href="#process" data-en="Making of">制作过程</a>
+      <button type="button" id="language" aria-label="Switch to English">EN</button>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap introduction" id="experience">
+      <p class="eyebrow">TOUCHDESIGNER</p>
+      <h1 data-en="Two interactive works">两件交互作品</h1>
+      <p class="intro-text" data-en="Turn and scatter objects from the British women’s suffrage campaign, or move your hands to change the colour of Body Wake. Both web versions can use the same camera.">用手势转动、打散英国妇女参政运动留下的物件，也可以动动双手，看看《身体的余波》如何变色。两件作品可以共用一个摄像头。</p>
+      <div class="camera-bar">
+        <button type="button" class="primary" id="camera">开启摄像头</button>
+        <button type="button" id="swap" aria-pressed="false" hidden data-en="Swap hands">交换左右手</button>
+        <p id="camera-status" role="status" data-en="Camera images stay on your device. You can also try both works with the controls below.">摄像头画面只在你的设备上处理。也可以直接使用下方的按钮体验。</p>
+      </div>
+      <p class="display-mode" id="display-mode" hidden data-en="Basic graphics mode. Camera and on-screen controls are available, with a simpler image.">当前使用基础画面模式。可以继续使用摄像头和按钮，画面效果会简化。</p>
+      <nav class="experience-jump" aria-label="作品" data-label-en="Works">
+        <a href="#ballot" data-en="Please Approach, to Awaken">请靠近·以唤醒</a>
+        <a href="#wake" data-en="Body Wake">身体的余波</a>
+      </nav>
+    </section>
+    <div class="wrap works">
+      <article class="work" id="ballot">
+        <header class="work-heading">
+          <p class="eyebrow" data-en="Gesture-controlled installation">手势交互装置</p>
+          <h2 data-en="Please Approach, to Awaken">请靠近·以唤醒</h2>
+        </header>
+        <div class="stage ballot-stage" id="ballot-stage" tabindex="0" aria-labelledby="object-title" aria-describedby="ballot-rotate">
+          <canvas id="ballot-canvas" width="960" height="540" aria-hidden="true"></canvas>
+          <canvas id="hand-outline" width="960" height="540" aria-hidden="true"></canvas>
+          <div class="ballot-label" id="object-label">
+            <img id="label-original" src="assets/label-1.webp" alt="" width="595" height="482">
+            <div class="label-english" lang="en">
+              <div class="object-date"></div><h3 class="object-name"></h3><p class="object-caption"></p>
+            </div>
+          </div>
+          <p id="ballot-status" class="stage-message" data-en="Loading particles…">正在加载粒子…</p>
+          <p id="detail-status" class="stage-message" role="status" hidden data-en="Loading the object close-up…">正在加载文物特写…</p>
+        </div>
+        <div class="work-content">
+          <div class="controls" role="group" aria-label="文物控制" data-label-en="Object controls">
+            <button id="previous" type="button" data-en="Previous">上一件</button>
+            <button id="next" type="button" data-en="Next object">下一件文物</button>
+            <button id="closeup" type="button" aria-pressed="false" data-en="Close-up">看特写</button>
+            <button id="scatter" type="button" aria-pressed="false" data-en="Scatter">散开粒子</button>
+            <button id="ballot-sound" type="button" aria-pressed="false" data-en="Sound">声音</button>
+          </div>
+          <div class="particle-range">
+            <label for="spread" data-en="Particle spread">扩散程度</label>
+            <input type="range" id="spread" min="0" max="100" value="35">
+          </div>
+          <div class="object-reading">
+            <h3 id="object-title" aria-live="polite">妇女参政运动旗帜横条胸针</h3>
+            <p id="object-note"></p>
+            <details class="object-source">
+              <summary data-en="Catalogue and model notes">馆藏资料与复原说明</summary>
+              <p id="object-facts"></p>
+              <p id="object-evidence"></p>
+              <div class="object-references">
+                <a id="object-catalogue" target="_blank" rel="noopener"></a>
+                <a id="object-related" target="_blank" rel="noopener" hidden></a>
+              </div>
+            </details>
+          </div>
+          <details open>
+            <summary data-en="How to interact">怎么玩</summary>
+            <dl>
+              <div>
+                <dt data-en="Rotate the model">模型旋转</dt>
+                <dd data-en="Turn your right hand and the model follows.">右手做出旋转动作，模型跟随旋转。</dd>
+              </div>
+              <div>
+                <dt data-en="Break apart and restore">模型破碎／恢复</dt>
+                <dd data-en="Pinch with your left hand to break the model apart. Release and pinch again to restore it.">左手双指捏合触发破碎。松开后再次捏合，模型恢复完整。</dd>
+              </div>
+              <div>
+                <dt data-en="Close-up">看特写</dt>
+                <dd data-en="Pinch with your right hand to look closer. Release and pinch again to return to the object label.">右手双指捏合看特写，松开后再捏一次，回到展品说明。</dd>
+              </div>
+              <div>
+                <dt data-en="Control particle spread">模型粒子扩散</dt>
+                <dd data-en="Raise your left palm to spread the particles. Lower it to bring them closer together.">抬高左手，粒子向外散开。放低左手，粒子向内收拢。</dd>
+              </div>
+              <div>
+                <dt data-en="Move to the next model">切换模型</dt>
+                <dd data-en="Make a fist once with your right hand to move to the next model.">右手握拳一次，切换到下一个模型。</dd>
+              </div>
+            </dl>
+            <p data-en="Show your right hand first. The original project assigns roles in detection order, so the hands can swap. Use Swap hands if that happens.">请先让右手入镜。原工程根据检测顺序分配功能，左右手有时会对调，遇到时可以点「交换左右手」。</p>
+            <p id="ballot-rotate" data-en="Drag the model to rotate it. With the image focused, you can also use the arrow keys.">拖动画面可以旋转文物。用键盘选中画面后，也可以用方向键旋转。</p>
+          </details>
+          <p class="exhibition-link"><a href="#ballot-exhibition" data-en="Exhibition label and photographs">看展签和展出照片</a></p>
+          <details class="approach" open>
+            <summary data-en="Proximity and the archive screen">距离交互 · 档案影像</summary>
+            <p data-en="At the exhibition, people stood within a metre of the sensor for three to five seconds. For the web version, turn on the camera, move closer and hold still to start the film and light the box. The camera estimates how close you are from the width of your shoulders in the frame.">展出时，走到传感器一米以内，停三到五秒就能触发。网页版先开摄像头，再靠近镜头停一会儿。网页按入镜的肩宽估算距离，触发灯箱和档案影像。</p>
+            <div class="approach-light" id="approach-light">
+              <span aria-hidden="true" class="approach-lamp"></span>
+              <p id="approach-status" data-en="Enable the camera to try proximity.">开启摄像头后可体验距离触发。</p>
+            </div>
+            <video id="approach-video" controls playsinline preload="none" muted loop src="assets/suffrage-marches.mp4" poster="assets/suffrage-marches.webp" aria-label="展览左侧屏幕的档案影像" data-label-en="Archival film from the left exhibition screen"></video>
+            <div class="controls approach-controls">
+              <button id="approach-try" type="button" aria-pressed="false" data-en="Simulate approaching">模拟靠近</button>
+              <button id="approach-audio" type="button" aria-pressed="false" data-en="Archive sound">档案影像声音</button>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="work" id="wake">
+        <header class="work-heading">
+          <p class="eyebrow">Field Collective</p>
+          <h2 data-en="Body Wake">身体的余波</h2>
+        </header>
+        <div class="stage wake-stage" id="wake-stage" aria-labelledby="wake-visual">
+          <canvas id="wake-canvas" width="720" height="405" aria-hidden="true"></canvas>
+          <div class="wake-preview">
+            <video id="wake-preview" muted playsinline preload="none" poster="assets/wake-preview.webp" src="assets/wake-preview.mp4" aria-hidden="true" disablepictureinpicture></video>
+            <span class="wake-preview-label" data-en="Recording preview">原作影像预览</span>
+          </div>
+          <p id="wake-visual" class="sr-only" data-en="The outlines shift from blue to orange as the hands move faster, then fade.">手移动得越快，轮廓越偏橙。停下来后，轮廓逐渐淡去。</p>
+          <p id="wake-fallback" class="stage-message" hidden data-en="Live graphics are unavailable on this device. The original recording is below.">这台设备无法显示实时画面，可以观看下方的原作录像。</p>
+        </div>
+        <div class="work-content">
+          <div class="controls">
+            <button type="button" id="move" aria-pressed="false" data-en="Simulate movement">模拟动作</button>
+            <button type="button" id="refill" aria-pressed="false" data-en="Open arms and hold">模拟张开双臂</button>
+            <button type="button" id="wake-sound" aria-pressed="false" data-en="Sound">声音</button>
+          </div>
+          <div class="readings">
+            <label><span data-en="Water">水量</span><meter id="water" min="0" max="1" value="1"></meter><span id="water-value" aria-hidden="true">100%</span></label>
+            <label><span data-en="Power">电量</span><meter id="power" min="0" max="1" value="1"></meter><span id="power-value" aria-hidden="true">100%</span></label>
+            <p><span data-en="Signal">信号</span><span id="signal">已连上</span></p>
+          </div>
+          <details open>
+            <summary data-en="How to interact">怎么玩</summary>
+            <p data-en="Step back until both shoulders and wrists are in frame. Move your hands slowly, then faster. The blue outlines turn orange as you speed up. Movement uses water and power. Hold both arms out to refill the water. When you slow down, the battery starts to recover. The signal changes on its own.">往后站，让肩膀和手腕都入镜。先慢慢动手，再加快一点。手移动得越快，蓝色轮廓就越偏橙。动作会消耗水和电。把双臂向两侧张开，保持一会儿就能补水。动作慢下来，电量会逐渐回升。信号会自行变化。</p>
+            <p data-en="On boats along London’s canals, the size of the water tank and the charge left in the battery shape what you can do that day. I used two gauges to bring those limits into the piece. When you stop moving, the lines you made take a few seconds to fade.">在伦敦运河做船居调研时，我留意到船上洗漱、做饭都要看还剩多少水和电。我把这两项储量放到画面下方。手停下来以后，刚才划出的轮廓还会留几秒。</p>
+          </details>
+        </div>
+      </article>
+    </div>
+    <section class="wrap process" id="process">
+      <header>
+        <h2 data-en="Making of">制作过程</h2>
+        <p data-en="Original TouchDesigner project screenshots, exhibition photos and stills from the two recordings.">两件作品的原工程截图、现场照片和录像截图。</p>
+      </header>
+      <section class="process-work" aria-labelledby="ballot-process">
+        <div class="process-heading">
+          <h3 id="ballot-process" data-en="Please Approach, to Awaken">请靠近·以唤醒</h3>
+          <a href="#ballot-exhibition" data-en="Exhibition label and photographs">展签与现场照片</a>
+        </div>
+        <video class="reference" controls playsinline preload="none" poster="assets/td-badges-still.webp" src="assets/td-badges.mp4" aria-label="《请靠近·以唤醒》原始展示录像" data-label-en="Original recording of Please Approach, to Awaken"></video>
+        <p data-en="As the four objects turn into view, the right-hand label gives their names and dates. In close-up, you can see the particles that make up the penny and the brooches.">录像里，四件文物依次转到眼前，右侧标着名称和年代。切到特写，便士和胸针表面的粒子看得更清楚。</p>
+        <div class="gallery" id="ballot-gallery"></div>
+        <section class="exhibit-archive" id="ballot-exhibition" aria-labelledby="exhibit-title">
+          <h4 id="exhibit-title" data-en="Exhibition label and photographs">展签与现场照片</h4>
+          <div class="exhibit-label">
+            <a href="assets/process/exhibition-label.pdf" target="_blank" rel="noopener">
+              <img src="assets/process/exhibition-label-preview.webp" alt="" width="1172" height="1800" loading="lazy" decoding="async">
+              <span data-en="Open the original bilingual label (PDF)">打开原版双语展签（PDF）</span>
+            </a>
+            <div class="exhibit-copy">
+              <h5 data-en="Please Approach, to Awaken">请靠近·以唤醒</h5>
+              <p class="source" data-en="Ziyang Zhang · Mixed media">张子阳 · 综合材料</p>
+              <p data-en="The left screen played archival footage about the British women’s suffrage campaign. On the right, visitors could use their hands to turn objects such as the Holloway Prison brooch. As they approached, the light box turned purple, white and green.">左屏播放英国妇女参政运动的档案影像，右屏用手势转动霍洛威监狱胸针等物件。观众走近时，灯箱亮起紫、白、绿三色。</p>
+            </div>
+          </div>
+          <div class="gallery" id="exhibition-gallery"></div>
+          <details class="exhibit-films">
+            <summary data-en="Watch the two films from the left-hand screen">看左屏播放的两段原始影像</summary>
+            <div>
+              <figure>
+                <video controls playsinline preload="none" poster="assets/suffrage-historical-context.webp" src="assets/suffrage-historical-context.mp4" aria-labelledby="exhibit-history"></video>
+                <figcaption id="exhibit-history" data-en="The campaign for women’s voting rights · 4:11">英国妇女争取选举权的历史 · 4 分 11 秒</figcaption>
+              </figure>
+              <figure>
+                <video controls playsinline preload="none" poster="assets/suffrage-marches.webp" src="assets/suffrage-marches.mp4" aria-labelledby="exhibit-marches"></video>
+                <figcaption id="exhibit-marches" data-en="Archival photographs of marches and gatherings · 2:27">游行和集会的档案照片 · 2 分 27 秒</figcaption>
+              </figure>
+            </div>
+          </details>
+        </section>
+      </section>
+      <section class="process-work" aria-labelledby="wake-process">
+        <div class="process-heading">
+          <h3 id="wake-process" data-en="Body Wake">身体的余波</h3>
+        </div>
+        <video class="reference" controls playsinline preload="none" poster="assets/td-motion.webp" src="assets/td-motion.mp4" aria-label="《身体的余波》原始展示录像" data-label-en="Original recording of Body Wake"></video>
+        <p data-en="Blue outlines drift across the dark screen. When the lines turn orange, their edges begin to ripple. As the picture dims, you can still see a few outlines.">蓝色轮廓在黑色画面里缓缓移动。转成橙色时，线条边缘荡开波纹。画面暗下来以后，还能看到几道残影。</p>
+        <div class="gallery" id="wake-gallery"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><span data-en="Works by Ziyang Zhang">作品与制作 · 张子阳</span><a href="#experience" data-en="Back to the experience">回到体验</a></footer>
+  <dialog class="viewer" id="viewer">
+    <button type="button" id="viewer-close" aria-label="关闭">×</button>
+    <figure><img id="viewer-image" alt=""><figcaption id="viewer-caption"></figcaption></figure>
+    <div class="viewer-controls">
+      <button type="button" id="viewer-previous" data-en="Previous image">上一张</button>
+      <span id="viewer-count" aria-live="polite"></span>
+      <button type="button" id="viewer-next" data-en="Next image">下一张</button>
+      <a id="viewer-open" target="_blank" rel="noopener" data-en="Open full-size image">打开原尺寸图片</a>
+    </div>
+  </dialog>
+</body>
+</html>

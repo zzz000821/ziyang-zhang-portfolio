@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191622">
+  <meta name="description" content="Ziyang Zhang’s portfolio of interaction design, sound and TouchDesigner projects.">
+  <title>Ziyang Zhang | Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="td-live.css?v=15">
+  <link rel="stylesheet" href="motion.css?v=3">
+  <script defer src="media-archive.js?v=9"></script>
+  <script defer src="game-photo-galleries.js?v=13"></script>
+  <script defer src="media-player.js?v=1"></script>
+  <script defer src="site-motion.js?v=3"></script>
+  <script defer src="site.js?v=25"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="id" href="#main"><span class="id-symbol" aria-hidden="true">Z</span><span data-en="Ziyang Zhang" data-zh="张子阳">Ziyang Zhang</span></a>
+      <nav class="primary-nav" aria-label="Site navigation">
+        <a href="#projects" data-en="Work" data-zh="作品">Work</a>
+        <a href="#td-interactions" data-en="TD Interactions" data-zh="TD 交互体验">TD Interactions</a>
+        <a href="#profile" data-en="About" data-zh="关于">About</a>
+        <a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
+      </nav>
+      <button id="language" type="button" aria-label="Switch to Chinese">中文</button>
+    </div>
+    <div class="chapters" id="chapters" hidden>
+      <nav class="wrap chapter-list" aria-label="Work sections"></nav>
+    </div>
+    <span class="reading-progress" aria-hidden="true"></span>
+  </header>
+  <canvas class="home-motion-echo" aria-hidden="true"></canvas>
+  <main id="main">
+    <section class="masthead" id="work" aria-labelledby="hero-title" data-view="home">
+      <div class="wrap masthead-inner">
+        <header class="masthead-copy">
+          <p class="masthead-discipline" data-en="Information Experience Design" data-zh="信息体验设计">Information Experience Design</p>
+          <h1 id="hero-title" data-en="Ziyang Zhang" data-zh="张子阳">Ziyang Zhang</h1>
+          <a class="masthead-action" href="#projects" data-en="Browse work" data-zh="浏览作品">Browse work</a>
+        </header>
+        <div class="masthead-art" aria-hidden="true">
+          <canvas id="masthead-canvas" width="780" height="520"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <nav class="work wrap" id="projects" aria-labelledby="work-title" data-view="home">
+      <h2 id="work-title" data-en="Browse work" data-zh="浏览作品">Browse work</h2>
+      <div class="work-index">
+        <a href="#touchdesigner"><div class="work-cover"><img src="assets/td-top-frame-2.webp" alt="" loading="lazy" decoding="async"></div><span data-en="TouchDesigner" data-zh="TD 作品">TouchDesigner</span></a>
+        <a href="#td-interactions"><div class="work-cover"><img src="assets/td-badges-still.webp" alt="" loading="lazy" decoding="async"></div><span data-en="TD Interactions" data-zh="TD 交互体验">TD Interactions</span></a>
+        <a href="#sound"><div class="work-cover"><img src="assets/fc-sound-study-waveform.webp" alt="" loading="lazy" decoding="async"></div><span data-en="Sound" data-zh="声音作品">Sound</span></a>
+        <a href="#installation"><div class="work-cover"><img src="assets/database-chair.webp" alt="" loading="lazy" decoding="async"></div><span data-en="Installations" data-zh="装置作品">Installations</span></a>
+        <a href="#games"><div class="work-cover"><img src="assets/unity-room.webp" alt="" loading="lazy" decoding="async"></div><span data-en="Games" data-zh="游戏作品">Games</span></a>
+        <a href="#collaborations"><div class="work-cover"><img src="assets/across/wall-1-thumb.webp" alt="" loading="lazy" decoding="async"></div><span data-en="Collaborations" data-zh="合作作品">Collaborations</span></a>
+      </div>
+    </nav>
+
+    <section class="hero wrap" id="home-about" aria-labelledby="home-about-title" data-view="home">
+      <header class="hero-intro">
+        <h2 id="home-about-title" data-en="Hi, I’m Ziyang Zhang." data-zh="你好，我是张子阳。">Hi, I’m Ziyang Zhang.</h2>
+      </header>
+      <div class="hero-portraits">
+        <div class="hero-portrait hero-portrait-lead" data-portrait-large="portrait-cover-large.webp">
+          <img src="assets/portrait-cover-large.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+        </div>
+        <div class="hero-portrait-controls" hidden>
+          <button type="button" data-portrait-step="-1" data-en="Previous" data-zh="上一张">Previous</button>
+          <span class="hero-portrait-count" aria-live="polite"></span>
+          <button type="button" data-portrait-step="1" data-en="Next" data-zh="下一张">Next</button>
+        </div>
+        <div class="hero-portrait-strip">
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-entry-large.webp">
+            <img src="assets/portrait-entry-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-night-large.webp">
+            <img src="assets/portrait-night-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-detail-large.webp">
+            <img src="assets/portrait-detail-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-lantern-large.webp">
+            <img src="assets/portrait-lantern-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-hood-large.webp">
+            <img src="assets/portrait-hood-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-hands-large.webp">
+            <img src="assets/portrait-hands-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-timber-large.webp">
+            <img src="assets/portrait-timber-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-gold-large.webp">
+            <img src="assets/portrait-gold-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-red-large.webp">
+            <img src="assets/portrait-red-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+          <button class="hero-portrait" type="button" data-gallery-image="portrait-blue-large.webp">
+            <img src="assets/portrait-blue-thumb.webp" alt="" width="200" height="300" loading="lazy" decoding="async">
+            <span class="sr-only portrait-label" data-en="Open photograph" data-zh="打开照片">Open photograph</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap section-return" data-view="inner" hidden>
+      <a href="#main" data-en="Back to home" data-zh="返回首页">Back to home</a>
+    </div>
+
+    <section class="wrap td-interactions" id="td-interactions" data-view="td-interactions" aria-labelledby="td-interactions-title" hidden>
+      <header class="route-heading td-interactions-header">
+        <h2 id="td-interactions-title" data-en="TD Interactions" data-zh="TD 交互体验">TD Interactions</h2>
+        <p data-en="In Please Approach, to Awaken, your hands turn and scatter objects from the British women’s suffrage campaign. In Body Wake, how you move changes the colour of the outlines and the water and power gauges. Both works run in this browser, with one camera or with the on-screen controls." data-zh="《请靠近·以唤醒》用手势转动、打散英国妇女参政运动留下的物件。《身体的余波》读取你的动作，改变画面的颜色和水电读数。两件作品都能直接在网页里打开，可以共用一个摄像头，也可以用屏幕上的按钮操作。">In Please Approach, to Awaken, your hands turn and scatter objects from the British women’s suffrage campaign. In Body Wake, how you move changes the colour of the outlines and the water and power gauges. Both works run in this browser, with one camera or with the on-screen controls.</p>
+        <a href="td/index.html" target="_blank" rel="noopener" data-en="Open the public link" data-zh="打开免登录分享链接">Open the public link</a>
+      </header>
+      <iframe id="td-interaction-frame" data-source="td/index.html?embed=1" title="TouchDesigner interactive works" allow="camera; fullscreen"></iframe>
+    </section>
+
+    <section id="touchdesigner" aria-labelledby="td-title" data-view="touchdesigner" hidden>
+      <header class="wrap category-heading route-heading">
+        <h2 id="td-title" data-en="TouchDesigner" data-zh="TD 作品">TouchDesigner</h2>
+        <div class="case-jump">
+          <a href="#td-interactions" data-en="Try both works live" data-zh="在线体验">Try both works live</a>
+          <a href="#td-exhibition" data-en="Exhibition photos" data-zh="展出现场">Exhibition photos</a>
+          <a href="#awake-figma" data-en="Figma prototype" data-zh="Figma 原型">Figma prototype</a>
+          <a href="#td-studies" data-en="More TD work" data-zh="更多 TD 作品">More TD work</a>
+        </div>
+      </header>
+
+    <section class="wrap td-exhibition" id="td-exhibition" aria-labelledby="td-exhibition-title" data-image-gallery>
+      <header class="td-live-heading">
+        <h3 id="td-exhibition-title" data-en="Please Approach, to Awaken at the exhibition" data-zh="《请靠近·以唤醒》展出现场">Please Approach, to Awaken at the exhibition</h3>
+        <p data-en="The installation pairs two screens with a light box. The left screen shows archival material, while the right lets visitors turn an object made of particles and read its label. The physical installation used a distance sensor. When someone stayed within a metre for three to five seconds, the imagery changed and the light box lit up in purple, white and green." data-zh="现场由两块屏幕和一个灯箱组成。左屏播放史料，右屏可以转动粒子模型，也能读到展品说明。装置用了距离传感器，观众进入一米以内并停留三到五秒，影像和灯箱就会响应，灯箱亮起紫、白、绿三色。">The installation pairs two screens with a light box. The left screen shows archival material, while the right lets visitors turn an object made of particles and read its label. The physical installation used a distance sensor. When someone stayed within a metre for three to five seconds, the imagery changed and the light box lit up in purple, white and green.</p>
+        <a href="assets/td-live/exhibition-label.pdf" target="_blank" rel="noopener noreferrer" data-en="Open the original exhibition label (PDF)" data-zh="查看原版展签（PDF）">Open the original exhibition label (PDF)</a>
+      </header>
+      <section class="td-exhibition-films" aria-labelledby="td-archive-film-title">
+        <h4 id="td-archive-film-title" data-en="Films from the left-hand screen" data-zh="现场左侧屏幕播放的影像">Films from the left-hand screen</h4>
+        <p data-en="The installation’s left-hand screen played two films about the British women’s suffrage movement." data-zh="展览现场，左边的电视播放了两段关于英国妇女争取选举权的影像。">The installation’s left-hand screen played two films about the British women’s suffrage movement.</p>
+        <div class="study-grid">
+          <article>
+            <video controls playsinline preload="none" poster="assets/td-live/suffrage-historical-context.webp" aria-labelledby="td-archive-context">
+              <source src="assets/td-live/suffrage-historical-context.mp4" type="video/mp4">
+            </video>
+            <h5 id="td-archive-context" data-en="Who had the right to vote?" data-zh="谁有权投票？">Who had the right to vote?</h5>
+            <p class="study-caption" data-en="The film opens with the 1832 Reform Act and traces the context of the campaign for women’s voting rights. · 4:11" data-zh="从 1832 年《改革法案》讲起，梳理英国女性争取投票权的历史背景。 · 4 分 11 秒">The film opens with the 1832 Reform Act and traces the context of the campaign for women’s voting rights. · 4:11</p>
+          </article>
+          <article>
+            <video controls playsinline preload="none" poster="assets/td-live/suffrage-marches.webp" aria-labelledby="td-archive-marches">
+              <source src="assets/td-live/suffrage-marches.mp4" type="video/mp4">
+            </video>
+            <h5 id="td-archive-marches" data-en="Suffrage marches in archival photographs" data-zh="档案照片中的妇女参政游行">Suffrage marches in archival photographs</h5>
+            <p class="study-caption" data-en="Archival photographs show suffrage campaigners marching and gathering in public, including at Hyde Park in 1908. · 2:27" data-zh="从档案照片看英国妇女参政运动的集会与游行，包括 1908 年在海德公园的集会。 · 2 分 27 秒">Archival photographs show suffrage campaigners marching and gathering in public, including at Hyde Park in 1908. · 2:27</p>
+          </article>
+        </div>
+      </section>
+      <div class="case-stills td-gallery">
+              <button type="button" data-gallery-image="td-live/exhibition.webp">
+                <img src="assets/td-live/exhibition.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The two screens, light box and gesture guide as exhibited" data-zh="展出时的双屏、灯箱和手势说明">The two screens, light box and gesture guide as exhibited</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-01.webp">
+                <img src="assets/td-live/exhibition-01.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="A wide view of the exhibition setup" data-zh="双屏、灯箱和操作台的全景">A wide view of the exhibition setup</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-02.webp">
+                <img src="assets/td-live/exhibition-02.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="Archive postcards on the left and particles on the right" data-zh="左屏播放档案明信片，右屏是粒子画面">Archive postcards on the left and particles on the right</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-03.webp">
+                <img src="assets/td-live/exhibition-03.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The petition and a particle model across the two screens" data-zh="两块屏幕分开展示请愿史料和粒子模型">The petition and a particle model across the two screens</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-04.webp">
+                <img src="assets/td-live/exhibition-04.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The distance sensor above the purple-lit box" data-zh="紫光亮起时，灯箱上方的距离传感器">The distance sensor above the purple-lit box</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-05.webp">
+                <img src="assets/td-live/exhibition-05.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The box lit green beside the gesture guide" data-zh="操作说明旁亮起的绿光">The box lit green beside the gesture guide</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-06.webp">
+                <img src="assets/td-live/exhibition-06.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The box under white light" data-zh="灯箱切到白光">The box under white light</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-07.webp">
+                <img src="assets/td-live/exhibition-07.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The exhibition label on the light box" data-zh="贴在灯箱上的双语展签">The exhibition label on the light box</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-08.webp">
+                <img src="assets/td-live/exhibition-08.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The original instructions for gestures and distance" data-zh="现场的手势与距离操作说明">The original instructions for gestures and distance</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-09.webp">
+                <img src="assets/td-live/exhibition-09.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The flag brooch on the interactive screen" data-zh="右屏上的妇女参政运动旗帜横条胸针">The flag brooch on the interactive screen</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-10.webp">
+                <img src="assets/td-live/exhibition-10.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The Holloway brooch and its description" data-zh="霍洛威监狱胸针及其说明">The Holloway brooch and its description</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-11.webp">
+                <img src="assets/td-live/exhibition-11.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The Holloway brooch after a rotation" data-zh="旋转后看到的霍洛威监狱胸针">The Holloway brooch after a rotation</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-12.webp">
+                <img src="assets/td-live/exhibition-12.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The 1832 petition in the archive film" data-zh="档案影像中出现的 1832 年请愿材料">The 1832 petition in the archive film</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-13.webp">
+                <img src="assets/td-live/exhibition-13.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="A group portrait in the archive film" data-zh="档案屏上播放的参政运动集体影像">A group portrait in the archive film</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-14.webp">
+                <img src="assets/td-live/exhibition-14.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The same group portrait during a colour shift" data-zh="同一张历史合影在色彩变化中的一帧">The same group portrait during a colour shift</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-15.webp">
+                <img src="assets/td-live/exhibition-15.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="Reading the distance sensor during installation" data-zh="布展时在电脑上查看距离传感器的读数">Reading the distance sensor during installation</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-16.webp">
+                <img src="assets/td-live/exhibition-16.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="The particle cloud on screen during setup" data-zh="布展调试时，电脑里正在散开的粒子">The particle cloud on screen during setup</span>
+              </button>
+              <button type="button" data-gallery-image="td-live/exhibition-17.webp">
+                <img src="assets/td-live/exhibition-17.webp" alt="" loading="lazy" decoding="async">
+                <span data-en="Checking the particle image in the TouchDesigner editor" data-zh="在 TouchDesigner 编辑器中检查粒子画面">Checking the particle image in the TouchDesigner editor</span>
+              </button>
+      </div>
+    </section>
+
+    <article class="awake" id="awake" aria-labelledby="awake-title">
+      <div class="wrap awake-inner" data-image-gallery>
+        <div class="awake-head">
+          <div>
+            <p class="label">RCA · FIELD COLLECTIVE</p>
+            <h3 id="awake-title">Are You Awake?</h3>
+          </div>
+          <p data-en="Are You Awake? is a split-screen short film. One side begins at 1 a.m. in London, the other at 9 a.m. in China. A call can interrupt one person’s day while the other is asleep or busy. As the two rooms share the frame, the soundtrack follows what’s happening in each place." data-zh="《Are You Awake?》是一部用分屏画面讲故事的短片。一侧从伦敦凌晨一点开始，另一侧是中国早上九点。一个人打电话时，另一方可能还在睡觉，也可能已经在忙。两个房间并排出现，观众能同时听到两地正在发生什么。">Are You Awake? is a split-screen short film. One side begins at 1 a.m. in London, the other at 9 a.m. in China. A call can interrupt one person’s day while the other is asleep or busy. As the two rooms share the frame, the soundtrack follows what’s happening in each place.</p>
+        </div>
+        <video controls playsinline preload="none" poster="assets/fc-video-poster.webp" aria-labelledby="awake-title">
+          <source src="assets/are-you-awake.mp4" type="video/mp4">
+        </video>
+        <p class="video-note" data-en="The film · 4:17" data-zh="完整短片 · 4 分 17 秒">The film · 4:17</p>
+        <div class="awake-facts">
+          <section><h3 data-en="What I did" data-zh="我做了什么">What I did</h3><p data-en="I built a phone interface in Figma so viewers could open messages and compare the two rooms on one timeline. I edited and mixed the environmental sounds, calls and hospital sequence in Cubase, then made the split-screen visuals in TouchDesigner. My partner helped film some of the everyday footage." data-zh="我先在 Figma 里做了一个手机界面，观众可以打开消息，在时间轴上对照两间房。接着用 Cubase 剪辑和混合环境声、通话与医院段落，再用 TouchDesigner 做并排画面。伴侣帮我拍了一部分日常影像。">I built a phone interface in Figma so viewers could open messages and compare the two rooms on one timeline. I edited and mixed the environmental sounds, calls and hospital sequence in Cubase, then made the split-screen visuals in TouchDesigner. My partner helped film some of the everyday footage.</p></section>
+          <section><h3 data-en="How the pictures move" data-zh="画面怎么动">How the pictures move</h3><p data-en="I assigned different sounds to specific parts of the frame. A ring makes the phone flash, running water sets off ripples, and the hospital monitor’s beeps change the size and brightness of its graphic. When several sounds overlap, you can see which part of the picture is responding." data-zh="我把几种声音分给屏幕上不同的画面。电话响时手机闪动，水声出现时水面起涟漪，监护仪的提示音会改变设备图形的大小和亮度。两边的声音叠在一起时，看哪一处在动，就能知道这次响声跟哪个画面有关。">I assigned different sounds to specific parts of the frame. A ring makes the phone flash, running water sets off ripples, and the hospital monitor’s beeps change the size and brightness of its graphic. When several sounds overlap, you can see which part of the picture is responding.</p></section>
+        </div>
+        <div class="sound">
+          <div><strong data-en="Listen to the film’s audio" data-zh="单独听影片的声音">Listen to the film’s audio</strong><p data-en="Rain, cooking, phone calls and hospital sounds" data-zh="雨声、做饭声、电话铃声和医院里的声音">Rain, cooking, phone calls and hospital sounds</p></div>
+          <audio controls preload="none" src="assets/awake-mix.mp3" aria-label="Are You Awake? soundtrack"></audio>
+        </div>
+        <section class="case-media fc-prototype" id="awake-figma" aria-labelledby="fc-figma-title">
+          <h3 id="fc-figma-title" data-en="The Figma prototype" data-zh="Figma 交互原型">The Figma prototype</h3>
+          <p data-en="The first screen shows a text message: ‘Are you awake?’ Tap it to open the conversation and see the two rooms side by side. The timeline marks the two parts of the day when both people are awake." data-zh="原型打开是一条锁屏消息「你醒着吗？」。点进去能看到聊天记录和并排的两个房间。时间轴上标了两段两个人都醒着的时间。">The first screen shows a text message: ‘Are you awake?’ Tap it to open the conversation and see the two rooms side by side. The timeline marks the two parts of the day when both people are awake.</p>
+          <div class="prototype-links">
+            <a href="https://www.figma.com/proto/qimGx6EgDIg3kFJWxehUAO/ARE-YOU-AWAKE-%E2%80%94-Two-Rooms--Eight-Hours-Apart?node-id=3-41&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=3%3A41" target="_blank" rel="noopener noreferrer" data-en="Try the prototype" data-zh="试玩原型">Try the prototype</a>
+            <a href="https://www.figma.com/design/qimGx6EgDIg3kFJWxehUAO/ARE-YOU-AWAKE-%E2%80%94-Two-Rooms--Eight-Hours-Apart?node-id=0-1" target="_blank" rel="noopener noreferrer" data-en="View the design file" data-zh="查看设计稿">View the design file</a>
+          </div>
+          <div class="case-stills prototype-stills">
+            <button type="button" data-gallery-image="fc-figma-lock.png"><img src="assets/fc-figma-lock.png" alt="" width="393" height="852" loading="lazy"><span data-en="The message that opens the prototype" data-zh="从锁屏那条「你醒着吗？」进入原型">The message that opens the prototype</span></button>
+            <button type="button" data-gallery-image="fc-figma-rooms.png"><img src="assets/fc-figma-rooms.png" alt="" width="393" height="852" loading="lazy"><span data-en="Both rooms on the same screen" data-zh="在同一屏看见隔着八小时的两个房间">Both rooms on the same screen</span></button>
+            <button type="button" data-gallery-image="fc-figma-delay.png"><img src="assets/fc-figma-delay.png" alt="" width="393" height="852" loading="lazy"><span data-en="The brief windows when both people are awake" data-zh="两个人同时醒着的那两段时间">The brief windows when both people are awake</span></button>
+          </div>
+        </section>
+        <section class="case-media fc-media" aria-labelledby="fc-images-title">
+          <h3 id="fc-images-title" data-en="How I made it" data-zh="制作过程">How I made it</h3>
+          <div class="fc-process-group">
+            <h4 data-en="Cubase · Sound editing and mixing" data-zh="Cubase 声音剪辑与混音">Cubase · Sound editing and mixing</h4>
+            <div class="case-stills" id="fc-cubase-stills"></div>
+          </div>
+          <div class="fc-process-group">
+            <h4 data-en="TouchDesigner · Sound and picture" data-zh="TouchDesigner 音画制作">TouchDesigner · Sound and picture</h4>
+            <div class="case-stills" id="fc-td-stills"></div>
+          </div>
+          <div class="fc-process-group">
+            <h4 data-en="Film stills and workstation" data-zh="短片画面与制作工作台">Film stills and workstation</h4>
+            <div class="case-stills" id="fc-film-stills"></div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <section class="studies wrap" id="td-studies" aria-labelledby="td-studies-title">
+      <div class="category-heading">
+        <h3 id="td-studies-title" data-en="More work in TouchDesigner" data-zh="更多 TD 作品">More work in TouchDesigner</h3>
+      </div>
+      <p class="work-section-intro" data-en="TouchDesigner is software for building images that change in real time. I used it for 3D animation and to make images respond to sound, hand gestures and body movement." data-zh="TouchDesigner 是做实时影像的软件。这组作品有用它制作的三维动画，也有会随声音、手势或身体动作变化的影像装置。">TouchDesigner is software for building images that change in real time. I used it for 3D animation and to make images respond to sound, hand gestures and body movement.</p>
+      <div class="study-grid">
+        <article>
+          <video controls playsinline preload="none" poster="assets/td-instancing.webp" aria-labelledby="td-cubes-title">
+            <source src="assets/td-instancing.mp4" type="video/mp4">
+          </video>
+          <h4 id="td-cubes-title" data-en="A Grid Comes Apart" data-zh="方阵松动">A Grid Comes Apart</h4>
+          <p class="study-caption" data-en="I built a three-dimensional grid from a single cube. TouchDesigner repeats the cube at set positions, and each copy can turn or stretch independently. A changing pattern drives the scale, so even neighbouring cubes move differently." data-zh="我用同一个方块模型在空间里排出几层，再分别控制每块的朝向和大小。我用不断变化的图像控制方块的尺寸，位置相邻的方块也会各自伸缩。">I built a three-dimensional grid from a single cube. TouchDesigner repeats the cube at set positions, and each copy can turn or stretch independently. A changing pattern drives the scale, so even neighbouring cubes move differently.</p>
+          <p class="study-caption" data-en="From the front, the lit faces almost join up. As the blocks turn, gaps open between the rows and the layers behind them come into view." data-zh="正面看过去，几列方块的亮面几乎连成一片。再转过去一点，间隙打开，才能从前排看到后面的几层。">From the front, the lit faces almost join up. As the blocks turn, gaps open between the rows and the layers behind them come into view.</p>
+          <p class="study-meta" data-en="0:27 · Silent" data-zh="27 秒 · 无声">0:27 · Silent</p>
+          <div class="case-stills study-stills" id="study-instancing-stills" data-image-gallery></div>
+        </article>
+        <article>
+          <video controls playsinline preload="none" poster="assets/td-motion.webp" aria-labelledby="td-motion-title">
+            <source src="assets/td-motion.mp4" type="video/mp4">
+          </video>
+          <h4 id="td-motion-title" data-en="Body Wake" data-zh="身体的余波">Body Wake</h4>
+          <p class="study-caption" data-en="On London’s canals, I noticed how often life aboard a boat depends on what is left in the water tank and battery. I built two simulated gauges into a camera-based installation so visitors could see those reserves change as they moved." data-zh="在伦敦运河做船居调研时，我留意到船上的水箱和电池都有容量限制，洗漱、做饭都要看还剩多少。我把水量和电量做成两个读数，让观众站到镜头前，用动作改变它们。">On London’s canals, I noticed how often life aboard a boat depends on what is left in the water tank and battery. I built two simulated gauges into a camera-based installation so visitors could see those reserves change as they moved.</p>
+          <p class="study-caption" data-en="The camera tracks shoulders and wrists. In the web version, the faster the hands move, the more orange the outlines become. Movement uses water and power. Holding both arms out refills the water. When you stop, the outlines take time to fade." data-zh="摄像头读取肩膀和手腕的位置。网页版里，手移动得慢，线条偏蓝。手移动越快，轮廓越橙。动作会消耗水和电，把双臂向两边张开并保持可以补水。停下来后，刚才的线条还会留一会儿。">The camera tracks shoulders and wrists. In the web version, the faster the hands move, the more orange the outlines become. Movement uses water and power. Holding both arms out refills the water. When you stop, the outlines take time to fade.</p>
+          <p class="study-meta" data-en="Body tracking for Field Collective · 0:58 · Silent" data-zh="Field Collective 身体追踪 · 58 秒 · 无声">Body tracking for Field Collective · 0:58 · Silent</p>
+          <p class="study-link"><a href="#td-interactions" data-en="Try Body Wake" data-zh="体验《身体的余波》">Try Body Wake</a></p>
+        </article>
+        <article>
+          <video controls playsinline preload="none" poster="assets/td-top-still.webp" aria-labelledby="td-light-title">
+            <source src="assets/td-top.mp4" type="video/mp4">
+          </video>
+          <h4 id="td-light-title" data-en="A Face in the Dark" data-zh="暗处成像">A Face in the Dark</h4>
+          <p class="study-caption" data-en="I began with a moving band of colour and mirrored it across a dark centre. The picture carries a little of the previous frame into the next, so the lit edges leave a trail as they move." data-zh="我从一条移动的彩色光带开始，把它左右镜像，中间留黑。画面的每一帧会留一点到下一帧，光带转过去时，原来的边缘还能看见。">I began with a moving band of colour and mirrored it across a dark centre. The picture carries a little of the previous frame into the next, so the lit edges leave a trail as they move.</p>
+          <p class="study-caption" data-en="When two bright points line up above a curve, they look like eyes and a mouth in the dark. A moment later the points drift apart and the face disappears." data-zh="两点亮斑正好挪到一条弧线的上方时，眼睛和嘴的位置就对上了。光带继续移动，刚才那张脸也就散开。">When two bright points line up above a curve, they look like eyes and a mouth in the dark. A moment later the points drift apart and the face disappears.</p>
+          <p class="study-meta" data-en="0:16 · Silent" data-zh="16 秒 · 无声">0:16 · Silent</p>
+          <div class="case-stills study-stills" id="study-light-stills" data-image-gallery></div>
+        </article>
+        <article>
+          <video controls playsinline preload="none" poster="assets/td-badges-still.webp" aria-labelledby="td-badges-title">
+            <source src="assets/td-badges.mp4" type="video/mp4">
+          </video>
+          <h4 id="td-badges-title" data-en="Please Approach, to Awaken" data-zh="请靠近·以唤醒">Please Approach, to Awaken</h4>
+          <p class="study-caption" data-en="I researched how the British women’s suffrage campaign used badges, clothing and everyday coins to carry its message. I chose four objects for this installation, including a penny marked ‘Votes for Women’ and the Holloway Prison brooch. The left screen plays archival material. On the right, each object has its own label with a name, date and history." data-zh="我调研了英国妇女参政运动怎样把口号放到胸针、服饰和日常使用的硬币上，从中选出四件物件做成装置，包括打着「Votes for Women」字样的便士和霍洛威监狱胸针。左屏播放档案影像，右屏展示物件及其名称、年代和来历。">I researched how the British women’s suffrage campaign used badges, clothing and everyday coins to carry its message. I chose four objects for this installation, including a penny marked ‘Votes for Women’ and the Holloway Prison brooch. The left screen plays archival material. On the right, each object has its own label with a name, date and history.</p>
+          <p class="study-caption" data-en="I built each object out of particles in TouchDesigner. Turn your right hand to rotate the object, or pinch with it to open a close-up. Pinch with your left hand to break the object apart, then pinch again to put it back together. You can look up the date in the label and turn the penny to read the words on its surface." data-zh="我在 TouchDesigner 里把物件做成粒子模型。右手转动可以换角度，捏合看特写。左手捏合会把物件打散，再捏一次，粒子就聚回原形。观众可以先看名称和年代，再自己转动模型，近看便士上的字样。">I built each object out of particles in TouchDesigner. Turn your right hand to rotate the object, or pinch with it to open a close-up. Pinch with your left hand to break the object apart, then pinch again to put it back together. You can look up the date in the label and turn the penny to read the words on its surface.</p>
+          <p class="study-meta" data-en="Gesture-controlled installation · 4:04" data-zh="手势交互装置 · 4 分 04 秒">Gesture-controlled installation · 4:04</p>
+          <p class="study-link"><a href="#td-interactions" data-en="Try Please Approach, to Awaken" data-zh="体验《请靠近·以唤醒》">Try Please Approach, to Awaken</a></p>
+        </article>
+        <article>
+          <video controls playsinline preload="none" poster="assets/td-sop-pop-still.webp" aria-labelledby="td-metal-title">
+            <source src="assets/td-sop-pop.mp4" type="video/mp4">
+          </video>
+          <h4 id="td-metal-title" data-en="When Metal Softens" data-zh="金属的软处">When Metal Softens</h4>
+          <p class="study-caption" data-en="I built this short animation around a surface that twists and bends inward. I gave it a gold-toned metal finish and used light from its surroundings to bring out the changing angles of the folds." data-zh="我先扭转三维曲面，再把一部分向里弯，做出连续卷动的折边。我给曲面加了带金色反光的金属材质，用环境光照出褶皱的起伏。">I built this short animation around a surface that twists and bends inward. I gave it a gold-toned metal finish and used light from its surroundings to bring out the changing angles of the folds.</p>
+          <p class="study-caption" data-en="In close-up, blue-white highlights cross the ridges and disappear where the surface curls into shadow. The reflections show where the surface bends even when much of the shape is in the dark." data-zh="特写里，蓝白色高光沿着折边移动，卷到里面就暗下去。有些地方几乎看不清外轮廓，仍能顺着反光看出曲面从哪里向里折。">In close-up, blue-white highlights cross the ridges and disappear where the surface curls into shadow. The reflections show where the surface bends even when much of the shape is in the dark.</p>
+          <p class="study-meta" data-en="0:21 · Silent" data-zh="21 秒 · 无声">0:21 · Silent</p>
+          <div class="case-stills study-stills" id="study-metal-stills" data-image-gallery></div>
+        </article>
+        <article>
+          <video controls playsinline preload="none" poster="assets/td1-audiovisual-still.webp" aria-labelledby="td-folds-title">
+            <source src="assets/td1-audiovisual.mp4" type="video/mp4">
+          </video>
+          <h4 id="td-folds-title" data-en="The Shape of Bass" data-zh="低音的形状">The Shape of Bass</h4>
+          <p class="study-caption" data-en="I made a vertical video in which the bass changes both a silver surface and the position of the virtual camera. In TouchDesigner I isolated the low frequencies, measured their strength and smoothed the result before using it to drive the surface and camera." data-zh="这是一段竖幅音画作品，低音会改变银色曲面的起伏，也会带动虚拟镜头的位置。我在 TouchDesigner 里从音轨中筛出低频，读取它的强弱，再把数值平滑后接到曲面和镜头上。">I made a vertical video in which the bass changes both a silver surface and the position of the virtual camera. In TouchDesigner I isolated the low frequencies, measured their strength and smoothed the result before using it to drive the surface and camera.</p>
+          <p class="study-caption" data-en="The wider views show the overall shape. In close-up, you can follow a reflection across individual folds as the surface moves." data-zh="远景先交代银色形体的轮廓。镜头靠近时，反光跟着表面的变化从一条褶皱滑向下一条。">The wider views show the overall shape. In close-up, you can follow a reflection across individual folds as the surface moves.</p>
+          <p class="study-meta" data-en="Synchronized sound and visuals · 3:55" data-zh="音画同步 · 3 分 55 秒">Synchronized sound and visuals · 3:55</p>
+          <div class="case-stills study-stills" id="study-bass-stills" data-image-gallery></div>
+        </article>
+      </div>
+    </section>
+    </section>
+
+    <section class="studies wrap" id="sound" aria-labelledby="sound-title" data-view="sound" hidden>
+      <header class="category-heading route-heading">
+        <h2 id="sound-title" data-en="Sound" data-zh="声音作品">Sound</h2>
+        <a href="#awake" data-en="Watch Are You Awake?" data-zh="看短片《Are You Awake?》">Watch Are You Awake?</a>
+      </header>
+      <p class="work-section-intro" data-en="The four works use everyday recordings and instrumental sounds. In some, sounds such as phone calls carry the story. In others, the timing of a long note or a short sound sets the pace." data-zh="这里有用电话铃和环境声来讲故事的短片原声，也有用长音、短音和停顿组织节奏的器乐作品。">The four works use everyday recordings and instrumental sounds. In some, sounds such as phone calls carry the story. In others, the timing of a long note or a short sound sets the pace.</p>
+      <div class="study-grid">
+        <article>
+          <h3 id="audio-hours" data-en="Eight Hours Apart" data-zh="隔着八小时">Eight Hours Apart</h3>
+          <audio controls preload="none" src="assets/awake-mix.mp3" aria-labelledby="audio-hours"></audio>
+          <p class="study-caption" data-en="This is the soundtrack to my short film Are You Awake?, which follows two rooms eight hours apart. Rain, running water and cooking place you in the two rooms. As the story moves on, unanswered calls, footsteps on a night walk and the hospital monitor enter the mix." data-zh="这是短片《Are You Awake?》的声音成稿。两间房隔着八个小时，片中伦敦凌晨一点，中国早上九点。开头用雨声、水声和厨房声交代两边的日常，随后把未接来电、夜路上的脚步声和医院监护仪的提示音剪进同一条时间线。">This is the soundtrack to my short film Are You Awake?, which follows two rooms eight hours apart. Rain, running water and cooking place you in the two rooms. As the story moves on, unanswered calls, footsteps on a night walk and the hospital monitor enter the mix.</p>
+          <p class="study-caption" data-en="I edited and mixed the material in Cubase. The room sounds sit on their own tracks, separate from rings, alerts and other brief sounds. I could bring a call forward when it interrupted a scene and keep the room audible after the call ended." data-zh="我在 Cubase 里把持续的环境声、电话铃和消息提示这些短声放到不同声轨，分别安排音量和出现的时机。电话响起时，它能从背景里突出。铃声停了，雨声和屋里的底噪还在。">I edited and mixed the material in Cubase. The room sounds sit on their own tracks, separate from rings, alerts and other brief sounds. I could bring a call forward when it interrupted a scene and keep the room audible after the call ended.</p>
+          <p class="study-meta" data-en="Are You Awake? soundtrack · 4:17" data-zh="《Are You Awake?》原声 · 4 分 17 秒">Are You Awake? soundtrack · 4:17</p>
+          <div class="case-stills study-stills" id="sound-awake-stills" data-image-gallery></div>
+        </article>
+        <article>
+          <h3 id="audio-wire" data-en="Room to Breathe" data-zh="长音换气">Room to Breathe</h3>
+          <audio controls preload="none" src="assets/td-instrument.mp3" aria-labelledby="audio-wire"></audio>
+          <p class="study-caption" data-en="I made this instrumental piece in Cubase. It opens with several overlapping sustained tones. Short keystrokes enter midway through while the longer tones continue underneath." data-zh="这是我在 Cubase 里完成的一首器乐作品。开头几层长音相互交叠，中段陆续响起几个短促的键音，底下的长音仍在持续。">I made this instrumental piece in Cubase. It opens with several overlapping sustained tones. Short keystrokes enter midway through while the longer tones continue underneath.</p>
+          <p class="study-caption" data-en="Near the end, the sustained sounds gradually fade, leaving clearer gaps between the notes." data-zh="到结尾，我让持续音逐渐淡出，留下越来越清楚的停顿。">Near the end, the sustained sounds gradually fade, leaving clearer gaps between the notes.</p>
+          <p class="study-meta" data-en="2:06" data-zh="2 分 06 秒">2:06</p>
+          <div class="case-stills study-stills" id="sound-instrument-stills" data-image-gallery></div>
+        </article>
+        <article>
+          <h3 id="audio-second" data-en="Piano in the Dark" data-zh="暗处的钢琴">Piano in the Dark</h3>
+          <audio controls preload="none" src="assets/td-audio-curated.mp3" aria-labelledby="audio-second"></audio>
+          <p class="study-caption" data-en="This is the two-minute score used in Body Wake. A low sustained tone runs through the piece. The piano enters in single notes or short phrases, with space to hear each note decay before the next one comes in." data-zh="这是《身体的余波》使用的两分钟配乐。低音持续铺在下面，钢琴隔一会儿才出一个音或一小句。钢琴停下来以后，还能听见尾音一点点变轻。">This is the two-minute score used in Body Wake. A low sustained tone runs through the piece. The piano enters in single notes or short phrases, with space to hear each note decay before the next one comes in.</p>
+          <p class="study-caption" data-en="I set the timing and levels of the piano and low tone separately in Cubase. When the piano drops out, you can still hear the low tone. In the interactive work, the outlines take a moment to disappear after you stop moving." data-zh="我在 Cubase 里分别安排钢琴和低音的进入时机和音量。钢琴退下去时，低音会多留一会儿。体验作品时，手停下来以后，轮廓也要过一会儿才消失。">I set the timing and levels of the piano and low tone separately in Cubase. When the piano drops out, you can still hear the low tone. In the interactive work, the outlines take a moment to disappear after you stop moving.</p>
+          <p class="study-meta" data-en="2:00" data-zh="2 分钟">2:00</p>
+          <div class="case-stills study-stills" id="sound-wake-stills" data-image-gallery></div>
+        </article>
+        <article>
+          <h3 id="audio-ring" data-en="A Night Afloat" data-zh="今晚住在水上">A Night Afloat</h3>
+          <audio controls preload="none" src="assets/fc-sound-study.mp3" aria-labelledby="audio-ring"></audio>
+          <p class="study-caption" data-en="I made this sound collage while researching life aboard boats on London’s canals. Ropes, the engine and the water pump suggest work around the boat. Voices and the hum of a fridge bring the cabin closer." data-zh="这段声音拼贴来自伦敦运河的船居调研。我想让人只靠听觉分辨自己离哪里近。绳索、发动机和水泵让人想到船上的设备，交谈和冰箱的低鸣则把听觉拉回船舱。">I made this sound collage while researching life aboard boats on London’s canals. Ropes, the engine and the water pump suggest work around the boat. Voices and the hum of a fridge bring the cabin closer.</p>
+          <p class="study-caption" data-en="In Cubase I combined recordings of equipment, voices and appliances, bringing different sources forward as the piece progresses. The sense of moving between spaces comes from which of those sounds you can hear most clearly." data-zh="我在 Cubase 里把机械声、人声和电器声分开剪，再把不同声音依次推到前景。有时水泵和发动机更近，有时人声和室内电器更清楚，听的时候就像从船边走进船舱。">In Cubase I combined recordings of equipment, voices and appliances, bringing different sources forward as the piece progresses. The sense of moving between spaces comes from which of those sounds you can hear most clearly.</p>
+          <p class="study-meta" data-en="Field Collective · 3:28" data-zh="Field Collective · 3 分 28 秒">Field Collective · 3:28</p>
+          <div class="case-stills study-stills" id="sound-afloat-stills" data-image-gallery></div>
+        </article>
+      </div>
+    </section>
+
+
+    <div class="wrap cases" id="cases"></div>
+    <noscript><div class="wrap no-js"><p>Design case studies / 交互案例</p><a href="assets/database.pdf">AI-Driven Virtual Database</a> · <a href="assets/weather.pdf">Weather AI</a> · <a href="assets/alzheimers.pdf">The Abyss of Alzheimer’s Disease</a></div></noscript>
+
+    <section class="collab wrap" id="collaborations" aria-labelledby="collab-title" data-view="collaborations" hidden>
+      <header class="category-heading route-heading">
+        <h2 id="collab-title" data-en="Collaborations" data-zh="合作作品">Collaborations</h2>
+        <a href="#across-workshop" data-en="Workshop photos and videos" data-zh="现场照片与视频">Workshop photos and videos</a>
+      </header>
+      <article aria-labelledby="off-record-title">
+        <div class="collab-lead" data-image-gallery>
+          <button class="collab-cover" type="button" data-gallery-image="across-wall-1.webp">
+            <img src="assets/across-wall-1.webp" alt="" width="1920" height="1440" loading="lazy">
+            <span class="sr-only" data-en="The painted eyes across the two boards" data-zh="横跨两块展板的彩绘眼睛">The painted eyes across the two boards</span>
+          </button>
+          <div class="collab-story">
+            <p class="label">Across RCA · Group 3P</p>
+            <h3 id="off-record-title">Off the Record</h3>
+            <p data-en="Off the Record was a group workshop at the Royal College of Art. We wanted to find out what students hold back during group critiques, when they show unfinished work and hear comments from others. We began with an anonymous survey, then printed selected questions on postcards for the workshop." data-zh="《Off the Record》是我们在皇家艺术学院做的一场小组工作坊。集体评图时，学生会把还没做完的作品拿出来听意见。我们想了解，他们有哪些感受当场没说出口。小组先做匿名问卷，再选出一部分问题印到明信片上。">Off the Record was a group workshop at the Royal College of Art. We wanted to find out what students hold back during group critiques, when they show unfinished work and hear comments from others. We began with an anonymous survey, then printed selected questions on postcards for the workshop.</p>
+            <p data-en="We painted a pair of eyes across two boards and put cards, pens and drawing pins on a table nearby. Visitors could pin up a card without signing it or write directly on the boards. Once the replies went up, people arriving later could read how others had answered the same question before adding their own." data-zh="我们在两块展板上画了一双眼睛，旁边的桌上放着卡片、笔和图钉。参与者可以在桌边写好，把没署名的卡片钉到墙上，也可以直接在展板上写。后来到场的人可以先看看别人怎么回答同一个问题，再写自己的卡片。">We painted a pair of eyes across two boards and put cards, pens and drawing pins on a table nearby. Visitors could pin up a card without signing it or write directly on the boards. Once the replies went up, people arriving later could read how others had answered the same question before adding their own.</p>
+          </div>
+        </div>
+
+        <section class="collab-question" aria-labelledby="off-record-question">
+          <h4 id="off-record-question" data-en="Key question" data-zh="项目的关键问题">Key question</h4>
+          <blockquote data-en="What if students had a space at the RCA where they could express themselves anonymously, free from the pressure of judgement, comparison, surveillance and perfection?" data-zh="如果 RCA 有一个地方，学生可以匿名说出真实想法，暂时放下被评判、被比较、被注视和追求完美的压力，会怎样？">What if students had a space at the RCA where they could express themselves anonymously, free from the pressure of judgement, comparison, surveillance and perfection?</blockquote>
+          <p data-en="We asked students what they worried about when they saw other people’s work. Nine of the eleven replies mentioned feeling that they or their work fell short. We kept the question for the workshop and revised the card so the prompt and handwritten reply could be read together once it was pinned up." data-zh="问卷里有一题问大家，看到同学的作品时，会担心什么。十一条回答中有九条提到觉得自己做得不够，或作品还不够好。我们把这道题放进工作坊的明信片，后来又调整了印刷位置，让人站在墙前能一起读到题目和手写回答。">We asked students what they worried about when they saw other people’s work. Nine of the eleven replies mentioned feeling that they or their work fell short. We kept the question for the workshop and revised the card so the prompt and handwritten reply could be read together once it was pinned up.</p>
+        </section>
+
+        <div class="collab-credits">
+          <div>
+            <h4 data-en="My contribution" data-zh="我做的部分">My contribution</h4>
+            <p data-en="I independently researched four artworks and two theoretical references, including projects that used writing booths and mailed postcards to gather anonymous responses. I worked with the group to sort survey answers and write the project text. I also planned the workshop layout with Yuxuan Zhang and Daniel Santangelo, including where visitors could write and display their cards." data-zh="我独立整理了四个作品案例和两份理论笔记，重点看别的作品怎样用写字隔间、邮寄明信片等方式收集匿名回答。我和组员一起归纳问卷里的回答、写项目文字，并与 Yuxuan Zhang、Daniel Santangelo 一起规划现场，安排观众在哪里写、写完的卡片在哪里展示。">I independently researched four artworks and two theoretical references, including projects that used writing booths and mailed postcards to gather anonymous responses. I worked with the group to sort survey answers and write the project text. I also planned the workshop layout with Yuxuan Zhang and Daniel Santangelo, including where visitors could write and display their cards.</p>
+          </div>
+          <div>
+            <h4 data-en="Team" data-zh="小组成员">Team</h4>
+            <p>Yuxuan Zhang, Yunfeng Long, Yunzhu Fu, Jiaxin Zhang, Ziyang Zhang, Daniel Santangelo</p>
+          </div>
+        </div>
+
+        <section class="collab-section" id="off-record-film" aria-labelledby="off-record-film-title">
+          <h4 id="off-record-film-title" data-en="Off the Record · Project film" data-zh="《Off the Record》项目短片">Off the Record · Project film</h4>
+          <div class="case-clips">
+            <figure>
+              <video controls playsinline preload="none" poster="assets/across/off-the-record-film.webp" aria-labelledby="off-record-film-title">
+                <source src="assets/across/off-the-record-film.mp4" type="video/mp4">
+              </video>
+              <figcaption data-en="Edited by Ziyang Zhang · 1:55" data-zh="剪辑：张子阳 · 1 分 55 秒">Edited by Ziyang Zhang · 1:55</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="collab-section" id="across-workshop" aria-labelledby="collab-photos-title" data-image-gallery>
+          <h4 id="collab-photos-title" data-en="Workshop photos and videos" data-zh="现场照片与视频">Workshop photos and videos</h4>
+          <p class="collab-media-count" data-en="84 photos · 3 videos" data-zh="84 张照片 · 3 段视频">84 photos · 3 videos</p>
+          <div class="case-stills collab-photos">
+            <button type="button" data-gallery-image="across/photo-03.webp"><img src="assets/across/photo-03-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="The painted eyes before the cards went up" data-zh="还没贴上明信片时的展板">The painted eyes before the cards went up</span></button>
+            <button type="button" data-gallery-image="across/photo-22.webp"><img src="assets/across/photo-22-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="What we left on the table for people to write with" data-zh="放在桌边等人取用的卡片、笔和图钉">What we left on the table for people to write with</span></button>
+            <button type="button" data-gallery-image="across/photo-01.webp"><img src="assets/across/photo-01-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="Pinning a finished reply onto the wall" data-zh="写完一张，把回答钉到墙上">Pinning a finished reply onto the wall</span></button>
+            <button type="button" data-gallery-image="across/photo-24.webp"><img src="assets/across/photo-24-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="Choose a question and write underneath" data-zh="每张卡片印了一个问题，下面留着空">Choose a question and write underneath</span></button>
+            <button type="button" data-gallery-image="across/photo-12.webp"><img src="assets/across/photo-12-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="Along the edge of the wall as cards fill it" data-zh="从侧面看，一张一张卡片沿着墙铺开">Along the edge of the wall as cards fill it</span></button>
+            <button type="button" data-gallery-image="across/photo-62.webp"><img src="assets/across/photo-62-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="The eyes still show between the replies" data-zh="留言越贴越多，还能从中间认出那双眼睛">The eyes still show between the replies</span></button>
+            <button type="button" data-gallery-image="across/photo-20.webp"><img src="assets/across/photo-20-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="Different replies to the prompts sit together" data-zh="把几张手写回答摆在一起读">Different replies to the prompts sit together</span></button>
+            <button type="button" data-gallery-image="across/photo-32.webp"><img src="assets/across/photo-32-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="The pins and handwritten cards up close" data-zh="凑近看图钉、卡片和每个人的字迹">The pins and handwritten cards up close</span></button>
+            <button type="button" data-gallery-image="across/photo-43.webp"><img src="assets/across/photo-43-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="Handwriting meets the painted lines at the edge of the board" data-zh="展板边上，卡片的手写字接着原来的涂画">Handwriting meets the painted lines at the edge of the board</span></button>
+            <button type="button" data-gallery-image="across/photo-74.webp"><img src="assets/across/photo-74-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="The writing area beside the window" data-zh="窗边摆放卡片和笔的位置">The writing area beside the window</span></button>
+            <button type="button" data-gallery-image="across/photo-81.webp"><img src="assets/across/photo-81-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="Handwritten cards around the painted eyes" data-zh="彩绘眼睛四周贴满了手写卡片">Handwritten cards around the painted eyes</span></button>
+            <button type="button" data-gallery-image="across-wall-2.webp"><img src="assets/across/wall-2-thumb.webp" alt="" loading="lazy" decoding="async"><span data-en="The painted eyes span two separate boards" data-zh="两块板靠在一起，才能看见完整的一双眼睛">The painted eyes span two separate boards</span></button>
+          </div>
+          <h5 class="collab-videos-title" data-en="Wide views of the postcard wall" data-zh="写字墙全景录像">Wide views of the postcard wall</h5>
+          <p class="collab-media-count" data-en="The camera moves towards the wall from three positions. Each clip shows how the cards were arranged across the two boards." data-zh="三段录像从不同位置拍写字墙全景，可以看到明信片怎样铺满两块板。">The camera moves towards the wall from three positions. Each clip shows how the cards were arranged across the two boards.</p>
+          <div class="case-clips collab-videos">
+            <figure>
+              <video controls playsinline preload="none" poster="assets/across/video-1-poster.jpg" aria-labelledby="across-clip-1">
+                <source src="assets/across/video-1.mp4" type="video/mp4">
+              </video>
+              <figcaption id="across-clip-1" data-en="Postcard wall · From wide to close" data-zh="写字墙全景 · 由远及近">Postcard wall · From wide to close</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline preload="none" poster="assets/across/video-2-poster.jpg" aria-labelledby="across-clip-2">
+                <source src="assets/across/video-2.mp4" type="video/mp4">
+              </video>
+              <figcaption id="across-clip-2" data-en="Postcard wall · Approach from the left" data-zh="写字墙全景 · 从左前方靠近">Postcard wall · Approach from the left</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline preload="none" poster="assets/across/video-3-poster.jpg" aria-labelledby="across-clip-3">
+                <source src="assets/across/video-3.mp4" type="video/mp4">
+              </video>
+              <figcaption id="across-clip-3" data-en="Postcard wall · Slow frontal push-in" data-zh="写字墙全景 · 正面缓慢推进">Postcard wall · Slow frontal push-in</figcaption>
+            </figure>
+          </div>
+          <details class="collab-archive">
+            <summary><span data-en="Browse the other 72 photos" data-zh="浏览其余 72 张现场照片">Browse the other 72 photos</span></summary>
+            <div class="case-stills collab-archive-grid">
+              <button type="button" data-gallery-image="across-wall-1.webp"><img src="assets/across/wall-1-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Front view of the painted panels" data-zh="两块彩绘展板的正面">Front view of the painted panels</span></button>
+              <button type="button" data-gallery-image="across/photo-02.webp"><img src="assets/across/photo-02-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 14:07:40" data-zh="写字墙 · 14:07:40">Workshop wall · 14:07:40</span></button>
+              <button type="button" data-gallery-image="across/photo-04.webp"><img src="assets/across/photo-04-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:01:10" data-zh="写字墙 · 15:01:10">Workshop wall · 15:01:10</span></button>
+              <button type="button" data-gallery-image="across/photo-05.webp"><img src="assets/across/photo-05-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:01:14" data-zh="写字墙 · 15:01:14">Workshop wall · 15:01:14</span></button>
+              <button type="button" data-gallery-image="across/photo-06.webp"><img src="assets/across/photo-06-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:01:46" data-zh="墙上的明信片 · 15:01:46">Postcards on the workshop wall · 15:01:46</span></button>
+              <button type="button" data-gallery-image="across/photo-07.webp"><img src="assets/across/photo-07-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:01:52" data-zh="墙上的明信片 · 15:01:52">Postcards on the workshop wall · 15:01:52</span></button>
+              <button type="button" data-gallery-image="across/photo-08.webp"><img src="assets/across/photo-08-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:02:12" data-zh="墙上的明信片 · 15:02:12">Postcards on the workshop wall · 15:02:12</span></button>
+              <button type="button" data-gallery-image="across/photo-09.webp"><img src="assets/across/photo-09-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:03:50" data-zh="墙上的明信片 · 15:03:50">Postcards on the workshop wall · 15:03:50</span></button>
+              <button type="button" data-gallery-image="across/photo-10.webp"><img src="assets/across/photo-10-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:03:56" data-zh="墙上的明信片 · 15:03:56">Postcards on the workshop wall · 15:03:56</span></button>
+              <button type="button" data-gallery-image="across/photo-11.webp"><img src="assets/across/photo-11-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:04:22" data-zh="写字墙 · 15:04:22">Workshop wall · 15:04:22</span></button>
+              <button type="button" data-gallery-image="across/photo-13.webp"><img src="assets/across/photo-13-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:05:34" data-zh="写字墙 · 15:05:34">Workshop wall · 15:05:34</span></button>
+              <button type="button" data-gallery-image="across/photo-14.webp"><img src="assets/across/photo-14-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:05:40" data-zh="墙上的明信片 · 15:05:40">Postcards on the workshop wall · 15:05:40</span></button>
+              <button type="button" data-gallery-image="across/photo-15.webp"><img src="assets/across/photo-15-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:05:54" data-zh="墙上的明信片 · 15:05:54">Postcards on the workshop wall · 15:05:54</span></button>
+              <button type="button" data-gallery-image="across/photo-16.webp"><img src="assets/across/photo-16-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:06:08" data-zh="墙上的明信片 · 15:06:08">Postcards on the workshop wall · 15:06:08</span></button>
+              <button type="button" data-gallery-image="across/photo-17.webp"><img src="assets/across/photo-17-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:06:16" data-zh="墙上的明信片 · 15:06:16">Postcards on the workshop wall · 15:06:16</span></button>
+              <button type="button" data-gallery-image="across/photo-18.webp"><img src="assets/across/photo-18-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:06:20" data-zh="墙上的明信片 · 15:06:20">Postcards on the workshop wall · 15:06:20</span></button>
+              <button type="button" data-gallery-image="across/photo-19.webp"><img src="assets/across/photo-19-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:06:26" data-zh="墙上的明信片 · 15:06:26">Postcards on the workshop wall · 15:06:26</span></button>
+              <button type="button" data-gallery-image="across/photo-21.webp"><img src="assets/across/photo-21-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:06:46" data-zh="墙上的明信片 · 15:06:46">Postcards on the workshop wall · 15:06:46</span></button>
+              <button type="button" data-gallery-image="across/photo-23.webp"><img src="assets/across/photo-23-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Writing materials · 15:07:16" data-zh="桌上的卡片和工具 · 15:07:16">Writing materials · 15:07:16</span></button>
+              <button type="button" data-gallery-image="across/photo-25.webp"><img src="assets/across/photo-25-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Writing materials · 15:08:14" data-zh="桌上的卡片和工具 · 15:08:14">Writing materials · 15:08:14</span></button>
+              <button type="button" data-gallery-image="across/photo-26.webp"><img src="assets/across/photo-26-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:09:26" data-zh="写字墙 · 15:09:26">Workshop wall · 15:09:26</span></button>
+              <button type="button" data-gallery-image="across/photo-27.webp"><img src="assets/across/photo-27-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:09:34" data-zh="写字墙 · 15:09:34">Workshop wall · 15:09:34</span></button>
+              <button type="button" data-gallery-image="across/photo-28.webp"><img src="assets/across/photo-28-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:09:38" data-zh="写字墙 · 15:09:38">Workshop wall · 15:09:38</span></button>
+              <button type="button" data-gallery-image="across/photo-29.webp"><img src="assets/across/photo-29-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:09:42" data-zh="写字墙 · 15:09:42">Workshop wall · 15:09:42</span></button>
+              <button type="button" data-gallery-image="across/photo-30.webp"><img src="assets/across/photo-30-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:10:02" data-zh="写字墙 · 15:10:02">Workshop wall · 15:10:02</span></button>
+              <button type="button" data-gallery-image="across/photo-31.webp"><img src="assets/across/photo-31-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:10:26" data-zh="墙上的明信片 · 15:10:26">Postcards on the workshop wall · 15:10:26</span></button>
+              <button type="button" data-gallery-image="across/photo-33.webp"><img src="assets/across/photo-33-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:10:38" data-zh="墙上的明信片 · 15:10:38">Postcards on the workshop wall · 15:10:38</span></button>
+              <button type="button" data-gallery-image="across/photo-34.webp"><img src="assets/across/photo-34-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:20:20" data-zh="墙上的明信片 · 15:20:20">Postcards on the workshop wall · 15:20:20</span></button>
+              <button type="button" data-gallery-image="across/photo-35.webp"><img src="assets/across/photo-35-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:20:34" data-zh="墙上的明信片 · 15:20:34">Postcards on the workshop wall · 15:20:34</span></button>
+              <button type="button" data-gallery-image="across/photo-36.webp"><img src="assets/across/photo-36-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:20:56" data-zh="墙上的明信片 · 15:20:56">Postcards on the workshop wall · 15:20:56</span></button>
+              <button type="button" data-gallery-image="across/photo-37.webp"><img src="assets/across/photo-37-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:21:42" data-zh="墙上的明信片 · 15:21:42">Postcards on the workshop wall · 15:21:42</span></button>
+              <button type="button" data-gallery-image="across/photo-38.webp"><img src="assets/across/photo-38-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:21:54" data-zh="墙上的明信片 · 15:21:54">Postcards on the workshop wall · 15:21:54</span></button>
+              <button type="button" data-gallery-image="across/photo-39.webp"><img src="assets/across/photo-39-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:22:04" data-zh="墙上的明信片 · 15:22:04">Postcards on the workshop wall · 15:22:04</span></button>
+              <button type="button" data-gallery-image="across/photo-40.webp"><img src="assets/across/photo-40-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:22:26" data-zh="墙上的明信片 · 15:22:26">Postcards on the workshop wall · 15:22:26</span></button>
+              <button type="button" data-gallery-image="across/photo-41.webp"><img src="assets/across/photo-41-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:22:32" data-zh="墙上的明信片 · 15:22:32">Postcards on the workshop wall · 15:22:32</span></button>
+              <button type="button" data-gallery-image="across/photo-42.webp"><img src="assets/across/photo-42-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:22:50" data-zh="墙上的明信片 · 15:22:50">Postcards on the workshop wall · 15:22:50</span></button>
+              <button type="button" data-gallery-image="across/photo-44.webp"><img src="assets/across/photo-44-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:23:08" data-zh="墙上的明信片 · 15:23:08">Postcards on the workshop wall · 15:23:08</span></button>
+              <button type="button" data-gallery-image="across/photo-45.webp"><img src="assets/across/photo-45-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:23:26" data-zh="墙上的明信片 · 15:23:26">Postcards on the workshop wall · 15:23:26</span></button>
+              <button type="button" data-gallery-image="across/photo-46.webp"><img src="assets/across/photo-46-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:23:34" data-zh="墙上的明信片 · 15:23:34">Postcards on the workshop wall · 15:23:34</span></button>
+              <button type="button" data-gallery-image="across/photo-47.webp"><img src="assets/across/photo-47-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:23:38" data-zh="墙上的明信片 · 15:23:38">Postcards on the workshop wall · 15:23:38</span></button>
+              <button type="button" data-gallery-image="across/photo-48.webp"><img src="assets/across/photo-48-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:24:12" data-zh="墙上的明信片 · 15:24:12">Postcards on the workshop wall · 15:24:12</span></button>
+              <button type="button" data-gallery-image="across/photo-49.webp"><img src="assets/across/photo-49-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:24:34" data-zh="墙上的明信片 · 15:24:34">Postcards on the workshop wall · 15:24:34</span></button>
+              <button type="button" data-gallery-image="across/photo-50.webp"><img src="assets/across/photo-50-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:25:06" data-zh="墙上的明信片 · 15:25:06">Postcards on the workshop wall · 15:25:06</span></button>
+              <button type="button" data-gallery-image="across/photo-51.webp"><img src="assets/across/photo-51-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:25:26" data-zh="墙上的明信片 · 15:25:26">Postcards on the workshop wall · 15:25:26</span></button>
+              <button type="button" data-gallery-image="across/photo-52.webp"><img src="assets/across/photo-52-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:27:54" data-zh="墙上的明信片 · 15:27:54">Postcards on the workshop wall · 15:27:54</span></button>
+              <button type="button" data-gallery-image="across/photo-53.webp"><img src="assets/across/photo-53-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:27:58" data-zh="墙上的明信片 · 15:27:58">Postcards on the workshop wall · 15:27:58</span></button>
+              <button type="button" data-gallery-image="across/photo-54.webp"><img src="assets/across/photo-54-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:28:10" data-zh="墙上的明信片 · 15:28:10">Postcards on the workshop wall · 15:28:10</span></button>
+              <button type="button" data-gallery-image="across/photo-55.webp"><img src="assets/across/photo-55-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:28:18" data-zh="墙上的明信片 · 15:28:18">Postcards on the workshop wall · 15:28:18</span></button>
+              <button type="button" data-gallery-image="across/photo-56.webp"><img src="assets/across/photo-56-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:28:28" data-zh="墙上的明信片 · 15:28:28">Postcards on the workshop wall · 15:28:28</span></button>
+              <button type="button" data-gallery-image="across/photo-57.webp"><img src="assets/across/photo-57-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:28:36" data-zh="墙上的明信片 · 15:28:36">Postcards on the workshop wall · 15:28:36</span></button>
+              <button type="button" data-gallery-image="across/photo-58.webp"><img src="assets/across/photo-58-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:28:48" data-zh="墙上的明信片 · 15:28:48">Postcards on the workshop wall · 15:28:48</span></button>
+              <button type="button" data-gallery-image="across/photo-59.webp"><img src="assets/across/photo-59-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:29:00" data-zh="墙上的明信片 · 15:29:00">Postcards on the workshop wall · 15:29:00</span></button>
+              <button type="button" data-gallery-image="across/photo-60.webp"><img src="assets/across/photo-60-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:29:04" data-zh="墙上的明信片 · 15:29:04">Postcards on the workshop wall · 15:29:04</span></button>
+              <button type="button" data-gallery-image="across/photo-61.webp"><img src="assets/across/photo-61-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:29:18" data-zh="墙上的明信片 · 15:29:18">Postcards on the workshop wall · 15:29:18</span></button>
+              <button type="button" data-gallery-image="across/photo-63.webp"><img src="assets/across/photo-63-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:29:36" data-zh="墙上的明信片 · 15:29:36">Postcards on the workshop wall · 15:29:36</span></button>
+              <button type="button" data-gallery-image="across/photo-64.webp"><img src="assets/across/photo-64-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Postcards on the workshop wall · 15:29:42" data-zh="墙上的明信片 · 15:29:42">Postcards on the workshop wall · 15:29:42</span></button>
+              <button type="button" data-gallery-image="across/photo-65.webp"><img src="assets/across/photo-65-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:29:50" data-zh="写字墙 · 15:29:50">Workshop wall · 15:29:50</span></button>
+              <button type="button" data-gallery-image="across/photo-66.webp"><img src="assets/across/photo-66-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:29:56" data-zh="写字墙 · 15:29:56">Workshop wall · 15:29:56</span></button>
+              <button type="button" data-gallery-image="across/photo-67.webp"><img src="assets/across/photo-67-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:30:10" data-zh="写字墙 · 15:30:10">Workshop wall · 15:30:10</span></button>
+              <button type="button" data-gallery-image="across/photo-68.webp"><img src="assets/across/photo-68-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:30:12" data-zh="写字墙 · 15:30:12">Workshop wall · 15:30:12</span></button>
+              <button type="button" data-gallery-image="across/photo-69.webp"><img src="assets/across/photo-69-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:30:20" data-zh="写字墙 · 15:30:20">Workshop wall · 15:30:20</span></button>
+              <button type="button" data-gallery-image="across/photo-70.webp"><img src="assets/across/photo-70-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:30:22" data-zh="写字墙 · 15:30:22">Workshop wall · 15:30:22</span></button>
+              <button type="button" data-gallery-image="across/photo-71.webp"><img src="assets/across/photo-71-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:35:20" data-zh="写字墙 · 15:35:20">Workshop wall · 15:35:20</span></button>
+              <button type="button" data-gallery-image="across/photo-72.webp"><img src="assets/across/photo-72-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:35:22" data-zh="写字墙 · 15:35:22">Workshop wall · 15:35:22</span></button>
+              <button type="button" data-gallery-image="across/photo-73.webp"><img src="assets/across/photo-73-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:35:34" data-zh="写字墙 · 15:35:34">Workshop wall · 15:35:34</span></button>
+              <button type="button" data-gallery-image="across/photo-75.webp"><img src="assets/across/photo-75-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:35:50" data-zh="写字墙 · 15:35:50">Workshop wall · 15:35:50</span></button>
+              <button type="button" data-gallery-image="across/photo-76.webp"><img src="assets/across/photo-76-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:37:08" data-zh="写字墙 · 15:37:08">Workshop wall · 15:37:08</span></button>
+              <button type="button" data-gallery-image="across/photo-77.webp"><img src="assets/across/photo-77-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:37:10" data-zh="写字墙 · 15:37:10">Workshop wall · 15:37:10</span></button>
+              <button type="button" data-gallery-image="across/photo-78.webp"><img src="assets/across/photo-78-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:37:12" data-zh="写字墙 · 15:37:12">Workshop wall · 15:37:12</span></button>
+              <button type="button" data-gallery-image="across/photo-79.webp"><img src="assets/across/photo-79-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:38:36" data-zh="写字墙 · 15:38:36">Workshop wall · 15:38:36</span></button>
+              <button type="button" data-gallery-image="across/photo-80.webp"><img src="assets/across/photo-80-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:38:40" data-zh="写字墙 · 15:38:40">Workshop wall · 15:38:40</span></button>
+              <button type="button" data-gallery-image="across/photo-82.webp"><img src="assets/across/photo-82-thumb.webp" alt="" loading="lazy" decoding="async"><span class="sr-only" data-en="Workshop wall · 15:38:54" data-zh="写字墙 · 15:38:54">Workshop wall · 15:38:54</span></button>
+            </div>
+          </details>
+        </section>
+
+        <section class="collab-section" aria-labelledby="collab-postcard-title" data-image-gallery>
+          <h4 id="collab-postcard-title" data-en="Postcards" data-zh="匿名明信片">Postcards</h4>
+          <p data-en="Each card leaves a space for a question number and a reply. Turn it over to choose a prompt. The three cards ask what you would do, what you fear and what you normally leave out." data-zh="卡片正面留了题号和答复的位置，翻过来就能选题。三张卡分别问：如果没人评价，你会做什么？你害怕什么？创作时，有哪一部分从来不给别人看？">Each card leaves a space for a question number and a reply. Turn it over to choose a prompt. The three cards ask what you would do, what you fear and what you normally leave out.</p>
+          <div class="case-stills collab-postcards">
+            <button type="button" data-gallery-image="postcard-2-1.webp"><img src="assets/postcard-2-1.webp" alt="" loading="lazy"><span data-en="What would I do?" data-zh="如果没人评价，我会做什么？">What would I do?</span></button>
+            <button type="button" data-gallery-image="postcard-2-2.webp"><img src="assets/postcard-2-2.webp" alt="" loading="lazy"><span data-en="Prompts about judgement and courage" data-zh="关于评价和勇气的提问">Prompts about judgement and courage</span></button>
+            <button type="button" data-gallery-image="postcard-2-3.webp"><img src="assets/postcard-2-3.webp" alt="" loading="lazy"><span data-en="What do I fear?" data-zh="我害怕什么？">What do I fear?</span></button>
+            <button type="button" data-gallery-image="postcard-2-4.webp"><img src="assets/postcard-2-4.webp" alt="" loading="lazy"><span data-en="Prompts about comparison" data-zh="关于比较的提问">Prompts about comparison</span></button>
+            <button type="button" data-gallery-image="postcard-2-5.webp"><img src="assets/postcard-2-5.webp" alt="" loading="lazy"><span data-en="What stays unseen?" data-zh="有什么我从不给别人看？">What stays unseen?</span></button>
+            <button type="button" data-gallery-image="postcard-2-6.webp"><img src="assets/postcard-2-6.webp" alt="" loading="lazy"><span data-en="Prompts about making work at RCA" data-zh="关于在 RCA 创作的提问">Prompts about making work at RCA</span></button>
+          </div>
+          <div class="collab-downloads">
+            <a class="download" href="assets/across-postcards.pdf" download data-en="Download the postcards" data-zh="下载明信片 PDF">Download the postcards</a>
+            <a class="download" href="assets/across-postcards-print.pdf" download data-en="Download the print layout" data-zh="下载打印版 PDF">Download the print layout</a>
+          </div>
+        </section>
+
+        <section class="collab-section" id="across-presentations" aria-labelledby="collab-materials-title">
+          <h4 id="collab-materials-title" data-en="Research and presentations" data-zh="调研与汇报">Research and presentations</h4>
+          <div class="collab-materials">
+            <a href="assets/across/off-the-record-proposal.pdf?v=2" target="_blank" rel="noopener">
+              <img src="assets/across-deck-proposal.webp" alt="" loading="lazy"><span data-en="Project proposal and team roles · PDF" data-zh="项目提案与分工 · PDF">Project proposal and team roles · PDF</span>
+            </a>
+            <a href="assets/across/off-the-record-survey.pdf?v=2" target="_blank" rel="noopener">
+              <img src="assets/across-deck-survey.webp" alt="" loading="lazy"><span data-en="Survey findings and postcards · PDF" data-zh="问卷结果与明信片 · PDF">Survey findings and postcards · PDF</span>
+            </a>
+            <a href="assets/across/off-the-record-workshop.pdf?v=2" target="_blank" rel="noopener">
+              <img src="assets/across-deck-workshop.webp" alt="" loading="lazy"><span data-en="Workshop wall and website proposal · PDF" data-zh="写字墙与线上参与方案 · PDF">Workshop wall and website proposal · PDF</span>
+            </a>
+            <a href="#across-references">
+              <img src="assets/across/reference-confessions.webp" alt="" loading="lazy"><span data-en="Case Studies and Theory" data-zh="案例与理论参考">Case Studies and Theory</span>
+            </a>
+          </div>
+          <div class="collab-downloads">
+            <a class="download" href="assets/across/off-the-record-questionnaire.pdf" download data-en="Download the original questionnaire · PDF" data-zh="下载原问卷 · PDF">Download the original questionnaire · PDF</a>
+          </div>
+        </section>
+
+        <section class="collab-section" id="across-references" aria-labelledby="reference-title">
+          <div class="category-heading reference-heading">
+            <h4 id="reference-title" data-en="Case Studies and Theory" data-zh="案例与理论参考">Case Studies and Theory</h4>
+            <a href="https://www.figma.com/design/GfIpxtWRcOrXJERyuPetf8/Untitled?node-id=0-1" target="_blank" rel="noopener noreferrer" data-en="Open the original Figma board" data-zh="打开 Figma 调研板">Open the original Figma board</a>
+          </div>
+          <p data-en="I researched and wrote these six notes for Off the Record. I compared where people wrote or recorded their responses, what they shared about themselves and how those responses reached an audience." data-zh="这六份笔记是我为《Off the Record》独立查找资料并撰写的。我比较了参与者在哪里写字或录影、愿意透露哪些个人信息，以及这些回答后来怎样被展出。">I researched and wrote these six notes for Off the Record. I compared where people wrote or recorded their responses, what they shared about themselves and how those responses reached an audience.</p>
+          <h5 data-en="Artworks" data-zh="作品案例">Artworks</h5>
+          <div class="reference-grid">
+            <article class="reference-card" aria-labelledby="reference-confessions">
+              <div class="reference-copy">
+                <p class="reference-author">Candy Chang</p>
+                <h6 id="reference-confessions">Confessions</h6>
+                <p data-en="Visitors write anonymous confessions on wooden plaques in booths screened by red curtains. The plaques are then hung on a public wall. In my notes, I looked at how the booth and the wall separate the moment of writing from the moment someone else reads it." data-zh="参与者走进红布帘后的隔间，把想说的话写在木牌上，不留姓名。木牌随后挂到展墙上供人阅读。我在笔记里把隔间和展墙放在一起看。一句话在隔间里写下，后来在展墙前被陌生人读到。">Visitors write anonymous confessions on wooden plaques in booths screened by red curtains. The plaques are then hung on a public wall. In my notes, I looked at how the booth and the wall separate the moment of writing from the moment someone else reads it.</p>
+              </div>
+              <a class="reference-original" data-reference-page aria-labelledby="original-confessions reference-confessions" href="assets/across/reference-confessions.webp" target="_blank" rel="noopener noreferrer">
+                <img src="assets/across/reference-confessions.webp" alt="" width="799" height="1216" loading="lazy" decoding="async">
+                <span id="original-confessions" data-en="View original notes" data-zh="查看原稿">View original notes</span>
+              </a>
+            </article>
+            <article class="reference-card" aria-labelledby="reference-postsecret">
+              <div class="reference-copy">
+                <p class="reference-author">Frank Warren</p>
+                <h6 id="reference-postsecret">PostSecret</h6>
+                <p data-en="People mail Warren secrets on handmade postcards. He selects cards to share online or in exhibitions. The sender can leave their name off, but the handwriting, photos and postmark can still tell a reader something about the person who sent it." data-zh="参与者把秘密写在自制明信片上寄给 Warren，他从来信中挑选卡片，在网上或展览中公开。寄件人可以不署名，笔迹、照片和邮戳却可能让读者猜到寄件人的一些情况。">People mail Warren secrets on handmade postcards. He selects cards to share online or in exhibitions. The sender can leave their name off, but the handwriting, photos and postmark can still tell a reader something about the person who sent it.</p>
+              </div>
+              <a class="reference-original" data-reference-page aria-labelledby="original-postsecret reference-postsecret" href="assets/across/reference-postsecret.webp" target="_blank" rel="noopener noreferrer">
+                <img src="assets/across/reference-postsecret.webp" alt="" width="914" height="1507" loading="lazy" decoding="async">
+                <span id="original-postsecret" data-en="View original notes" data-zh="查看原稿">View original notes</span>
+              </a>
+            </article>
+            <article class="reference-card" aria-labelledby="reference-signs">
+              <div class="reference-copy">
+                <p class="reference-author">Gillian Wearing</p>
+                <h6 id="reference-signs">Signs</h6>
+                <p data-en="From 1992 to 1993, Wearing asked strangers in London to write whatever they wanted to say and photographed them holding the paper. One man wearing a suit holds a sign that reads ‘I’m desperate’. I looked at how the handwritten words change the way we read the portrait." data-zh="1992 至 1993 年间，Wearing 在伦敦街头请陌生人写下想说的话，再拍下他们举着纸的样子。一位穿西装的男士举着写有「I’m desperate」的纸。我在笔记里比较了人物的衣着、姿势和他写下的这句话。">From 1992 to 1993, Wearing asked strangers in London to write whatever they wanted to say and photographed them holding the paper. One man wearing a suit holds a sign that reads ‘I’m desperate’. I looked at how the handwritten words change the way we read the portrait.</p>
+              </div>
+              <a class="reference-original" data-reference-page aria-labelledby="original-signs reference-signs" href="assets/across/reference-signs.webp" target="_blank" rel="noopener noreferrer">
+                <img src="assets/across/reference-signs.webp" alt="" width="1155" height="1375" loading="lazy" decoding="async">
+                <span id="original-signs" data-en="View original notes" data-zh="查看原稿">View original notes</span>
+              </a>
+            </article>
+            <article class="reference-card" aria-labelledby="reference-truth-booth">
+              <div class="reference-copy">
+                <p class="reference-author">Cause Collective</p>
+                <h6 id="reference-truth-booth">The Truth Booth</h6>
+                <p data-en="Inside an inflatable speech bubble, visitors sit in front of a camera and finish the sentence ‘The truth is…’. The booth travels, and selected recordings appear online or in exhibitions. The enclosed booth lets visitors speak away from the crowd while still recording their words, faces and voices." data-zh="走进对话框形状的充气亭，参与者可以坐在镜头前接着说「事实是……」。录音录像在亭内完成，部分片段随后在网上或展览中播放。我留意到，参与者可以避开亭外的人群说话，镜头里仍留着发言者的声音和面孔。">Inside an inflatable speech bubble, visitors sit in front of a camera and finish the sentence ‘The truth is…’. The booth travels, and selected recordings appear online or in exhibitions. The enclosed booth lets visitors speak away from the crowd while still recording their words, faces and voices.</p>
+              </div>
+              <a class="reference-original" data-reference-page aria-labelledby="original-truth-booth reference-truth-booth" href="assets/across/reference-truth-booth.webp" target="_blank" rel="noopener noreferrer">
+                <img src="assets/across/reference-truth-booth.webp" alt="" width="1177" height="2285" loading="lazy" decoding="async">
+                <span id="original-truth-booth" data-en="View original notes" data-zh="查看原稿">View original notes</span>
+              </a>
+            </article>
+          </div>
+          <h5 data-en="Reading notes" data-zh="理论阅读">Reading notes</h5>
+          <div class="reference-grid">
+            <article class="reference-card" aria-labelledby="reference-goffman">
+              <div class="reference-copy">
+                <p class="reference-author" data-en="Erving Goffman" data-zh="欧文·戈夫曼">Erving Goffman</p>
+                <h6 id="reference-goffman" data-en="The Presentation of Self in Everyday Life" data-zh="《日常生活中的自我呈现》">The Presentation of Self in Everyday Life</h6>
+                <p data-en="Goffman uses theatre to describe how people present themselves in everyday life. I compared a group crit at art school with the preparations behind it. During the crit, the group follows an agreed presentation. In the studio, we rehearse, discuss where we disagree and decide what to show." data-zh="戈夫曼借用剧场的「前台」和「后台」来讲日常交往。我用艺术院校的集体评图举例。评图时，小组按事先商量的方式介绍作品。在工作室里，大家还在排练、讨论分歧，也要决定哪些过程可以公开。">Goffman uses theatre to describe how people present themselves in everyday life. I compared a group crit at art school with the preparations behind it. During the crit, the group follows an agreed presentation. In the studio, we rehearse, discuss where we disagree and decide what to show.</p>
+              </div>
+              <a class="reference-original" data-reference-page aria-labelledby="original-goffman reference-goffman" href="assets/across/reference-goffman.webp" target="_blank" rel="noopener noreferrer">
+                <img src="assets/across/reference-goffman.webp" alt="" width="1121" height="1998" loading="lazy" decoding="async">
+                <span id="original-goffman" data-en="View original notes" data-zh="查看原稿">View original notes</span>
+              </a>
+            </article>
+            <article class="reference-card" aria-labelledby="reference-foucault">
+              <div class="reference-copy">
+                <p class="reference-author" data-en="Michel Foucault" data-zh="米歇尔·福柯">Michel Foucault</p>
+                <h6 id="reference-foucault" data-en="Panopticism" data-zh="全景敞视">Panopticism</h6>
+                <p data-en="In Discipline and Punish, Foucault discusses a prison designed with cells around a central observation point. Prisoners can be seen from the centre and cannot tell when anyone is watching. My notes follow his argument that the possibility of being seen can change how people behave." data-zh="福柯在《规训与惩罚》里讨论了一种环形监狱。牢房围绕中心的观察点排列，里面的人能被看见，却无法判断看守何时在观察。笔记里整理了福柯对这套设计的分析。只要知道随时可能被看见，人就可能开始约束自己的举动。">In Discipline and Punish, Foucault discusses a prison designed with cells around a central observation point. Prisoners can be seen from the centre and cannot tell when anyone is watching. My notes follow his argument that the possibility of being seen can change how people behave.</p>
+              </div>
+              <a class="reference-original" data-reference-page aria-labelledby="original-foucault reference-foucault" href="assets/across/reference-foucault.webp" target="_blank" rel="noopener noreferrer">
+                <img src="assets/across/reference-foucault.webp" alt="" width="1062" height="1290" loading="lazy" decoding="async">
+                <span id="original-foucault" data-en="View original notes" data-zh="查看原稿">View original notes</span>
+              </a>
+            </article>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <section class="profile" id="profile" aria-labelledby="profile-title" data-view="profile" hidden>
+      <div class="wrap profile-inner">
+        <header class="route-heading"><h2 id="profile-title" data-en="About me" data-zh="关于我">About me</h2></header>
+        <div class="profile-layout">
+          <div class="profile-copy">
+            <p data-en="I’m Ziyang Zhang. I have a BA in Fine Arts from the Central Academy of Fine Arts and am currently studying for an MA in Information Experience Design at the Royal College of Art. I focus on interaction design, particularly how sound, real-time visuals and space can work together to communicate information and involve audiences in a narrative." data-zh="我是张子阳，本科毕业于中央美术学院美术学专业，现就读于英国皇家艺术学院信息体验设计硕士专业。我的主要方向是交互设计，关注声音、实时影像与空间如何共同传达信息，并引导观众参与叙事。">I’m Ziyang Zhang. I have a BA in Fine Arts from the Central Academy of Fine Arts and am currently studying for an MA in Information Experience Design at the Royal College of Art. I focus on interaction design, particularly how sound, real-time visuals and space can work together to communicate information and involve audiences in a narrative.</p>
+            <p data-en="I turn early research into interactive prototypes that people can test. I decide which information comes first, how people enter and move through an experience, and how it responds to what they do. I revise the design based on what I observe in testing, paying attention to whether people know where to start, understand what their actions do and can complete the experience. I use Figma to prototype interactions and have experience with real-time visuals and gesture controls in TouchDesigner, immersive storytelling in Unity and physical installations with Arduino. I can also record, edit and arrange environmental sounds independently. I want to explore sound further as a design medium, particularly how it can prompt an action, communicate the current state of an interaction or signal a shift in the narrative." data-zh="我擅长将前期研究转化为可测试的交互原型。从梳理信息层级和参与路径，到设计交互反馈与制作原型，我会根据测试中观察到的情况调整方案，重点判断用户能否发现参与入口、理解操作结果，并顺利完成体验。我熟悉使用 Figma 制作交互原型，具备 TouchDesigner 实时视觉与手势交互、Unity 沉浸式叙事及 Arduino 实体装置的项目经验，也能独立完成环境声音的采集、剪辑和编排。声音是我希望继续深入的设计媒介，我尤其关注它如何承担操作提示、状态反馈和叙事转换的功能。">I turn early research into interactive prototypes that people can test. I decide which information comes first, how people enter and move through an experience, and how it responds to what they do. I revise the design based on what I observe in testing, paying attention to whether people know where to start, understand what their actions do and can complete the experience. I use Figma to prototype interactions and have experience with real-time visuals and gesture controls in TouchDesigner, immersive storytelling in Unity and physical installations with Arduino. I can also record, edit and arrange environmental sounds independently. I want to explore sound further as a design medium, particularly how it can prompt an action, communicate the current state of an interaction or signal a shift in the narrative.</p>
+            <p data-en="My training in Fine Arts taught me to research sources in Chinese and English, analyse images and write independently. Through researching and editing books, designing layouts and installing exhibitions, I’ve learnt how to organise complex material and adapt its presentation to different settings, whether people are reading, looking at a display or taking part in person. I’ve also discussed projects, collaborated across disciplines and given presentations in English." data-zh="美术学训练使我能够独立开展中英文文献研究、图像分析和内容写作。书籍编研、视觉排版与展览执行的经历，则让我熟悉如何梳理复杂材料，并根据阅读、观看和现场参与的需要设计呈现方式。我也具备在全英文环境中开展项目讨论、跨专业协作和成果汇报的经验。">My training in Fine Arts taught me to research sources in Chinese and English, analyse images and write independently. Through researching and editing books, designing layouts and installing exhibitions, I’ve learnt how to organise complex material and adapt its presentation to different settings, whether people are reading, looking at a display or taking part in person. I’ve also discussed projects, collaborated across disciplines and given presentations in English.</p>
+            <p data-en="I’ve taught Chinese art history, world art history and introductory art theory, and given one-to-one tuition. Teaching has helped me assess what people already know. I use that judgement in design to decide what information to present first and where to offer guidance, so people who are new to a subject can make sense of it for themselves." data-zh="此外，我曾教授中国美术史、外国美术史与艺术概论，并开展一对一辅导。教学经验使我更善于判断参与者已有的知识基础，在设计中安排合适的信息顺序与提示，让初次接触内容的人也能建立自己的理解。">I’ve taught Chinese art history, world art history and introductory art theory, and given one-to-one tuition. Teaching has helped me assess what people already know. I use that judgement in design to decide what information to present first and where to offer guidance, so people who are new to a subject can make sense of it for themselves.</p>
+          </div>
+        </div>
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+          <h3 id="contact-title" data-en="Contact" data-zh="联系方式">Contact</h3>
+          <dl>
+            <div><dt data-en="Email" data-zh="邮箱">Email</dt><dd><a href="mailto:zhangziyang0720@163.com">zhangziyang0720@163.com</a></dd></div>
+            <div><dt data-en="Phone" data-zh="电话">Phone</dt><dd><a href="tel:+8617302188334">+86 173 0218 8334</a></dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="footer-next" id="footer-next" href="#projects">
+        <span class="footer-kicker" id="footer-kicker" data-en="Portfolio" data-zh="作品集">Portfolio</span>
+        <strong id="footer-next-title">Browse work</strong>
+      </a>
+      <nav class="footer-chapters" aria-label="Work sections" hidden></nav>
+      <div class="footer-meta">
+        <span>© 2026 Ziyang Zhang</span>
+        <nav aria-label="Footer">
+          <a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
+          <a href="#main" data-en="Home" data-zh="首页">Home</a>
+          <button id="back-to-top" type="button" data-en="Back to top" data-zh="回到页首">Back to top</button>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-label">
+    <header>
+      <strong id="viewer-label"></strong>
+      <div class="viewer-actions">
+        <button id="reference-zoom" type="button" hidden>Actual size</button>
+        <button id="close-viewer" type="button" aria-label="Close">×</button>
+      </div>
+    </header>
+    <div class="viewer-image"><img id="viewer-image" alt=""></div>
+    <footer><button id="previous" type="button" data-en="Previous page" data-zh="上一页">Previous page</button><span id="viewer-count" aria-live="polite"></span><button id="next" type="button" data-en="Next page" data-zh="下一页">Next page</button></footer>
+  </dialog>
+</body>
+</html>

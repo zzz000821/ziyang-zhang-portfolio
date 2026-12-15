@@ -162,11 +162,12 @@ dd { margin: .2rem 0 0; color: var(--muted); }
 .collab { padding-block-end: var(--section-space); }
 .collab-lead { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .collab-cover { display: block; width: 100%; padding: 0; border: 0; background: var(--pale); cursor: zoom-in; }
-.collab-website { text-decoration: none; }
-.collab-website:hover { border-color: var(--blue); }
-.collab-website img { height: auto; }
-.collab-website p.collab-byline { margin-top: 0; color: var(--blue); font-weight: 650; }
-.collab-website .download { display: inline-block; margin-top: 1rem; text-decoration: underline; text-underline-offset: .2em; }
+.collab-website-heading h4 { margin: 0; }
+.collab-website-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.15rem; }
+.collab-website-preview { display: block; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); text-decoration: none; }
+.collab-website-preview:hover { border-color: var(--blue); color: var(--blue); }
+.collab-website-preview img { height: auto; }
+.collab-website-caption { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding: .8rem 1rem; font-weight: 650; }
 .collab-cover:focus-visible { outline-offset: -4px; }
 .collab-cover img { height: auto; object-fit: contain; }
 .collab-story { padding: clamp(1.25rem, 3.7vw, 3rem); }
@@ -341,7 +342,7 @@ dd { margin: .2rem 0 0; color: var(--muted); }
   .work-index, .case-stills { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .work-index { gap: .7rem; }
   .work-index span { padding: .62rem .68rem; }
-  .collab-lead, .collab-credits { grid-template-columns: 1fr; }
+  .collab-lead, .collab-credits, .collab-website-previews { grid-template-columns: 1fr; }
   .collab-cover img { height: auto; aspect-ratio: 4 / 3; }
   .collab-videos { grid-template-columns: 1fr; }
   .collab-archive .collab-archive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

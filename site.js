@@ -773,7 +773,7 @@ const projectView = {
   installation: "installation", database: "installation", "database-training": "installation",
   weather: "installation", "weather-photos": "installation", "weather-sky": "installation", "weather-training": "installation",
   games: "games", alzheimers: "games", "game-process": "games", "game-playtest": "games", "game-research": "games",
-  collaborations: "collaborations", "off-record-film": "collaborations", "across-workshop": "collaborations", "across-presentations": "collaborations", "across-references": "collaborations",
+  collaborations: "collaborations", "across-website": "collaborations", "off-record-film": "collaborations", "across-workshop": "collaborations", "across-presentations": "collaborations", "across-references": "collaborations",
   profile: "profile", contact: "profile",
 };
 

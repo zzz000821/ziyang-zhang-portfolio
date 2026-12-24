@@ -1,8 +1,9 @@
 (() => {
   const section = document.querySelector("#silent-pool");
   const library = section.querySelector("#pool-library");
-  const index = section.querySelector("#pool-file-index");
-  const releaseBase = "https://github.com/zzz000821/ziyang-zhang-portfolio/releases/download/silent-pool-2026/";
+  const screenshots = new Map(
+    [...section.querySelectorAll("[data-pool-sound]")].map((button) => [button.dataset.poolSound, button])
+  );
   const mediaRoot = "assets/silent-pool/";
   const stages = [
     ["background", "Score", "配乐"],
@@ -56,11 +57,6 @@
     if (content) item.textContent = content;
     if (className) item.className = className;
     return item;
-  };
-  const archiveLink = (file, name) => {
-    const link = element("a", name);
-    link.href = releaseBase + encodeURIComponent(file);
-    return link;
   };
   const fetchIndex = async (name) => {
     const response = await fetch(mediaRoot + name);
@@ -174,18 +170,14 @@
       const name = element("div", "", "pool-track-name");
       name.append(element("strong", trackName(track)), element("small", locationName(track)));
       row.append(button, name, element("time", lengthLabel(track.seconds)));
-      if (track.project) {
-        const details = element("details");
-        details.append(element("summary", label("Cubase project", "对应的 Cubase 工程")),
-          element("p", track.project.path),
-          archiveLink(track.project.archive, label("Download project volume", "下载该工程所在分卷")));
-        const hasTimeline = /\/(?:station background mix|old air|workshop)\.cpr$/i.test(track.project.path);
-        if (hasTimeline) {
-          const timeline = element("a", label("View the Cubase timeline", "查看 Cubase 时间线"));
-          timeline.href = "#pool-cubase";
-          details.append(document.createTextNode(" · "), timeline);
-        }
-        row.append(details);
+      const screenshot = screenshots.get(track.path);
+      if (screenshot) {
+        const view = element("button", label("View Cubase screenshot", "查看 Cubase 截图"), "pool-track-shot");
+        view.type = "button";
+        view.addEventListener("click", () => {
+          screenshot.dispatchEvent(new CustomEvent("portfolio:open-gallery-image", { detail: view }));
+        });
+        row.append(view);
       }
       return row;
     }
@@ -193,7 +185,7 @@
       const query = search.input.value.trim().toLowerCase();
       const visible = tracks.filter((t) => (
         (!stageSelect.value || pathParts(t)[0] === stageSelect.value) &&
-        (!query || [t.path, trackName(t), locationName(t), t.project?.path].some(s => s?.toLowerCase().includes(query)))
+        (!query || [t.path, trackName(t), locationName(t)].some((text) => text.toLowerCase().includes(query)))
       ));
       buttons.clear();
       list.replaceChildren(...visible.map(makeRow));
@@ -220,97 +212,11 @@
     libraryUpdate();
   }
 
-  let archivePromise;
-  let drawLinks = () => {};
-  let drawFiles = () => {};
-  function loadArchives() {
-    archivePromise ??= fetchIndex("file-index.json");
-    return archivePromise;
-  }
-  function displaySize(bytes) {
-    return bytes >= 1e6 ? `${Math.round(bytes / 1e6)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
-  }
-  function buildDownloads(archives) {
-    const target = section.querySelector("#pool-release-links");
-    const groups = [
-      ["Game build", "离线游戏", [{file: "Silent-Pool-Portable.zip", bytes: 630374574}]],
-      ["Original WAV exports", "原始 WAV 成品", archives.filter(a => a.file.includes("sound-exports"))],
-      ["Score sessions", "配乐工程", archives.filter(a => a.file.includes("cubase-score"))],
-      ["Station mix sessions", "车站背景混音工程", archives.filter(a => a.file.includes("cubase-station"))],
-      ["Foley and interactive sound sessions", "拟音与交互音效工程", archives.filter(a => a.file.includes("cubase-foley"))],
-    ];
-    drawLinks = () => {
-      target.replaceChildren(...groups.map(([en, zh, files]) => {
-        const card = element("article");
-        card.append(element("h4", label(en, zh)));
-        files.forEach(({file, bytes}, i) => {
-          const text = files.length === 1 ? label("Download ZIP", "下载 ZIP") : label(`ZIP volume ${i + 1}`, `下载分卷 ${i + 1}`);
-          card.append(archiveLink(file, `${text} · ${displaySize(bytes)}`));
-        });
-        return card;
-      }));
-    };
-    drawLinks();
-  }
-  function buildFileIndex(archives) {
-    const target = section.querySelector("#pool-source-files");
-    const search = makeSearch("Search file paths", "搜索文件路径");
-    search.wrap.classList.add("pool-file-tools");
-    const list = element("ul", "", "pool-file-list");
-    const navigation = element("div", "", "pool-file-pages");
-    const previous = element("button");
-    const next = element("button");
-    const count = element("span");
-    previous.type = next.type = "button";
-    navigation.append(previous, next, count);
-    target.replaceChildren(search.wrap, list, navigation);
-    const files = archives.flatMap(a => a.entries.map(e => ({...e, file: a.file})));
-    const pageSize = 35;
-    let page = 0;
-    drawFiles = () => {
-      const query = search.input.value.trim().toLowerCase();
-      const found = query ? files.filter(f => f.path.toLowerCase().includes(query)) : files;
-      const pageCount = Math.max(1, Math.ceil(found.length / pageSize));
-      page = Math.min(page, pageCount - 1);
-      search.text.textContent = label("Search file paths", "搜索文件路径");
-      previous.textContent = label("Previous", "上一页");
-      next.textContent = label("Next", "下一页");
-      previous.disabled = page === 0;
-      next.disabled = page + 1 >= pageCount;
-      count.textContent = label(`${found.length} files · ${page + 1}/${pageCount}`, `${found.length} 个文件 · ${page + 1}/${pageCount} 页`);
-      list.replaceChildren(...found.slice(page * pageSize, (page + 1) * pageSize).map(entry => {
-        const row = element("li");
-        row.append(element("span", entry.path), archiveLink(entry.file, label("Get ZIP", "下载所在分卷")));
-        return row;
-      }));
-    };
-    search.input.addEventListener("input", () => { page = 0; drawFiles(); });
-    previous.addEventListener("click", () => { page--; drawFiles(); });
-    next.addEventListener("click", () => { page++; drawFiles(); });
-    drawFiles();
-  }
-  let indexBuilt = false;
-  index.addEventListener("toggle", async () => {
-    if (!index.open || indexBuilt) return;
-    indexBuilt = true;
-    try {
-      buildFileIndex(await loadArchives());
-    } catch {
-      section.querySelector("#pool-source-files").textContent = label("File list unavailable.", "暂时无法加载文件目录。");
-    }
-  });
-  let releaseLoaded = false;
   function openSection() {
-    if (section.hidden) return;
-    openLibrary();
-    if (releaseLoaded) return;
-    releaseLoaded = true;
-    loadArchives().then(buildDownloads).catch(() => {
-      section.querySelector("#pool-release-links").textContent = label("Downloads unavailable.", "暂时无法加载下载目录。");
-    });
+    if (!section.hidden) openLibrary();
   }
   new MutationObserver(openSection).observe(section, {attributeFilter: ["hidden"]});
-  new MutationObserver(() => { libraryUpdate(); drawLinks(); drawFiles(); })
+  new MutationObserver(() => libraryUpdate())
     .observe(document.documentElement, {attributeFilter: ["lang"]});
   openSection();
 })();

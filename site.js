@@ -664,10 +664,11 @@ document.querySelectorAll("[data-image-gallery]").forEach((gallery) => {
     const caption = button.querySelector("span:not(.portrait-label)");
     if (!caption) return { file: button.dataset.galleryImage };
     const { en, zh } = caption.dataset;
-    return { file: button.dataset.galleryImage, label: [en, zh] };
+    return { file: button.dataset.galleryImage, label: [en, zh], reference: button.hasAttribute("data-pool-sound") };
   });
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => openViewer(items, index, button));
+    button.addEventListener("portfolio:open-gallery-image", (event) => openViewer(items, index, event.detail));
   });
 });
 
@@ -689,7 +690,7 @@ referenceZoom.addEventListener("click", () => {
 });
 viewer.addEventListener("close", () => opener?.focus());
 viewer.addEventListener("keydown", (event) => {
-  if (viewer.classList.contains("reference-view")) return;
+  if (viewer.classList.contains("actual-size")) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
     turnPage(event.key === "ArrowLeft" ? -1 : 1);

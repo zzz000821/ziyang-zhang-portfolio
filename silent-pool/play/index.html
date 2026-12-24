@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+
+</head>
+
+<meta charset="utf-8">
+<base href="./station/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(new URLSearchParams(location.search).get('ending')==='b')document.documentElement.classList.add('ending-return-loading');</script>
+<title>Silent Pool · 车站剧情试玩</title>
+<link rel="stylesheet" href="./style.css?v=station-ui"><link rel="stylesheet" href="./settings-ui.css"><link rel="stylesheet" href="./interaction-prompts.css?v=talk-art"><link rel="stylesheet" href="../journal/journal.css"><script src="../journal/journal.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<main id="view" aria-label="车站第一人称视角"></main>
+<nav id="exploration-tools" aria-label="探索工具" hidden>
+ <button id="journal-tool" type="button" title="笔记本 (J)" aria-label="打开笔记本 (J)"></button>
+</nav>
+<div id="reticle" aria-hidden="true" hidden></div>
+<div id="exploration-hud">
+ <img id="control-guide" src="./story/parchment/control-guide-icons.png" alt="WASD 行走 · 移动鼠标观察 · E 互动 · Esc 暂停" hidden>
+ <img id="photo-guide" src="./story/parchment/photo-comparison-guide.png" alt="Approach the sign, press E to inspect, then click the matching spot in the old photo.">
+ <p id="opening-objective" role="status" hidden></p>
+</div>
+<p id="opening-prompt" hidden></p>
+<div id="opening-portrait" aria-hidden="true"></div>
+<div id="opening-subtitle" aria-label="字幕">
+ <div><strong id="subtitle-speaker"></strong><p id="subtitle-text" role="status"></p></div>
+ <img class="subtitle-next" src="./ui-icons/next.png" alt="Click to continue">
+</div>
+<section id="opening-dialogue" aria-label="车站对话">
+ <strong id="opening-speaker"></strong><p id="opening-response" role="status"></p><small>E / Click</small>
+</section>
+<div id="opening-curtain" aria-hidden="true"></div>
+<p id="opening-time" hidden>A few minutes later...</p>
+<p id="opening-progress" role="status" hidden></p>
+<aside id="story-photo" hidden aria-label="车站照片">
+ <button id="photo-title" class="photo-art" type="button" aria-pressed="false">Silent Pool · Zoom photo</button>
+ <div class="photo-paper"><div id="photo-image">
+  <button id="photo-zoom" type="button" aria-pressed="false" title="放大或缩小照片"><img src="./story/station-photo.png" alt="放大或缩小车站旧照片"></button>
+  <button type="button" data-difference="0" aria-label="照片里的公告栏"></button>
+  <button type="button" data-difference="1" aria-label="照片里的座椅铭牌"></button>
+  <button type="button" data-difference="2" aria-label="照片里的地面标语"></button>
+ </div>
+ </div><div id="photo-detail" hidden>
+  <div class="photo-detail-frame"><div id="photo-detail-crop" role="img" aria-label="旧照片局部"></div></div>
+  <p id="photo-detail-text" lang="en"></p>
+  <button id="photo-detail-back" type="button">Back to Full Photo</button>
+ </div>
+ <output id="photo-feedback" aria-live="polite"></output>
+ <div class="photo-progress"><output id="photo-progress" aria-live="polite" data-count="0">Words Found: 0/3</output> <button id="photo-answer" type="button" hidden>Arrange Words</button></div>
+ <details class="photo-display"><summary>Display settings</summary><div class="photo-controls"><label class="photo-size"><span>Size</span><input name="size" type="range" min="18" max="60" value="28"></label>
+ <label class="photo-opacity"><span>Opacity</span><input name="opacity" type="range" min=".25" max="1" step=".05" value="1"></label></div></details>
+</aside>
+<section id="story-lockbox" role="dialog" aria-modal="true" aria-label="Enter the 4-digit Code" hidden>
+ <div class="lockbox-face" tabindex="-1">
+  <button type="button" class="lockbox-close" aria-label="Close lockbox"></button>
+  <div class="lockbox-dials"></div>
+  <button type="button" class="lockbox-confirm" aria-label="Confirm code"></button>
+  <output class="lockbox-message" aria-live="polite"></output>
+ </div>
+</section>
+<section id="box-contents" role="dialog" aria-modal="true" aria-label="Opened lockbox" hidden>
+ <div class="box-contents-frame">
+  <div class="box-contents-items">
+   <img src="./story/lockbox-open.png" alt="打开的箱子，左边是笔记本，右边是旧照片" loading="lazy">
+   <button type="button" data-item="journal">Silent Pool</button>
+   <button type="button" data-item="photo">Old Photograph</button>
+  </div>
+  <button type="button" class="box-contents-back">返回</button>
+ </div>
+</section>
+<section id="service-notice-view" role="dialog" aria-modal="true" aria-label="Service alterations" hidden>
+ <img src="./story/service-notice.png" alt="Service alterations. All services are scheduled to depart every 35 minutes. Delays are a normal part of your journey. If a departure time is missing, please allow an additional 15 minutes. Every minute counts.">
+ <button type="button">Back</button>
+</section>
+<section id="story-input" hidden>
+ <form><fieldset><legend>Arrange the words</legend>
+ <div class="word-board" role="group" aria-label="Drag the words to reorder them, or use the Left and Right arrow keys">
+  <div class="word-slot"><button class="word-card" type="button"></button></div>
+  <div class="word-slot"><button class="word-card" type="button"></button></div>
+  <div class="word-slot"><button class="word-card" type="button"></button></div>
+ </div>
+ <div class="word-actions"><button type="submit">Confirm</button><button type="button" data-close>Back</button></div><output aria-live="polite"></output></fieldset></form>
+</section>
+<aside id="story-debug" hidden>
+ <header><h2>Station debug</h2><button type="button" data-debug-close>关闭</button></header>
+ <nav class="preview-scenes" aria-label="交互预览" hidden><button data-preview="arrival">开场字幕</button><button data-preview="npc">NPC1 对话</button><button data-preview="npc2">NPC2 对话</button><button data-preview="npc3">NPC3 对话</button><button data-preview="empty">空站转场</button><button data-preview="timetable">时刻表</button><button data-preview="notice">公告栏</button><button data-preview="lockbox">密码拨轮</button><button data-preview="contents">开箱与笔记本</button><button data-preview="photo">规则与照片对比</button><button data-preview="lights">路灯依次亮起</button><button data-preview="train">列车经过</button></nav>
+ <details><summary>位置与构图配置</summary><textarea aria-label="NPC and interaction coordinates"></textarea></details>
+ <label>NPC <select data-actor><option value="0">Duck</option><option value="1">Fox</option><option value="2">Fox Gentleman</option></select></label>
+ <label>Model <input type="file" accept=".glb" data-model></label>
+ <label>Portrait <input type="file" accept="image/*" data-portrait></label>
+ <button data-save>Save configuration</button><button data-empty>Empty platform</button>
+ <button data-photo>Unlock photo</button><button data-lights>Test lights</button>
+ <button data-state>Show state</button><button data-reset>Reset playthrough</button>
+</aside>
+<button id="preview-return" type="button" hidden>返回交互预览</button>
+<div id="clue-markers" aria-label="附近可调查的文字"></div>
+<section id="comparison-sign" hidden aria-live="polite"><strong></strong><p></p></section>
+ <section id="rule-one-unlocked" hidden role="status" aria-label="Rule 01 unlocked">
+ <img src="./story/rule-one-unlocked.png" alt="Rule 01 — Read Between the Lines.">
+</section>
+<section id="rule-two" hidden role="status"><strong>RULE 02 — Follow the Light.</strong><img src="./story/rule-words.png" alt="Follow the Light"><p>跟随灯光。</p></section>
+<section id="opening-cinematic" aria-label="开场影片" hidden>
+ <video id="opening-video" preload="none" playsinline aria-label="开场影片" data-source="./story/opening-cinematic.mp4"></video>
+ <button id="skip-opening" type="button">Skip</button>
+</section>
+<section id="overlay">
+ <video id="menu-video" src="./story/menu-background.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+ <div class="panel">
+  <h1 id="heading">Silent Pool</h1>
+  <p id="status" role="status">正在读取车站模型…</p>
+  <div class="menu-actions">
+   <button id="play" class="menu-art menu-step" disabled>Step Inside</button>
+   <button id="environment-open" class="menu-art menu-settings" type="button" disabled>Settings</button>
+   <button id="quit" class="menu-art menu-quit" type="button">Quit</button>
+  </div>
+  <p id="quit-message" role="status" hidden>已退出本次试玩。</p>
+  <button id="restart-menu" type="button" hidden>返回主菜单</button>
+  <div class="buttons"><button id="graphics-recovery" hidden>以轻量画质重试</button></div>
+  <p class="keys"><kbd>W A S D</kbd> 行走　 鼠标观察<br><kbd>空格</kbd> 跳跃　 <kbd>Esc</kbd> 暂停　 <kbd>R</kbd> 回出生点</p>
+ </div>
+ <div id="pause-menu" role="dialog" aria-label="Paused">
+  <button id="pause-resume" type="button">Resume</button>
+  <button id="pause-journal" type="button">Journal</button>
+  <button id="pause-settings" type="button">Settings</button>
+  <button id="pause-main-menu" type="button">Return to Main Menu</button>
+ </div>
+</section>
+<section id="game-settings" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+ <div class="settings-art">
+  <input type="range" min="0" max="100" id="setting-master" aria-label="Master Volume">
+  <input type="range" min="0" max="100" id="setting-music" aria-label="Music">
+  <input type="range" min="0" max="100" id="setting-effects" aria-label="Sound Effects">
+  <input type="range" min="0" max="100" id="setting-sensitivity" aria-label="Mouse Sensitivity">
+  <button type="button" id="settings-back">Back</button>
+ </div>
+</section>
+<aside id="environment-panel" aria-labelledby="environment-heading" hidden>
+ <header><h2 id="environment-heading">Settings</h2><button id="environment-close">返回</button></header>
+ <button id="full">全屏</button>
+</aside>
+<script type="module" src="./main.js"></script>
+<script>if(location.protocol==="file:"){const status=document.getElementById("status");if(status)status.textContent="Extract the whole ZIP. On Windows, open PLAY-SILENT-POOL.cmd. On macOS, open PLAY-ON-MAC.command.";}</script></html>

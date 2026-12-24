@@ -1,9 +1,6 @@
 (() => {
   const section = document.querySelector("#silent-pool");
   const library = section.querySelector("#pool-library");
-  const screenshots = new Map(
-    [...section.querySelectorAll("[data-pool-sound]")].map((button) => [button.dataset.poolSound, button])
-  );
   const mediaRoot = "assets/silent-pool/";
   const stages = [
     ["background", "Score", "配乐"],
@@ -65,18 +62,20 @@
   };
   const pathParts = (track) => track.path.split("/");
   const plainName = (track) => pathParts(track).at(-1).slice(0, -4);
-  const trackName = (track) => {
+  function trackNames(track) {
     const base = plainName(track);
     const en = base.replaceAll("_", " ").replace(/^./, (s) => s.toUpperCase());
-    return label(en, chinese[base.toLowerCase()] ?? en);
-  };
-  function locationName(track) {
+    return [en, chinese[base.toLowerCase()] ?? en];
+  }
+  function locationNames(track) {
     const [stage, subgroup, ...rest] = pathParts(track);
     const [, en, zh] = stages.find(([key]) => key === stage);
-    if (!rest.length || !subgroups[subgroup]) return label(en, zh);
+    if (!rest.length || !subgroups[subgroup]) return [en, zh];
     const sub = sceneNames[subgroup] ?? subgroup.replace(/^./, (s) => s.toUpperCase());
-    return label(sub, subgroups[subgroup]);
+    return [sub, subgroups[subgroup]];
   }
+  const trackName = (track) => label(...trackNames(track));
+  const locationName = (track) => label(...locationNames(track));
   function lengthLabel(seconds) {
     if (seconds < 1) return `${seconds.toFixed(2)}s`;
     return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
@@ -98,7 +97,7 @@
     if (tracks || wasLoading) return;
     wasLoading = true;
     try {
-      tracks = await fetchIndex("sounds.json");
+      tracks = await fetchIndex("sounds.json?v=2");
       buildLibrary();
     } catch {
       library.textContent = label("Sound library unavailable. Reload this page to try again.", "暂时无法加载声音目录，请刷新页面重试。");
@@ -170,12 +169,16 @@
       const name = element("div", "", "pool-track-name");
       name.append(element("strong", trackName(track)), element("small", locationName(track)));
       row.append(button, name, element("time", lengthLabel(track.seconds)));
-      const screenshot = screenshots.get(track.path);
-      if (screenshot) {
-        const view = element("button", label("View Cubase screenshot", "查看 Cubase 截图"), "pool-track-shot");
+      if (track.screenshot) {
+        const soundNames = trackNames(track);
+        const locations = locationNames(track);
+        const caption = soundNames.map((sound, index) => sound + " · " + locations[index]);
+        const action = label("View Cubase screenshot", "查看 Cubase 截图");
+        const view = element("button", action, "pool-track-shot");
         view.type = "button";
+        view.setAttribute("aria-label", action + " · " + label(...caption));
         view.addEventListener("click", () => {
-          screenshot.dispatchEvent(new CustomEvent("portfolio:open-gallery-image", { detail: view }));
+          openViewer([{ file: track.screenshot, label: caption, reference: true }], 0, view);
         });
         row.append(view);
       }

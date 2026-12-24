@@ -664,11 +664,10 @@ document.querySelectorAll("[data-image-gallery]").forEach((gallery) => {
     const caption = button.querySelector("span:not(.portrait-label)");
     if (!caption) return { file: button.dataset.galleryImage };
     const { en, zh } = caption.dataset;
-    return { file: button.dataset.galleryImage, label: [en, zh], reference: button.hasAttribute("data-pool-sound") };
+    return { file: button.dataset.galleryImage, label: [en, zh], reference: button.hasAttribute("data-actual-size") };
   });
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => openViewer(items, index, button));
-    button.addEventListener("portfolio:open-gallery-image", (event) => openViewer(items, index, event.detail));
   });
 });
 

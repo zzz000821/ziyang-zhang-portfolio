@@ -9,13 +9,13 @@
   <link rel="stylesheet" href="style.css?v=30">
   <link rel="stylesheet" href="td-live.css?v=15">
   <link rel="stylesheet" href="motion.css?v=3">
-  <link rel="stylesheet" href="silent-pool.css?v=2">
+  <link rel="stylesheet" href="silent-pool.css?v=3">
   <script defer src="media-archive.js?v=9"></script>
   <script defer src="game-photo-galleries.js?v=13"></script>
   <script defer src="media-player.js?v=1"></script>
   <script defer src="site-motion.js?v=3"></script>
-  <script defer src="site.js?v=29"></script>
-  <script defer src="silent-pool.js?v=3"></script>
+  <script defer src="site.js?v=30"></script>
+  <script defer src="silent-pool.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
@@ -420,34 +420,174 @@
       </header>
       <div class="pool-jump case-jump">
         <a href="#pool-play" data-en="Play" data-zh="试玩">Play</a>
+        <a href="#pool-game-gallery" data-en="Game images" data-zh="游戏画面">Game images</a>
         <a href="#pool-cubase" data-en="Sound production" data-zh="声音制作">Sound production</a>
         <a href="#pool-sounds" data-en="Sound library" data-zh="声音试听">Sound library</a>
         <a href="#pool-boards" data-en="Design boards" data-zh="设计与脚本">Design boards</a>
         <a href="#pool-downloads" data-en="Downloads" data-zh="下载">Downloads</a>
       </div>
       <article class="pool-play" id="pool-play">
-        <figure><img src="assets/silent-pool/cover.webp" loading="lazy" width="1440" height="810" alt=""></figure>
+        <figure><img src="assets/silent-pool/preview/village-workshop-door.webp" loading="lazy" width="1280" height="720" alt="The weaver’s workshop in Silent Pool" data-alt-en="The weaver’s workshop in Silent Pool" data-alt-zh="《静湖》游戏里的织物工坊"></figure>
         <div class="pool-play-copy">
           <h3 data-en="Play Silent Pool" data-zh="试玩《静湖》">Play Silent Pool</h3>
           <p data-en="Explore the station, village and lakeshore in your browser. Use a computer with a keyboard and mouse." data-zh="在浏览器里探索车站、村庄和湖边。请用电脑、键盘和鼠标体验。">Explore the station, village and lakeshore in your browser. Use a computer with a keyboard and mouse.</p>
           <a class="pool-button" href="silent-pool/play/" target="_blank" rel="noopener" data-en="Launch game ↗" data-zh="打开游戏 ↗">Launch game ↗</a>
+          <a class="pool-inline" href="silent-pool/play/?safe=2" target="_blank" rel="noopener" data-en="Play with reduced graphics ↗" data-zh="轻量画质试玩 ↗">Play with reduced graphics ↗</a>
           <a class="pool-inline" href="#pool-downloads" data-en="Get the offline build" data-zh="下载离线版">Get the offline build</a>
         </div>
       </article>
-      <div class="pool-scenes" data-image-gallery>
-        <button class="pool-shot" type="button" data-gallery-image="silent-pool/game-station.webp">
-          <img src="assets/silent-pool/game-station.webp" loading="lazy" width="1280" height="720" alt="">
-          <span data-en="I · The station" data-zh="第一幕 · 车站">I · The station</span>
-        </button>
-        <button class="pool-shot" type="button" data-gallery-image="silent-pool/game-village.webp">
-          <img src="assets/silent-pool/game-village.webp" loading="lazy" width="1280" height="720" alt="">
-          <span data-en="II · The village" data-zh="第二幕 · 村庄">II · The village</span>
-        </button>
-        <button class="pool-shot" type="button" data-gallery-image="silent-pool/game-lake.webp">
-          <img src="assets/silent-pool/game-lake.webp" loading="lazy" width="1280" height="720" alt="">
-          <span data-en="III · The lakeshore" data-zh="第三幕 · 湖边">III · The lakeshore</span>
-        </button>
-      </div>
+      <section class="pool-section pool-game-vistas" id="pool-game-gallery" aria-labelledby="pool-gallery-title">
+        <div class="pool-heading">
+          <h3 id="pool-gallery-title" data-en="Inside the game" data-zh="游戏画面">Inside the game</h3>
+        </div>
+        <div class="pool-scenes pool-scenes-lead" data-image-gallery>
+          <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/station-lighting.webp">
+              <img src="assets/silent-pool/preview/station-lighting.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The night station" data-zh="夜色中的车站">The night station</span>
+            </button>
+          <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-workshop-door.webp">
+              <img src="assets/silent-pool/preview/village-workshop-door.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The weaver’s workshop" data-zh="织工的工坊">The weaver’s workshop</span>
+            </button>
+          <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/lake-encounter.webp">
+              <img src="assets/silent-pool/preview/lake-encounter.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="A figure on the lake" data-zh="湖面上的身影">A figure on the lake</span>
+            </button>
+          <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/station-lockbox.webp">
+              <img src="assets/silent-pool/preview/station-lockbox.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Turning the lockbox dials" data-zh="拨动密码箱">Turning the lockbox dials</span>
+            </button>
+          <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-tapestry.webp">
+              <img src="assets/silent-pool/preview/village-tapestry.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The tapestry puzzle" data-zh="织毯拼图">The tapestry puzzle</span>
+            </button>
+          <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/lake-woodland.webp">
+              <img src="assets/silent-pool/preview/lake-woodland.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Following the lights through the woods" data-zh="沿着灯光穿过树林">Following the lights through the woods</span>
+            </button>
+        </div>
+        <div class="pool-chapter-galleries">
+          <details class="pool-game-chapter">
+            <summary><span data-en="I · The station" data-zh="第一幕 · 车站">I · The station</span><small data-en="9 images" data-zh="9 张图">9 images</small></summary>
+            <div class="pool-scenes" data-image-gallery>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/game-station.webp">
+              <img src="assets/silent-pool/game-station.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="First view of the platform" data-zh="初见站台">First view of the platform</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/station-menu.webp">
+              <img src="assets/silent-pool/preview/station-menu.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Main menu" data-zh="主菜单">Main menu</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/prologue-01.webp">
+              <img src="assets/silent-pool/preview/prologue-01.webp" loading="lazy" decoding="async" width="1437" height="810" alt="">
+              <span data-en="The carriage in the opening film" data-zh="开场过场里的车厢">The carriage in the opening film</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/station-platform.webp">
+              <img src="assets/silent-pool/preview/station-platform.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Meeting a passenger" data-zh="与站台上的乘客交谈">Meeting a passenger</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/station-timetable.webp">
+              <img src="assets/silent-pool/preview/station-timetable.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Checking the departure board" data-zh="查看列车时刻表">Checking the departure board</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/station-notice.webp">
+              <img src="assets/silent-pool/preview/station-notice.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Reading the service notice" data-zh="查看车站公告">Reading the service notice</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/station-contents.webp">
+              <img src="assets/silent-pool/preview/station-contents.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The objects inside the lockbox" data-zh="箱子里的笔记本与照片">The objects inside the lockbox</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/station-photo.webp">
+              <img src="assets/silent-pool/preview/station-photo.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Matching details in the old photo" data-zh="用老照片核对站台细节">Matching details in the old photo</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/station-train.webp">
+              <img src="assets/silent-pool/preview/station-train.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The tracks beyond the platform" data-zh="站台外的铁轨">The tracks beyond the platform</span>
+            </button>
+            </div>
+          </details>
+          <details class="pool-game-chapter">
+            <summary><span data-en="II · The village" data-zh="第二幕 · 村庄">II · The village</span><small data-en="9 images" data-zh="9 张图">9 images</small></summary>
+            <div class="pool-scenes" data-image-gallery>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/game-village.webp">
+              <img src="assets/silent-pool/game-village.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Arriving in the village" data-zh="抵达村庄">Arriving in the village</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-road.webp">
+              <img src="assets/silent-pool/preview/village-road.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="A light down the village road" data-zh="村路尽头的灯">A light down the village road</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-cottage-road.webp">
+              <img src="assets/silent-pool/preview/village-cottage-road.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Walking towards the cottage" data-zh="走向亮灯的屋子">Walking towards the cottage</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-cottage.webp">
+              <img src="assets/silent-pool/preview/village-cottage.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Outside the cottage" data-zh="屋子门前">Outside the cottage</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-private-sign.webp">
+              <img src="assets/silent-pool/preview/village-private-sign.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Walking beside the cottage" data-zh="沿着屋侧探索">Walking beside the cottage</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-workshop.webp">
+              <img src="assets/silent-pool/preview/village-workshop.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Approaching the textile workshop" data-zh="走近织物工坊">Approaching the textile workshop</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-shop-front.webp">
+              <img src="assets/silent-pool/preview/village-shop-front.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="At the shop counter" data-zh="来到商店柜台">At the shop counter</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-shop.webp">
+              <img src="assets/silent-pool/preview/village-shop.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The shop seen from the road" data-zh="从路上望向商店">The shop seen from the road</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/village-lake-path.webp">
+              <img src="assets/silent-pool/preview/village-lake-path.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The way down to the water" data-zh="通往水边的小路">The way down to the water</span>
+            </button>
+            </div>
+          </details>
+          <details class="pool-game-chapter">
+            <summary><span data-en="III · The lake" data-zh="第三幕 · 静湖">III · The lake</span><small data-en="8 images" data-zh="8 张图">8 images</small></summary>
+            <div class="pool-scenes" data-image-gallery>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/game-lake.webp">
+              <img src="assets/silent-pool/game-lake.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The lakeshore" data-zh="湖岸">The lakeshore</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/lake-main-trail.webp">
+              <img src="assets/silent-pool/preview/lake-main-trail.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The cobbled trail" data-zh="林间石径">The cobbled trail</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/lake-lamppost-side.webp">
+              <img src="assets/silent-pool/preview/lake-lamppost-side.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="A lamp at the turn" data-zh="拐角处的路灯">A lamp at the turn</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/lake-walk-06.webp">
+              <img src="assets/silent-pool/preview/lake-walk-06.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="Fireflies beside the path" data-zh="小径边的萤火虫">Fireflies beside the path</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/lake-water-edge.webp">
+              <img src="assets/silent-pool/preview/lake-water-edge.webp" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span data-en="The encounter at the water’s edge" data-zh="水边的相遇">The encounter at the water’s edge</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/end-b-03.webp">
+              <img src="assets/silent-pool/preview/end-b-03.webp" loading="lazy" decoding="async" width="1437" height="810" alt="">
+              <span data-en="Carriage interior · cutscene" data-zh="车厢内部 · 过场">Carriage interior · cutscene</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/end-b-04.webp">
+              <img src="assets/silent-pool/preview/end-b-04.webp" loading="lazy" decoding="async" width="1437" height="810" alt="">
+              <span data-en="Lights outside the train · cutscene" data-zh="列车窗外的灯光 · 过场">Lights outside the train · cutscene</span>
+            </button>
+            <button class="pool-shot" type="button" data-gallery-image="silent-pool/preview/end-a-03.webp">
+              <img src="assets/silent-pool/preview/end-a-03.webp" loading="lazy" decoding="async" width="1437" height="810" alt="">
+              <span data-en="City lights · cutscene" data-zh="远处的城市灯火 · 过场">City lights · cutscene</span>
+            </button>
+            </div>
+          </details>
+        </div>
+      </section>
       <section class="pool-section pool-role" aria-labelledby="pool-role-title">
         <h3 id="pool-role-title" data-en="My role · Game audio" data-zh="我的分工 · 游戏声音">My role · Game audio</h3>
         <div>
@@ -474,15 +614,15 @@
             <span data-en="Textile workshop · Cubase timeline" data-zh="织物工坊 · Cubase 时间线">Textile workshop · Cubase timeline</span>
           </button>
           <button class="pool-shot" type="button" data-gallery-image="silent-pool/cubase-train-waiting.webp" data-actual-size>
-            <img src="assets/silent-pool/cubase-train-waiting.webp" loading="lazy" decoding="async" width="9437184" height="4292542531" alt="">
+            <img src="assets/silent-pool/cubase-train-waiting.webp" loading="lazy" decoding="async" width="1705" height="984" alt="">
             <span data-en="Train waiting · Rail, engine and wind tracks" data-zh="列车停靠 · 铁轨、列车和风声分轨">Train waiting · Rail, engine and wind tracks</span>
           </button>
           <button class="pool-shot" type="button" data-gallery-image="silent-pool/cubase-marbles.webp" data-actual-size>
-            <img src="assets/silent-pool/cubase-marbles.webp" loading="lazy" decoding="async" width="9437184" height="4292542531" alt="">
+            <img src="assets/silent-pool/cubase-marbles.webp" loading="lazy" decoding="async" width="1705" height="984" alt="">
             <span data-en="Marbles · Glass, rolling and tray sounds" data-zh="弹珠 · 玻璃珠、滚动和托盘声">Marbles · Glass, rolling and tray sounds</span>
           </button>
           <button class="pool-shot" type="button" data-gallery-image="silent-pool/cubase-shore.webp" data-actual-size>
-            <img src="assets/silent-pool/cubase-shore.webp" loading="lazy" decoding="async" width="9437184" height="4292542531" alt="">
+            <img src="assets/silent-pool/cubase-shore.webp" loading="lazy" decoding="async" width="1705" height="984" alt="">
             <span data-en="Lakeshore · Water, grass and leaves" data-zh="湖岸 · 水声、草丛和落叶分轨">Lakeshore · Water, grass and leaves</span>
           </button>
         </div>
@@ -499,6 +639,10 @@
           <h3 id="pool-boards-title" data-en="Design and script" data-zh="设计与脚本">Design and script</h3>
         </div>
         <div class="pool-documents">
+          <article class="pool-credit">
+            <h4 data-en="Design lead · Ziyang Zhang" data-zh="设计负责人 · 张子阳">Design lead · Ziyang Zhang</h4>
+            <p data-en="Overall game design, gameplay and level flow, and footstep sound design for different surfaces." data-zh="负责游戏整体设计、玩法与关卡流程，以及不同地面材质的脚步声设计。">Overall game design, gameplay and level flow, and footstep sound design for different surfaces.</p>
+          </article>
           <article>
             <h4 data-en="Game concept and mechanics" data-zh="游戏概念与机制">Game concept and mechanics</h4>
             <p data-en="Early design notes on the looping village, hidden rules and how the player discovers them." data-zh="早期设计笔记，记录村庄循环、隐藏规则，以及玩家怎样发现这些规则。">Early design notes on the looping village, hidden rules and how the player discovers them.</p>
@@ -521,7 +665,8 @@
         <div class="pool-documents">
           <article>
             <h4 data-en="Offline game" data-zh="离线游戏">Offline game</h4>
-            <a href="https://github.com/zzz000821/ziyang-zhang-portfolio/releases/download/silent-pool-2026/Silent-Pool-Portable.zip" data-en="Download desktop build · 630 MB" data-zh="下载电脑版 · 630 MB">Download desktop build · 630 MB</a>
+            <p data-en="Extract the ZIP, then use the Windows or macOS launcher. Requires Python 3 and a desktop browser with WebGL 2." data-zh="解压 ZIP 后，打开 Windows 或 macOS 启动脚本。需要 Python 3 和支持 WebGL 2 的桌面浏览器。">Extract the ZIP, then use the Windows or macOS launcher. Requires Python 3 and a desktop browser with WebGL 2.</p>
+            <a href="https://github.com/zzz000821/ziyang-zhang-portfolio/releases/download/silent-pool-2026/Silent-Pool-Desktop-2026-12.zip" data-en="Download offline ZIP · 309 MB" data-zh="下载离线 ZIP · 309 MB">Download offline ZIP · 309 MB</a>
           </article>
           <article>
             <h4 data-en="Finished sounds in WAV format" data-zh="声音成品 WAV">Finished sounds in WAV format</h4>

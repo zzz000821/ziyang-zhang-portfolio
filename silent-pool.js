@@ -97,12 +97,13 @@
     if (tracks || wasLoading) return;
     wasLoading = true;
     try {
-      tracks = await fetchIndex("sounds.json?v=2");
+      tracks = await fetchIndex("sounds.json?v=3");
       buildLibrary();
     } catch {
       library.textContent = label("Sound library unavailable. Reload this page to try again.", "暂时无法加载声音目录，请刷新页面重试。");
     }
   }
+  const openedProjects = new Set();
   function buildLibrary() {
     const tools = element("div", "", "pool-library-tools");
     const search = makeSearch("Search sounds", "查找声音");
@@ -111,94 +112,185 @@
     const stageTitle = element("span");
     stageLabel.append(stageTitle, stageSelect);
     tools.append(search.wrap, stageLabel);
-    const now = element("div", "", "pool-now");
-    const nowCopy = element("div");
-    const nowTitle = element("h4");
-    const nowInfo = element("p");
+
+    const player = element("div", "", "pool-player");
+    const wave = element("div", "", "pool-wave");
+    wave.setAttribute("aria-hidden", "true");
     const audio = element("audio");
     audio.controls = true;
     audio.preload = "none";
-    const wave = element("div", "", "pool-wave");
-    wave.setAttribute("aria-hidden", "true");
-    nowCopy.append(nowTitle, nowInfo);
-    now.append(nowCopy, audio, wave);
-    now.hidden = true;
+    const toolsRow = element("div", "", "pool-player-tools");
+    const status = element("p");
+    status.setAttribute("role", "status");
+    status.hidden = true;
+    const unmute = element("button");
+    unmute.type = "button";
+    unmute.hidden = true;
+    const direct = element("a");
+    direct.target = "_blank";
+    direct.rel = "noopener";
+    toolsRow.append(status, unmute, direct);
+    player.append(wave, audio, toolsRow);
+
     const list = element("div", "", "pool-list");
     const empty = element("p");
-    library.replaceChildren(tools, now, list, empty);
-    const buttons = new Map();
+    library.replaceChildren(tools, list, empty);
+    const rows = new Map();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let playbackError = false;
+
     function reflectCurrent() {
-      buttons.forEach((button, track) => {
+      for (const [track, { row, play }] of rows) {
         const active = track === current;
-        const playing = active && !audio.paused;
-        button.closest(".pool-track").dataset.current = String(active);
-        if (active) button.setAttribute("aria-current", "true");
-        else button.removeAttribute("aria-current");
-        button.textContent = playing ? "Ⅱ" : "▶";
-        button.setAttribute("aria-label", `${playing ? label("Pause", "暂停") : label("Play", "播放")} ${trackName(track)}`);
-      });
-      if (current) {
-        nowTitle.textContent = trackName(current);
-        nowInfo.textContent = `${locationName(current)} · ${lengthLabel(current.seconds)}`;
-        audio.setAttribute("aria-label", trackName(current));
+        const playing = active && !audio.paused && !audio.ended;
+        row.dataset.current = String(active);
+        row.dataset.playing = String(playing);
+        play.textContent = playing ? "Ⅱ" : "▶";
+        play.setAttribute("aria-label", (playing ? label("Pause", "暂停") : label("Play", "播放")) + " · " + trackName(track));
       }
+      if (!current) return;
+      audio.setAttribute("aria-label", trackName(current));
+      direct.textContent = label("Open audio file ↗", "直接打开音频 ↗");
+      unmute.textContent = label("Turn sound on", "开启声音");
+      const silent = audio.muted || audio.volume === 0;
+      unmute.hidden = !silent;
+      status.hidden = !playbackError;
+      status.textContent = playbackError
+        ? label("Playback failed. Try Play again or open the audio file.", "播放失败。可以重试播放，或直接打开音频。")
+        : "";
+    }
+    function displayProgress() {
+      const progress = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.currentTime / audio.duration : 0;
+      wave.style.setProperty("--progress", (progress * 100) + "%");
+      Array.from(wave.children).forEach((bar, i, all) => bar.classList.toggle("heard", (i + 0.5) / all.length < progress));
+    }
+    function playCurrent() {
+      const requested = current;
+      playbackError = false;
+      audio.play().catch((error) => {
+        if (current !== requested || error.name === "AbortError") return;
+        playbackError = true;
+        reflectCurrent();
+      });
+      reflectCurrent();
     }
     function activate(track) {
       if (current === track) {
-        if (audio.paused) audio.play().catch(() => {});
+        if (audio.paused || audio.ended) playCurrent();
         else audio.pause();
         return;
       }
+      const row = rows.get(track).row;
+      const top = row.getBoundingClientRect().top;
+      audio.pause();
       current = track;
-      now.hidden = false;
+      row.querySelector(".pool-player-anchor").after(player);
       wave.replaceChildren(...track.levels.map((level) => {
         const bar = element("span");
-        bar.style.height = `${level}%`;
+        bar.style.height = level + "%";
         return bar;
       }));
-      audio.src = mediaRoot + "listen/" + track.file;
-      audio.play().catch(() => {});
-      reflectCurrent();
+      wave.style.setProperty("--progress", "0%");
+      direct.href = mediaRoot + "listen/" + track.file;
+      audio.src = direct.href;
+      list.scrollTop += row.getBoundingClientRect().top - top;
+      if (!reducedMotion.matches) {
+        player.animate([{ opacity: 0, transform: "translateY(-7px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 260, easing: "cubic-bezier(.2,.75,.28,1)" });
+      }
+      playCurrent();
+    }
+
+    function projectImages(track) {
+      const proof = element("div", "", "pool-proof");
+      const covers = [{ file: track.screenshot, en: "Cubase arrangement", zh: "Cubase 工程时间线" }, ...(track.extraScreenshots || [])];
+      for (const cover of covers) {
+        const caption = label(cover.en, cover.zh);
+        const figure = element("figure", "", "pool-proof-figure");
+        const title = element("figcaption", caption);
+        const zoom = element("button", label("Actual size", "原始尺寸"), "pool-proof-zoom");
+        zoom.type = "button";
+        zoom.setAttribute("aria-pressed", "false");
+        const viewport = element("div", "", "pool-proof-viewport");
+        viewport.tabIndex = 0;
+        if (cover.detail) viewport.classList.add("is-detail");
+        viewport.setAttribute("aria-label", caption);
+        const image = element("img");
+        image.alt = trackName(track) + " · " + caption;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.src = "assets/" + cover.file;
+        viewport.append(image);
+        zoom.addEventListener("click", () => {
+          const actual = viewport.classList.toggle("is-zoomed");
+          zoom.setAttribute("aria-pressed", String(actual));
+          zoom.textContent = actual ? label("Fit to width", "适合宽度") : label("Actual size", "原始尺寸");
+          if (!actual) viewport.scrollTo(0, 0);
+        });
+        const header = element("div", "", "pool-proof-caption");
+        header.append(title, zoom);
+        figure.append(header, viewport);
+        proof.append(figure);
+      }
+      return proof;
     }
     function makeRow(track) {
       const row = element("article", "", "pool-track");
-      const button = element("button");
-      button.type = "button";
-      button.addEventListener("click", () => activate(track));
-      buttons.set(track, button);
-      const name = element("div", "", "pool-track-name");
+      const play = element("button", "", "pool-track-play");
+      play.type = "button";
+      play.addEventListener("click", () => activate(track));
+      const name = element("button", "", "pool-track-name");
+      name.type = "button";
       name.append(element("strong", trackName(track)), element("small", locationName(track)));
-      row.append(button, name, element("time", lengthLabel(track.seconds)));
+      name.addEventListener("click", () => activate(track));
+      const duration = element("time", lengthLabel(track.seconds));
+      duration.className = "pool-player-anchor";
+      row.append(play, name, duration);
       if (track.screenshot) {
-        const soundNames = trackNames(track);
-        const locations = locationNames(track);
-        const caption = soundNames.map((sound, index) => sound + " · " + locations[index]);
-        const action = label("View Cubase screenshot", "查看 Cubase 截图");
-        const view = element("button", action, "pool-track-shot");
-        view.type = "button";
-        view.setAttribute("aria-label", action + " · " + label(...caption));
-        view.addEventListener("click", () => {
-          openViewer([{ file: track.screenshot, label: caption, reference: true }], 0, view);
+        const details = element("details", "", "pool-track-project");
+        const count = 1 + (track.extraScreenshots?.length || 0);
+        const title = element("summary", label("Cubase screenshots", "Cubase 工程截图") + " · " + count);
+        details.append(title);
+        details.open = openedProjects.has(track.file);
+        if (details.open) details.append(projectImages(track));
+        details.addEventListener("toggle", () => {
+          if (details.open) {
+            openedProjects.add(track.file);
+            if (!details.querySelector(".pool-proof")) details.append(projectImages(track));
+          } else openedProjects.delete(track.file);
         });
-        row.append(view);
+        row.append(details);
       }
+      rows.set(track, { row, play });
       return row;
     }
     function filter() {
       const query = search.input.value.trim().toLowerCase();
-      const visible = tracks.filter((t) => (
-        (!stageSelect.value || pathParts(t)[0] === stageSelect.value) &&
-        (!query || [t.path, trackName(t), locationName(t)].some((text) => text.toLowerCase().includes(query)))
+      const visible = tracks.filter((track) => (
+        (!stageSelect.value || pathParts(track)[0] === stageSelect.value) &&
+        (!query || [track.path, ...trackNames(track), ...locationNames(track)].some((text) => text.toLowerCase().includes(query)))
       ));
-      buttons.clear();
+      if (current && !visible.includes(current)) audio.pause();
+      rows.clear();
       list.replaceChildren(...visible.map(makeRow));
+      if (rows.has(current)) rows.get(current).row.querySelector(".pool-player-anchor").after(player);
       list.hidden = !visible.length;
       empty.hidden = Boolean(visible.length);
       empty.textContent = label("No matching sounds.", "没有符合条件的声音。");
       reflectCurrent();
     }
-    audio.addEventListener("play", reflectCurrent);
-    audio.addEventListener("pause", reflectCurrent);
+
+    ["play", "pause", "ended", "volumechange"].forEach((event) => audio.addEventListener(event, reflectCurrent));
+    audio.addEventListener("timeupdate", displayProgress);
+    audio.addEventListener("error", () => {
+      playbackError = true;
+      reflectCurrent();
+    });
+    unmute.addEventListener("click", () => {
+      audio.muted = false;
+      if (!audio.volume) audio.volume = 1;
+      playCurrent();
+    });
     new MutationObserver(() => { if (section.hidden) audio.pause(); })
       .observe(section, {attributeFilter: ["hidden"]});
     search.input.addEventListener("input", filter);

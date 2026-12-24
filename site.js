@@ -773,7 +773,7 @@ const projectView = {
   installation: "installation", database: "installation", "database-training": "installation",
   weather: "installation", "weather-photos": "installation", "weather-sky": "installation", "weather-training": "installation",
   games: "games", alzheimers: "games", "game-process": "games", "game-playtest": "games", "game-research": "games",
-  "silent-pool": "silent-pool", "pool-play": "silent-pool", "pool-sounds": "silent-pool", "pool-cubase": "silent-pool", "pool-boards": "silent-pool", "pool-downloads": "silent-pool",
+  "silent-pool": "silent-pool", "pool-play": "silent-pool", "pool-game-gallery": "silent-pool", "pool-sounds": "silent-pool", "pool-cubase": "silent-pool", "pool-boards": "silent-pool", "pool-downloads": "silent-pool",
   collaborations: "collaborations", "across-website": "collaborations", "off-record-film": "collaborations", "across-workshop": "collaborations", "across-presentations": "collaborations", "across-references": "collaborations",
   profile: "profile", contact: "profile",
 };

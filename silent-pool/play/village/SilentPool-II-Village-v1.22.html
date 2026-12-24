@@ -1441,7 +1441,8 @@ function mixTrack(name,volume,dt,point,loop=true){
  }
  const bus=name==='chop'?'effects':'music'
  const target=(paused||!started?0:volume)*slider('master')*slider(bus)
- track.volume+=(target-track.volume)*Math.min(1,dt*(name==='chop'&&chaseStart?30:4))
+ const fadeStep=Math.max(0,Math.min(1,dt*(name==='chop'&&chaseStart?30:4)))
+ track.volume+= (target-track.volume)*fadeStep
  if(target>.004&&track.paused&&!track.ended&&!track.starting){
   track.starting=true
   track.play().catch(()=>{}).finally(()=>{track.starting=false})
@@ -2024,7 +2025,7 @@ function enterSilentPool(lampReveal=0){
  const started=performance.now(),duration=950+lampReveal
  function walkOut(time){
   now=time
-  const progress=Math.min(1,(time-started)/duration)
+  const progress=Math.max(0,Math.min(1,(time-started)/duration))
   const stride=canWalkOut?Math.min(Math.max(0,time-started-lampReveal)/722,1):0
   const look=lampReveal?smooth(Math.min(1,(time-started)/lampReveal)):smooth(stride)
   yaw=fromYaw+nd(toward-fromYaw)*look

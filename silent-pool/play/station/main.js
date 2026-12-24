@@ -24,7 +24,7 @@ menuMusic.loop=true;
 menuMusic.volume=0;
 let menuMusicGain=.72*.49*.48,menuMusicElapsed=0,menuMusicFade=0;
 function fadeMenuMusic(now){
- menuMusic.volume=menuMusicGain*Math.min(1,(now-menuMusicElapsed)/2400);
+ menuMusic.volume=menuMusicGain*THREE.MathUtils.clamp((now-menuMusicElapsed)/2400,0,1);
  menuMusicFade=menuMusic.volume<menuMusicGain?requestAnimationFrame(fadeMenuMusic):0;
 }
 function startMenuMusic(){

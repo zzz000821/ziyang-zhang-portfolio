@@ -1,0 +1,38 @@
+:is(#game-settings,#settings) .settings-art {
+ position: relative; width: min(100vw, 177.7778vh); aspect-ratio: 16 / 9;
+ background: url('./settings-art/panel.png') center / 100% 100% no-repeat;
+ container-type: inline-size;
+}
+:is(#game-settings,#settings) .settings-art input {
+ position: absolute; left: 46.35%; width: 29.05%;
+ top: calc(40.65% + var(--row, 0) * 6.7%); transform: translateY(-50%);
+ height: 5%; padding: 0; margin: 0; appearance: none; background: none; cursor: pointer;
+}
+:is(#game-settings,#settings) .settings-art input::-webkit-slider-runnable-track {
+ height: 1.05cqw;
+ background: url('./settings-art/track-fill.png') left center / var(--fill,0%) 100% no-repeat,
+             url('./settings-art/track-base.png') center / 100% 100% no-repeat;
+ box-shadow: none;
+}
+:is(#game-settings,#settings) .settings-art input::-moz-range-track {
+ height: 1.05cqw;
+ background: url('./settings-art/track-fill.png') left center / var(--fill,0%) 100% no-repeat,
+             url('./settings-art/track-base.png') center / 100% 100% no-repeat;
+}
+:is(#game-settings,#settings) .settings-art input::-webkit-slider-thumb {
+ appearance: none; border: 0; width: 1.98cqw; height: 2.13cqw;
+ margin-top: -.54cqw; border-radius: 0; box-shadow: none;
+ background: url('./settings-art/thumb.png') center / contain no-repeat;
+}
+:is(#game-settings,#settings) .settings-art input::-moz-range-thumb {
+ border: 0; width: 1.98cqw; height: 2.13cqw; border-radius: 0;
+ background: url('./settings-art/thumb.png') center / contain no-repeat;
+}
+:is(#game-settings,#settings) #settings-back {
+ position: absolute; top: 67.4%; left: 39.1%; width: 21.95%; height: 8.2%;
+ bottom: auto; transform: none; padding: 0; border: 0; color: transparent;
+ background: url('./settings-art/back.png') 99.1% 80.6% / 275.4% 1108% no-repeat;
+}
+:is(#game-settings,#settings) #settings-back:is(:hover,:focus-visible) {
+ filter: brightness(1.14);
+}

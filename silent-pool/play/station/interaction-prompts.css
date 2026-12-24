@@ -1,0 +1,52 @@
+#opening-prompt[data-action],
+#clue-markers button.photo-art[data-action],
+#act[data-action],
+#action[data-action] {
+ position: fixed;
+ left: 50%;
+ right: auto;
+ top: auto;
+ bottom: 12%;
+ transform: translateX(-50%);
+ box-sizing: border-box;
+ width: min(26rem, 86vw);
+ min-height: 0;
+ height: auto;
+ aspect-ratio: 652 / 81;
+ margin: 0;
+ padding: 0 .75em;
+ border: 0;
+ border-radius: 0;
+ box-shadow: none;
+ color: #28170c;
+ background: url('./story/parchment/37_Blank_Interaction_Bar.png') center / 100% 100% no-repeat;
+ font: bold clamp(.73rem, 2.2vw, 1.04rem)/1 Georgia, serif;
+ letter-spacing: .14em;
+ text-transform: uppercase;
+ text-shadow: none;
+ white-space: nowrap;
+ place-items: center;
+}
+#opening-prompt[data-action]:not([hidden]),
+#clue-markers button.photo-art[data-action]:not([hidden]),
+#act[data-action]:not([hidden]),
+#action[data-action]:not([hidden]) { display: grid; }
+:is(#opening-prompt, #clue-markers button.photo-art, #act, #action)[data-action="Talk"] {
+ color: transparent;
+ background-image: url('./story/press-e-to-talk.png');
+}
+:is(#opening-prompt, #clue-markers button.photo-art, #act, #action)[data-action="Inspect"] {
+ color: transparent;
+ background-image: url('./story/interaction-inspect.png');
+}
+:is(#opening-prompt, #clue-markers button.photo-art, #act, #action):is([data-action="Interact"], [data-action="Enter"]) {
+ color: transparent;
+ background-image: url('./story/interaction-interact.png');
+}
+#act:is([data-action="Inspect"], [data-action="Interact"]) {
+ width: min(30rem, 86vw);
+ aspect-ratio: 1120 / 132;
+ color: #28170c;
+ background-image: url('./story/parchment/37_Blank_Interaction_Bar.png');
+ font-size: clamp(.73rem, 2.2vw, 1.25rem);
+}

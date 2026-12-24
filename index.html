@@ -9,11 +9,13 @@
   <link rel="stylesheet" href="style.css?v=30">
   <link rel="stylesheet" href="td-live.css?v=15">
   <link rel="stylesheet" href="motion.css?v=3">
+  <link rel="stylesheet" href="silent-pool.css">
   <script defer src="media-archive.js?v=9"></script>
   <script defer src="game-photo-galleries.js?v=13"></script>
   <script defer src="media-player.js?v=1"></script>
   <script defer src="site-motion.js?v=3"></script>
-  <script defer src="site.js?v=26"></script>
+  <script defer src="site.js?v=27"></script>
+  <script defer src="silent-pool.js"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
@@ -51,6 +53,7 @@
     <nav class="work wrap" id="projects" aria-labelledby="work-title" data-view="home">
       <h2 id="work-title" data-en="Browse work" data-zh="浏览作品">Browse work</h2>
       <div class="work-index">
+        <a class="work-feature" href="#silent-pool"><div class="work-cover"><img src="assets/silent-pool/cover.webp" alt="" loading="lazy" decoding="async"></div><span data-en="Game Competition · Silent Pool" data-zh="游戏竞赛作品 · 静湖">Game Competition · Silent Pool</span></a>
         <a href="#touchdesigner"><div class="work-cover"><img src="assets/td-top-frame-2.webp" alt="" loading="lazy" decoding="async"></div><span data-en="TouchDesigner" data-zh="TD 作品">TouchDesigner</span></a>
         <a href="#td-interactions"><div class="work-cover"><img src="assets/td-badges-still.webp" alt="" loading="lazy" decoding="async"></div><span data-en="TD Interactions" data-zh="TD 交互体验">TD Interactions</span></a>
         <a href="#sound"><div class="work-cover"><img src="assets/fc-sound-study-waveform.webp" alt="" loading="lazy" decoding="async"></div><span data-en="Sound" data-zh="声音作品">Sound</span></a>
@@ -408,6 +411,108 @@
       </div>
     </section>
 
+
+    <section class="wrap pool-case" id="silent-pool" data-view="silent-pool" aria-labelledby="pool-title" hidden>
+      <header class="pool-intro route-heading">
+        <p class="pool-eyebrow" data-en="Game competition · VIVERSE Spark" data-zh="游戏竞赛作品 · VIVERSE Spark">Game competition · VIVERSE Spark</p>
+        <h2 id="pool-title" data-en="Silent Pool" data-zh="静湖">Silent Pool</h2>
+        <p data-en="A first-person puzzle game about arriving somewhere unfamiliar and learning its rules by listening, looking and trying things out." data-zh="一款第一人称叙事解谜游戏。玩家来到一座陌生的英国村庄，听不懂当地人的语言，只能靠观察、倾听和试探，逐渐弄清这里的规矩。">A first-person puzzle game about arriving somewhere unfamiliar and learning its rules by listening, looking and trying things out.</p>
+      </header>
+      <div class="pool-jump case-jump">
+        <a href="#pool-play" data-en="Play" data-zh="试玩">Play</a>
+        <a href="#pool-sounds" data-en="Sound library" data-zh="声音试听">Sound library</a>
+        <a href="#pool-cubase" data-en="Cubase projects" data-zh="Cubase 工程">Cubase projects</a>
+        <a href="#pool-boards" data-en="Design boards" data-zh="设计与脚本">Design boards</a>
+        <a href="#pool-downloads" data-en="Downloads" data-zh="完整文件">Downloads</a>
+      </div>
+      <article class="pool-play" id="pool-play">
+        <figure><img src="assets/silent-pool/cover.webp" loading="lazy" width="1440" height="810" alt=""></figure>
+        <div class="pool-play-copy">
+          <h3 data-en="Play Silent Pool" data-zh="试玩《静湖》">Play Silent Pool</h3>
+          <p data-en="Explore the station, village and lakeshore in your browser. Use a computer with a keyboard and mouse." data-zh="在浏览器里探索车站、村庄和湖边。请用电脑、键盘和鼠标体验。">Explore the station, village and lakeshore in your browser. Use a computer with a keyboard and mouse.</p>
+          <a class="pool-button" href="silent-pool/play/" target="_blank" rel="noopener" data-en="Launch game ↗" data-zh="打开游戏 ↗">Launch game ↗</a>
+          <a class="pool-inline" href="#pool-downloads" data-en="Get the offline build" data-zh="下载离线版">Get the offline build</a>
+        </div>
+      </article>
+      <div class="pool-scenes" data-image-gallery>
+        <button class="pool-shot" type="button" data-gallery-image="silent-pool/game-station.webp">
+          <img src="assets/silent-pool/game-station.webp" loading="lazy" width="1280" height="720" alt="">
+          <span data-en="I · The station" data-zh="第一幕 · 车站">I · The station</span>
+        </button>
+        <button class="pool-shot" type="button" data-gallery-image="silent-pool/game-village.webp">
+          <img src="assets/silent-pool/game-village.webp" loading="lazy" width="1280" height="720" alt="">
+          <span data-en="II · The village" data-zh="第二幕 · 村庄">II · The village</span>
+        </button>
+        <button class="pool-shot" type="button" data-gallery-image="silent-pool/game-lake.webp">
+          <img src="assets/silent-pool/game-lake.webp" loading="lazy" width="1280" height="720" alt="">
+          <span data-en="III · The lakeshore" data-zh="第三幕 · 湖边">III · The lakeshore</span>
+        </button>
+      </div>
+      <section class="pool-section pool-role" aria-labelledby="pool-role-title">
+        <h3 id="pool-role-title" data-en="My role · Game audio" data-zh="我的分工 · 游戏声音">My role · Game audio</h3>
+        <div>
+          <p data-en="I worked on the score, environmental sound and effects across the three chapters. At the station, I layered the platform ambience with train arrivals, footsteps and the clicks of the lockbox. In the village, I edited sounds for the textile workshop and the shop’s listening puzzle. By the lake, I separated the canopy, insects, reeds and water into individual tracks so they could sit at different levels in the scene." data-zh="我负责三个章节的配乐、环境声和交互音效。车站里，我分别处理站台底声、列车进站、脚步和密码箱的几种反馈。村庄里，我剪辑了织物工坊的声音，也为商店里的听音谜题准备了提示和反馈。到了湖边，我把树冠、虫鸣、芦苇和水声拆成独立音轨，便于在场景里分别调整响度。">I worked on the score, environmental sound and effects across the three chapters. At the station, I layered the platform ambience with train arrivals, footsteps and the clicks of the lockbox. In the village, I edited sounds for the textile workshop and the shop’s listening puzzle. By the lake, I separated the canopy, insects, reeds and water into individual tracks so they could sit at different levels in the scene.</p>
+        </div>
+      </section>
+      <section class="pool-section" id="pool-sounds" aria-labelledby="pool-sounds-title">
+        <div class="pool-heading">
+          <h3 id="pool-sounds-title" data-en="Sound library" data-zh="声音试听">Sound library</h3>
+          <p data-en="Listen to all 93 exports. Choose a scene, or search for a sound by name." data-zh="93 条交付声音均可试听。可以按场景筛选，也可以按名称查找。">Listen to all 93 exports. Choose a scene, or search for a sound by name.</p>
+        </div>
+        <div id="pool-library"><p data-en="Loading the sound library…" data-zh="正在加载声音目录…">Loading the sound library…</p></div>
+      </section>
+      <section class="pool-section" id="pool-cubase" aria-labelledby="pool-cubase-title">
+        <div class="pool-heading">
+          <h3 id="pool-cubase-title" data-en="Inside Cubase" data-zh="Cubase 制作工程">Inside Cubase</h3>
+          <p data-en="The sound library links each export to its corresponding project. Open a timeline image to inspect the tracks in more detail." data-zh="声音目录里注明了每条成品对应的工程。点击时间线截图，可以放大查看各轨的素材和编排。">The sound library links each export to its corresponding project. Open a timeline image to inspect the tracks in more detail.</p>
+        </div>
+        <div class="pool-sessions" data-image-gallery>
+          <button class="pool-shot" type="button" data-gallery-image="silent-pool/cubase-station.webp">
+            <img src="assets/silent-pool/cubase-station.webp" loading="lazy" width="1700" height="1014" data-alt-en="Cubase arrangement for the station background mix" data-alt-zh="车站背景混音的 Cubase 时间线" alt="Cubase arrangement for the station background mix">
+            <span data-en="Station background mix · Cubase timeline" data-zh="车站背景混音 · Cubase 时间线">Station background mix · Cubase timeline</span>
+          </button>
+          <button class="pool-shot" type="button" data-gallery-image="silent-pool/cubase-old-air.webp">
+            <img src="assets/silent-pool/cubase-old-air.webp" loading="lazy" width="1705" height="982" data-alt-en="Cubase tracks for old station wind, birds and other ambient sounds" data-alt-zh="旧车站风声、鸟鸣等环境声的 Cubase 分轨" alt="Cubase tracks for old station wind, birds and other ambient sounds">
+            <span data-en="Old station ambience · Cubase timeline" data-zh="旧车站环境声 · Cubase 时间线">Old station ambience · Cubase timeline</span>
+          </button>
+          <button class="pool-shot" type="button" data-gallery-image="silent-pool/cubase-workshop.webp">
+            <img src="assets/silent-pool/cubase-workshop.webp" loading="lazy" width="1705" height="982" data-alt-en="Cubase tracks for cloth, scissors, thread and the workshop room tone" data-alt-zh="布料、剪刀、线轴与室内底声在 Cubase 的轨道编排" alt="Cubase tracks for cloth, scissors, thread and the workshop room tone">
+            <span data-en="Textile workshop · Cubase timeline" data-zh="织物工坊 · Cubase 时间线">Textile workshop · Cubase timeline</span>
+          </button>
+        </div>
+      </section>
+      <section class="pool-section" id="pool-boards" aria-labelledby="pool-boards-title">
+        <div class="pool-heading">
+          <h3 id="pool-boards-title" data-en="Design and script" data-zh="设计与脚本">Design and script</h3>
+        </div>
+        <div class="pool-documents">
+          <article>
+            <h4 data-en="Game concept and mechanics" data-zh="游戏概念与机制">Game concept and mechanics</h4>
+            <p data-en="Early design notes on the looping village, hidden rules and how the player discovers them." data-zh="早期设计笔记，记录村庄循环、隐藏规则，以及玩家怎样发现这些规则。">Early design notes on the looping village, hidden rules and how the player discovers them.</p>
+            <a href="assets/silent-pool/game-design-board.pdf" target="_blank" rel="noopener" data-en="Open Miro export · PDF, 26 pages" data-zh="查看 Miro 原板 PDF · 26 页">Open Miro export · PDF, 26 pages</a>
+            <a href="https://miro.com/app/board/uXjVEK7dGh0=/?share_link_id=373374452302" target="_blank" rel="noopener" data-en="Open original Miro board ↗" data-zh="打开 Miro 原板 ↗">Open original Miro board ↗</a>
+          </article>
+          <article>
+            <h4 data-en="Silent Pool script" data-zh="《静湖》脚本">Silent Pool script</h4>
+            <p data-en="The team’s script document covers dialogue, interaction triggers, and the picture and sound cues for each scene." data-zh="团队脚本文档，收录各场景的对白、交互触发条件、画面和声音提示。">The team’s script document covers dialogue, interaction triggers, and the picture and sound cues for each scene.</p>
+            <a href="assets/silent-pool/silent-pool-script-board.pdf" target="_blank" rel="noopener" data-en="Open Miro export · PDF, 8 pages" data-zh="查看 Miro 原板 PDF · 8 页">Open Miro export · PDF, 8 pages</a>
+            <a href="assets/silent-pool/silent-pool-script.pdf" target="_blank" rel="noopener" data-en="Read the script in A4 · PDF, 30 pages" data-zh="查看 A4 脚本文档 PDF · 30 页">Read the script in A4 · PDF, 30 pages</a>
+            <a href="https://miro.com/app/board/uXjVECrL12k=/?share_link_id=280383800729" target="_blank" rel="noopener" data-en="Open original Miro board ↗" data-zh="打开 Miro 原板 ↗">Open original Miro board ↗</a>
+          </article>
+        </div>
+      </section>
+      <section class="pool-section" id="pool-downloads" aria-labelledby="pool-downloads-title">
+        <div class="pool-heading">
+          <h3 id="pool-downloads-title" data-en="Project files" data-zh="完整文件">Project files</h3>
+          <p data-en="Download the playable offline build, the original WAV exports, or all the Cubase sessions and their media. Extract the Cubase ZIPs to the same location so the GAME folder stays together." data-zh="可以下载离线试玩包、原始 WAV，或包含工程和配套素材的 Cubase 分卷。把各分卷解压到同一位置，保留合并后的 GAME 目录。">Download the playable offline build, the original WAV exports, or all the Cubase sessions and their media. Extract the Cubase ZIPs to the same location so the GAME folder stays together.</p>
+        </div>
+        <div class="pool-documents" id="pool-release-links"></div>
+        <details class="pool-index" id="pool-file-index">
+          <summary data-en="Browse every source file" data-zh="查看完整文件目录">Browse every source file</summary>
+          <div id="pool-source-files"></div>
+        </details>
+      </section>
+    </section>
 
     <div class="wrap cases" id="cases"></div>
     <noscript><div class="wrap no-js"><p>Design case studies / 交互案例</p><a href="assets/database.pdf">AI-Driven Virtual Database</a> · <a href="assets/weather.pdf">Weather AI</a> · <a href="assets/alzheimers.pdf">The Abyss of Alzheimer’s Disease</a></div></noscript>

@@ -64,7 +64,9 @@
   const plainName = (track) => pathParts(track).at(-1).slice(0, -4);
   function trackNames(track) {
     const base = plainName(track);
-    const en = base.replaceAll("_", " ").replace(/^./, (s) => s.toUpperCase());
+    const en = base === "silent pool master"
+      ? "Silent Pool Mix All Sound"
+      : base.replaceAll("_", " ").replace(/^./, (s) => s.toUpperCase());
     return [en, chinese[base.toLowerCase()] ?? en];
   }
   function locationNames(track) {
@@ -97,7 +99,7 @@
     if (tracks || wasLoading) return;
     wasLoading = true;
     try {
-      tracks = await fetchIndex("sounds.json?v=3");
+      tracks = await fetchIndex("sounds.json?v=4");
       buildLibrary();
     } catch {
       library.textContent = label("Sound library unavailable. Reload this page to try again.", "暂时无法加载声音目录，请刷新页面重试。");
@@ -136,6 +138,7 @@
     const empty = element("p");
     library.replaceChildren(tools, list, empty);
     const rows = new Map();
+    const shownProjects = new Map();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let playbackError = false;
 
@@ -203,36 +206,125 @@
 
     function projectImages(track) {
       const proof = element("div", "", "pool-proof");
-      const covers = [{ file: track.screenshot, en: "Cubase arrangement", zh: "Cubase 工程时间线" }, ...(track.extraScreenshots || [])];
-      for (const cover of covers) {
-        const caption = label(cover.en, cover.zh);
-        const figure = element("figure", "", "pool-proof-figure");
-        const title = element("figcaption", caption);
-        const zoom = element("button", label("Actual size", "原始尺寸"), "pool-proof-zoom");
-        zoom.type = "button";
-        zoom.setAttribute("aria-pressed", "false");
-        const viewport = element("div", "", "pool-proof-viewport");
-        viewport.tabIndex = 0;
-        if (cover.detail) viewport.classList.add("is-detail");
-        viewport.setAttribute("aria-label", caption);
-        const image = element("img");
-        image.alt = trackName(track) + " · " + caption;
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.src = "assets/" + cover.file;
-        viewport.append(image);
-        zoom.addEventListener("click", () => {
-          const actual = viewport.classList.toggle("is-zoomed");
-          zoom.setAttribute("aria-pressed", String(actual));
-          zoom.textContent = actual ? label("Fit to width", "适合宽度") : label("Actual size", "原始尺寸");
-          if (!actual) viewport.scrollTo(0, 0);
-        });
-        const header = element("div", "", "pool-proof-caption");
-        header.append(title, zoom);
-        figure.append(header, viewport);
-        proof.append(figure);
+      const covers = [
+        { file: track.screenshot, en: "Cubase arrangement", zh: "Cubase 工程时间线", ...track.screenshotCaption },
+        ...(track.extraScreenshots || []),
+      ];
+      let index = shownProjects.get(track) ?? 0;
+      const figure = element("figure", "", "pool-proof-figure");
+      const header = element("figcaption", "", "pool-proof-caption");
+      const title = element("span");
+      const zoom = element("button", "", "pool-proof-zoom");
+      zoom.type = "button";
+      const viewport = element("div", "", "pool-proof-viewport");
+      const image = element("img");
+      image.loading = "lazy";
+      image.decoding = "async";
+      const counter = element("span");
+      counter.setAttribute("aria-live", "polite");
+      const controls = element("div", "", "pool-proof-controls");
+      const previous = element("button", "‹");
+      const next = element("button", "›");
+      previous.type = next.type = "button";
+      previous.setAttribute("aria-label", label("Previous screenshot", "上一张工程截图"));
+      next.setAttribute("aria-label", label("Next screenshot", "下一张工程截图"));
+      controls.append(previous, counter, next);
+      header.append(title, zoom);
+      viewport.append(image);
+      figure.append(header, viewport);
+      if (covers.length > 1) proof.append(controls);
+      proof.append(figure);
+
+      function setZoom(actual) {
+        viewport.classList.toggle("is-zoomed", actual);
+        viewport.tabIndex = actual ? 0 : -1;
+        zoom.setAttribute("aria-pressed", String(actual));
+        zoom.textContent = actual ? label("Fit to width", "适合宽度") : label("Actual size", "原始尺寸");
+        if (!actual) viewport.scrollTo(0, 0);
       }
+      function showFrame() {
+        const cover = covers[index];
+        const caption = label(cover.en, cover.zh);
+        title.textContent = caption;
+        viewport.setAttribute("aria-label", caption);
+        viewport.classList.toggle("is-detail", Boolean(cover.detail));
+        image.alt = trackName(track) + " · " + caption;
+        image.src = "assets/" + cover.file;
+        if (cover.width && cover.height) {
+          image.width = cover.width;
+          image.height = cover.height;
+        } else {
+          image.removeAttribute("width");
+          image.removeAttribute("height");
+        }
+        counter.textContent = `${index + 1} / ${covers.length}`;
+        setZoom(false);
+      }
+      function step(direction) {
+        index = (index + direction + covers.length) % covers.length;
+        shownProjects.set(track, index);
+        showFrame();
+        if (!reducedMotion.matches) figure.animate(
+          [{ opacity: .35, transform: `translateX(${direction * 5}px)` }, { opacity: 1, transform: "none" }],
+          { duration: 190, easing: "ease-out" }
+        );
+      }
+      zoom.addEventListener("click", () => setZoom(!viewport.classList.contains("is-zoomed")));
+      previous.addEventListener("click", () => step(-1));
+      next.addEventListener("click", () => step(1));
+      showFrame();
       return proof;
+    }
+    function projectDisclosure(track) {
+      const details = element("details", "", "pool-track-project");
+      const count = 1 + (track.extraScreenshots?.length || 0);
+      const title = element("summary", label("Cubase screenshots", "Cubase 工程截图") + " · " + count);
+      const panel = element("div", "", "pool-proof-panel");
+      details.append(title, panel);
+      details.open = openedProjects.has(track.file);
+      let animation;
+      let expanded = details.open;
+
+      function remember(open) {
+        expanded = open;
+        if (open) {
+          openedProjects.add(track.file);
+          if (!panel.firstChild) panel.append(projectImages(track));
+        } else {
+          openedProjects.delete(track.file);
+        }
+      }
+      if (expanded) remember(true);
+      details.addEventListener("toggle", () => {
+        if (details.isConnected && !animation) remember(details.open);
+      });
+      title.addEventListener("click", (event) => {
+        if (reducedMotion.matches && !animation) return;
+        event.preventDefault();
+        const opening = !expanded;
+        const fromHeight = details.open ? panel.getBoundingClientRect().height : 0;
+        const fromOpacity = animation ? getComputedStyle(panel).opacity : opening ? 0 : 1;
+        animation?.cancel();
+        remember(opening);
+        details.open = true;
+        panel.inert = !opening;
+        const targetHeight = opening ? panel.getBoundingClientRect().height : 0;
+        panel.classList.add("is-animating");
+        const motion = panel.animate([
+          { height: `${fromHeight}px`, opacity: fromOpacity },
+          { height: `${targetHeight}px`, opacity: opening ? 1 : 0 },
+        ], { duration: 320, easing: "cubic-bezier(.2,.7,.25,1)", fill: "both" });
+        animation = motion;
+        motion.onfinish = () => {
+          if (animation !== motion) return;
+          details.open = opening;
+          panel.inert = false;
+          panel.classList.remove("is-animating");
+          motion.cancel();
+          animation = null;
+        };
+      });
+      return details;
     }
     function makeRow(track) {
       const row = element("article", "", "pool-track");
@@ -246,21 +338,7 @@
       const duration = element("time", lengthLabel(track.seconds));
       duration.className = "pool-player-anchor";
       row.append(play, name, duration);
-      if (track.screenshot) {
-        const details = element("details", "", "pool-track-project");
-        const count = 1 + (track.extraScreenshots?.length || 0);
-        const title = element("summary", label("Cubase screenshots", "Cubase 工程截图") + " · " + count);
-        details.append(title);
-        details.open = openedProjects.has(track.file);
-        if (details.open) details.append(projectImages(track));
-        details.addEventListener("toggle", () => {
-          if (details.open) {
-            openedProjects.add(track.file);
-            if (!details.querySelector(".pool-proof")) details.append(projectImages(track));
-          } else openedProjects.delete(track.file);
-        });
-        row.append(details);
-      }
+      if (track.screenshot) row.append(projectDisclosure(track));
       rows.set(track, { row, play });
       return row;
     }
@@ -273,6 +351,7 @@
       if (current && !visible.includes(current)) audio.pause();
       rows.clear();
       list.replaceChildren(...visible.map(makeRow));
+      list.classList.toggle("is-short", visible.length <= 6);
       if (rows.has(current)) rows.get(current).row.querySelector(".pool-player-anchor").after(player);
       list.hidden = !visible.length;
       empty.hidden = Boolean(visible.length);

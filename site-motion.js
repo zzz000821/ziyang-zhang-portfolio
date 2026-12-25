@@ -186,7 +186,7 @@ const portfolioMotion = (() => {
 
   document.addEventListener("click", (event) => {
     if (reduced.matches || event.button !== 0 || event.detail === 0 ||
-        event.target.closest("video, audio, dialog, input, select, textarea")) return;
+        event.target.closest('a[href^="#"], #back-to-top, video, audio, dialog, input, select, textarea')) return;
     if (home) {
       lastClick = performance.now();
       schedule();

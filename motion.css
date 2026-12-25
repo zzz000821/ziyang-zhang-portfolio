@@ -335,37 +335,69 @@ body { line-height: 1.67; }
   pointer-events: none;
 }
 
+#viewer:not(.actual-size) .viewer-image { touch-action: pan-y pinch-zoom; }
+
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-soft-route]) .masthead-copy { animation: opening-title .84s cubic-bezier(.22, .61, .36, 1); }
   :root:not([data-soft-route]) .masthead-art { animation: opening-title 1s ease-out; }
   :root:not([data-soft-route]) .route-heading h2 { animation: opening-title .64s cubic-bezier(.22, .61, .36, 1); }
   .route-heading::before { animation: field-entry 1.15s ease-out, field-drift 8s 1.15s ease-in-out infinite alternate; }
   .route-heading::after { animation: accent-rail .86s cubic-bezier(.22, .61, .36, 1); }
-  .footer.in-view .footer-next { animation: opening-title .65s ease-out; }
+  .footer.in-view .footer-next { animation: opening-title .44s ease-out; }
   .footer.route-enter::before { animation: field-drift 9s ease-in-out infinite alternate; }
   .footer.in-view::before { animation: field-entry 1s ease-out, field-drift 9s 1s ease-in-out infinite alternate; }
   [data-scroll-edge="top"] .reading-progress::after { animation: arrival-flash .75s ease-out; }
   [data-scroll-edge="top"] .route-heading::after { animation-name: accent-rail, arrival-flash; }
   [data-scroll-edge="bottom"] .footer::after { animation: accent-rail .76s ease-out; }
   .site-click-spark { animation: click-spark .52s ease-out both; }
+  #viewer[open] { animation: gallery-open 250ms cubic-bezier(.2, .65, .28, 1) both; }
+  #viewer[open]::backdrop { animation: gallery-backdrop 220ms ease-out both; }
 
   [data-view-transition] .top { view-transition-name: portfolio-nav; }
   ::view-transition { pointer-events: none; }
   ::view-transition-group(root),
   ::view-transition-group(portfolio-nav) {
-    animation-duration: 320ms;
-    animation-timing-function: cubic-bezier(.22, .62, .36, 1);
+    animation-duration: 540ms;
+    animation-timing-function: cubic-bezier(.28, .62, .27, 1);
   }
-  ::view-transition-old(root) { animation: soft-route-out 320ms cubic-bezier(.22, .62, .36, 1) both; }
-  ::view-transition-new(root) { animation: soft-route-in 320ms cubic-bezier(.22, .62, .36, 1) both; }
+  ::view-transition-old(root) { animation: soft-route-out 540ms linear both; }
+  ::view-transition-new(root) { animation: soft-route-in 540ms linear both; }
 }
 @keyframes soft-route-out {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-6px); }
+  0% { opacity: 1; transform: translateY(0); animation-timing-function: ease-in; }
+  35% { opacity: .78; transform: translateY(-7px); }
+  68%, 100% { opacity: 0; transform: translateY(-17px); }
 }
 @keyframes soft-route-in {
-  from { opacity: 0; transform: translateY(9px); }
-  to { opacity: 1; transform: translateY(0); }
+  0%, 23% { opacity: 0; transform: translateY(22px); animation-timing-function: ease-out; }
+  55% { opacity: .62; transform: translateY(9px); animation-timing-function: cubic-bezier(.22, .65, .3, 1); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes gallery-open {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gallery-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.collab-archive, .pool-game-chapter, .extra-clips)::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      interpolate-size: allow-keywords;
+      transition: block-size 290ms cubic-bezier(.24, .65, .3, 1),
+        opacity 240ms ease, content-visibility 290ms allow-discrete;
+    }
+    :is(.collab-archive, .pool-game-chapter, .extra-clips)[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+    #pool-game-gallery .pool-game-chapter[open] .pool-scenes { animation: none; }
+  }
 }
 @keyframes opening-title {
   from { opacity: .43; transform: translateY(1rem); }

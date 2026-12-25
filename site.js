@@ -430,9 +430,12 @@ const next = document.querySelector("#next");
 const close = document.querySelector("#close-viewer");
 const referenceZoom = document.querySelector("#reference-zoom");
 const imagePane = display.parentElement;
+const routeMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let images = [];
 let selected = 0;
 let opener;
+let imageRevision = 0;
+let imageMotion;
 
 function showPage() {
   const item = images[selected];
@@ -455,6 +458,8 @@ function showPage() {
 }
 
 function openViewer(items, index, button) {
+  imageRevision += 1;
+  imageMotion?.cancel();
   images = items;
   selected = index;
   opener = button;
@@ -467,7 +472,20 @@ function turnPage(offset) {
   const candidate = selected + offset;
   if (candidate < 0 || candidate >= images.length) return;
   selected = candidate;
-  showPage();
+  const revision = ++imageRevision;
+  const pending = new Image();
+  pending.src = "assets/" + images[selected].file;
+  pending.decode().catch(() => {}).then(() => {
+    if (!viewer.open || revision !== imageRevision) return;
+    imageMotion?.cancel();
+    showPage();
+    if (!routeMotion.matches) {
+      imageMotion = display.animate([
+        { opacity: .38, transform: `translateX(${offset * 14}px)` },
+        { opacity: 1, transform: "none" },
+      ], { duration: 265, easing: "cubic-bezier(.2,.65,.28,1)" });
+    }
+  });
 }
 
 work.addEventListener("click", (event) => {
@@ -699,7 +717,12 @@ referenceZoom.addEventListener("click", () => {
   const actual = viewer.classList.toggle("actual-size");
   referenceZoom.textContent = actual ? local(["Fit to width", "适合屏幕"]) : local(["Actual size", "原始尺寸"]);
 });
-viewer.addEventListener("close", () => opener?.focus());
+viewer.addEventListener("close", () => {
+  if (viewer.open) return;
+  imageRevision += 1;
+  imageMotion?.cancel();
+  opener?.focus();
+});
 viewer.addEventListener("keydown", (event) => {
   if (viewer.classList.contains("actual-size")) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -707,6 +730,20 @@ viewer.addEventListener("keydown", (event) => {
     turnPage(event.key === "ArrowLeft" ? -1 : 1);
   }
 });
+
+let viewerSwipe;
+imagePane.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "touch" || !event.isPrimary || viewer.classList.contains("actual-size")) return;
+  viewerSwipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+});
+imagePane.addEventListener("pointerup", (event) => {
+  if (viewerSwipe?.id !== event.pointerId) return;
+  const x = event.clientX - viewerSwipe.x;
+  const y = event.clientY - viewerSwipe.y;
+  viewerSwipe = undefined;
+  if (Math.abs(x) >= 46 && Math.abs(x) > Math.abs(y) * 1.5) turnPage(x < 0 ? 1 : -1);
+});
+imagePane.addEventListener("pointercancel", () => { viewerSwipe = undefined; });
 
 const switcher = document.querySelector("#language");
 const interactionFrame = document.querySelector("#td-interaction-frame");
@@ -797,6 +834,7 @@ function focusContent(section, scroll = false) {
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
   if (scroll) heading.scrollIntoView({ block: "start", behavior: "instant" });
+  return heading;
 }
 
 document.querySelector(".skip").addEventListener("click", (event) => {
@@ -839,6 +877,10 @@ function routeFor(anchor) {
   return Object.hasOwn(projectView, anchor) ? projectView[anchor] : "home";
 }
 
+function pauseMedia(container) {
+  container.querySelectorAll("video, audio").forEach((media) => media.pause());
+}
+
 function showView(anchor, moveFocus, smooth = false) {
   const active = routeFor(anchor);
   const root = document.documentElement;
@@ -847,9 +889,7 @@ function showView(anchor, moveFocus, smooth = false) {
   if (viewer.open) viewer.close();
   for (const view of views) {
     const visible = view.dataset.view === active || (active !== "home" && view.dataset.view === "inner");
-    if (!visible && !view.hidden) {
-      view.querySelectorAll("video, audio").forEach((media) => media.pause());
-    }
+    if (!visible && !view.hidden) pauseMedia(view);
     view.hidden = !visible;
   }
   if (active === "td-interactions" && !interactionFrame.hasAttribute("src")) {
@@ -899,16 +939,38 @@ function showView(anchor, moveFocus, smooth = false) {
   else window.scrollTo({ top: 0, behavior });
   if (moveFocus) {
     const visibleView = views.find((view) => view.dataset.view === active);
-    focusContent(routeAnchor && target ? target : visibleView);
+    const heading = focusContent(routeAnchor && target ? target : visibleView);
+    if (smooth) markArrival(heading);
   }
 }
 
 const routeRoot = document.documentElement;
 const mainContent = document.getElementById("main");
-const routeMotion = matchMedia("(prefers-reduced-motion: reduce)");
+mainContent.addEventListener("toggle", (event) => {
+  if (event.target instanceof HTMLDetailsElement && !event.target.open) pauseMedia(event.target);
+}, true);
 let routeRevision = 0;
 let viewTransition;
 let pageFades = [];
+let arrivalObserver;
+let arrivalMotion;
+
+function markArrival(heading) {
+  if (!heading || typeof heading.animate !== "function") return;
+  const reveal = () => {
+    arrivalMotion = heading.animate([
+      { opacity: .63, transform: "translateY(6px)" },
+      { opacity: 1, transform: "none" },
+    ], { duration: 370, easing: "ease-out" });
+  };
+  if (typeof IntersectionObserver !== "function") return reveal();
+  arrivalObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (arrivalObserver === observer && !routeMotion.matches) reveal();
+  }, { rootMargin: "0px 0px -12% 0px", threshold: .65 });
+  arrivalObserver.observe(heading);
+}
 
 function clearPageFades() {
   pageFades.forEach((animation) => animation.cancel());
@@ -916,19 +978,23 @@ function clearPageFades() {
 }
 
 function fadePage(from, to, duration, easing) {
+  const entering = from < to;
   pageFades = [mainContent, footer].map((part) => part.animate(
-    [{ opacity: from }, { opacity: to }], { duration, easing, fill: "both" }
+    [
+      { opacity: from, transform: entering ? "translateY(18px)" : "none" },
+      { opacity: to, transform: entering ? "none" : "translateY(-10px)" },
+    ], { duration, easing, fill: "both" }
   ));
   return Promise.all(pageFades.map((animation) => animation.finished));
 }
 
 async function fadeToView(anchor, revision) {
   try {
-    await fadePage(1, .12, 120, "ease-in");
+    await fadePage(1, .14, 180, "ease-in");
     if (revision !== routeRevision) return;
     clearPageFades();
     showView(anchor, true);
-    await fadePage(.12, 1, 245, "ease-out");
+    await fadePage(.14, 1, 350, "cubic-bezier(.22,.65,.3,1)");
   } catch {
     // A later navigation can cancel either phase.
   } finally {
@@ -943,6 +1009,9 @@ function changeRoute() {
   viewTransition = undefined;
   routeRoot.removeAttribute("data-view-transition");
   clearPageFades();
+  arrivalObserver?.disconnect();
+  arrivalObserver = undefined;
+  arrivalMotion?.cancel();
   const sameView = routeRoot.dataset.activeView === routeFor(anchor);
   if (sameView || routeMotion.matches) {
     showView(anchor, true, sameView && !routeMotion.matches);
@@ -991,5 +1060,9 @@ document.addEventListener("click", (event) => {
 });
 window.addEventListener("hashchange", changeRoute);
 routeMotion.addEventListener("change", () => {
-  if (routeMotion.matches && (viewTransition || pageFades.length)) changeRoute();
+  if (!routeMotion.matches) return;
+  imageMotion?.cancel();
+  arrivalObserver?.disconnect();
+  arrivalMotion?.cancel();
+  if (viewTransition || pageFades.length) changeRoute();
 });

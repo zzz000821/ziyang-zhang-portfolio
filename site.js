@@ -659,7 +659,8 @@ function mountPortraits(gallery) {
 [portraits, profilePortraits].forEach(mountPortraits);
 
 document.querySelectorAll("[data-image-gallery]").forEach((gallery) => {
-  const buttons = [...gallery.querySelectorAll("[data-gallery-image]")];
+  const buttons = [...gallery.querySelectorAll("[data-gallery-image]")]
+    .filter((button) => button.closest("[data-image-gallery]") === gallery);
   const items = buttons.map((button) => {
     const caption = button.querySelector("span:not(.portrait-label)");
     if (!caption) return { file: button.dataset.galleryImage };
@@ -669,20 +670,31 @@ document.querySelectorAll("[data-image-gallery]").forEach((gallery) => {
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => openViewer(items, index, button));
   });
+  const start = gallery.querySelector("[data-gallery-start]");
+  if (start && items.length && start.closest("[data-image-gallery]") === gallery) {
+    start.addEventListener("click", () => openViewer(items, 0, start));
+  }
 });
 
 prev.addEventListener("click", () => turnPage(-1));
 next.addEventListener("click", () => turnPage(1));
 close.addEventListener("click", () => viewer.close());
-document.getElementById("across-references").addEventListener("click", (event) => {
-  const link = event.target.closest("[data-reference-page]");
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
+const referenceLinks = [...document.querySelectorAll("[data-reference-page]")];
+const referenceItems = referenceLinks.map((link) => {
   const title = link.closest(".reference-card").querySelector("h6");
   const { en = title.textContent, zh = title.textContent } = title.dataset;
   const file = link.getAttribute("href").slice("assets/".length);
-  openViewer([{ file, label: [en, zh], reference: true }], 0, link);
+  return { file, label: [en, zh], reference: true };
 });
+referenceLinks.forEach((link, index) => {
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openViewer(referenceItems, index, link);
+  });
+});
+const researchNotes = document.getElementById("open-research-notes");
+researchNotes.addEventListener("click", () => openViewer(referenceItems, 0, researchNotes));
 referenceZoom.addEventListener("click", () => {
   const actual = viewer.classList.toggle("actual-size");
   referenceZoom.textContent = actual ? local(["Fit to width", "适合屏幕"]) : local(["Actual size", "原始尺寸"]);
@@ -778,6 +790,25 @@ const projectView = {
   profile: "profile", contact: "profile",
 };
 
+function focusContent(section, scroll = false) {
+  const headings = "h1, h2, h3, h4";
+  const heading = section?.matches(headings) ? section : section?.querySelector(headings);
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  if (scroll) heading.scrollIntoView({ block: "start", behavior: "instant" });
+}
+
+document.querySelector(".skip").addEventListener("click", (event) => {
+  event.preventDefault();
+  const active = document.documentElement.dataset.activeView;
+  const target = document.getElementById(location.hash.slice(1));
+  const currentSection = target?.closest("[data-view]")?.dataset.view === active
+    ? target
+    : views.find((view) => view.dataset.view === active);
+  focusContent(currentSection, true);
+});
+
 document.querySelectorAll("video, audio").forEach((media) => {
   mountSeekablePlayer(media, (button, zh, en) => {
     button.dataset.zh = zh;
@@ -864,13 +895,7 @@ function showView(animateFocus) {
   else window.scrollTo(0, 0);
   if (animateFocus) {
     const visibleView = views.find((view) => view.dataset.view === active);
-    const focusTarget = routeAnchor && target ? target : visibleView;
-    const headings = "h1, h2, h3, h4";
-    const heading = focusTarget?.matches(headings) ? focusTarget : focusTarget?.querySelector(headings);
-    if (heading) {
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-    }
+    focusContent(routeAnchor && target ? target : visibleView);
   }
 }
 

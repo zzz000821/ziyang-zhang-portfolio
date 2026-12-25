@@ -7,7 +7,12 @@
   background: #211923;
   color: #faf3ed;
 }
-.work-feature .work-cover { grid-area: 1 / 2; aspect-ratio: 3 / 1; border-radius: 0; }
+.work-feature .work-cover {
+  grid-area: 1 / 2;
+  aspect-ratio: 3 / 1;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 68% 36%, #493c42, #292431 72%);
+}
 .work-index .work-feature span {
   grid-area: 1 / 1; align-self: center; margin: 0;
   padding: clamp(1.1rem, 4vw, 3rem);
@@ -17,9 +22,15 @@
 
 .pool-case { --pool-line: #dcd3e3; --pool-dark: #211923; --pool-paper: #faf8fb; }
 .pool-intro { max-width: 52rem; margin-inline: 0; }
-.pool-intro .pool-eyebrow { color: var(--blue); font-weight: 680; font-size: .9rem; }
+.pool-intro .pool-eyebrow { color: #dbc6f0; font-weight: 680; font-size: .9rem; }
 .pool-intro h2 { font-size: clamp(3.5rem, 10vw, 9rem); line-height: .99; margin: .1em 0 .15em; }
-.pool-intro > p:last-child { font-size: clamp(1rem, 2vw, 1.23rem); max-width: 39rem; }
+.pool-intro > p { font-size: clamp(1rem, 2vw, 1.23rem); max-width: 39rem; }
+.pool-intro > .pool-intro-role {
+  padding-inline-start: .85rem;
+  border-inline-start: 2px solid #bfa6e4;
+  font-size: 1rem;
+  font-weight: 650;
+}
 .pool-jump { margin: 1.35rem 0 1.65rem; }
 .pool-case [id^="pool-"] { scroll-margin-top: 9rem; }
 .pool-play {
@@ -175,6 +186,7 @@
 .pool-shot span, .pool-documents article { display: block; padding: .9rem 1.05rem; }
 .pool-documents h4 { margin: 0 0 .4rem; font-size: 1.13rem; }
 .pool-documents article a { display: block; margin-top: .4rem; width: fit-content; overflow-wrap: anywhere; }
+.pool-documents .pool-document-primary { color: var(--blue); font-weight: 700; }
 
 @media (max-width: 720px) {
   .pool-play, .pool-role { grid-template-columns: 1fr; }

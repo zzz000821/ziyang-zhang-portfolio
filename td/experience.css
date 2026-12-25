@@ -146,6 +146,9 @@ details dd { margin: 0; }
   font-size: .88rem;
 }
 .video-start[aria-disabled="true"] { cursor: progress; }
+.video-frame .video-start[aria-disabled="true"] {
+  background: linear-gradient(90deg, #39452e var(--media-progress, 0%), #0d111bea var(--media-progress, 0%));
+}
 .source { margin-block: .43rem .95rem; }
 .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .68rem; }
 .gallery h4 { grid-column: 1 / -1; color: var(--text); margin: .7rem 0 .08rem; }

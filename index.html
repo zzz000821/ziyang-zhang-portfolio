@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#191622">
   <meta name="description" content="Ziyang Zhang’s portfolio of interaction design, sound and TouchDesigner projects.">
   <title>Ziyang Zhang | Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <link rel="stylesheet" href="td-live.css?v=15">
   <link rel="stylesheet" href="motion.css?v=3">
-  <link rel="stylesheet" href="silent-pool.css?v=4">
+  <link rel="stylesheet" href="silent-pool.css?v=5">
   <script defer src="media-archive.js?v=9"></script>
   <script defer src="game-photo-galleries.js?v=13"></script>
-  <script defer src="media-player.js?v=1"></script>
+  <script defer src="media-player.js?v=2"></script>
   <script defer src="site-motion.js?v=3"></script>
-  <script defer src="site.js?v=30"></script>
+  <script defer src="site.js?v=31"></script>
   <script defer src="silent-pool.js?v=5"></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
     <span class="reading-progress" aria-hidden="true"></span>
   </header>
   <canvas class="home-motion-echo" aria-hidden="true"></canvas>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="masthead" id="work" aria-labelledby="hero-title" data-view="home">
       <div class="wrap masthead-inner">
         <header class="masthead-copy">
@@ -53,7 +53,7 @@
     <nav class="work wrap" id="projects" aria-labelledby="work-title" data-view="home">
       <h2 id="work-title" data-en="Browse work" data-zh="浏览作品">Browse work</h2>
       <div class="work-index">
-        <a class="work-feature" href="#silent-pool"><div class="work-cover"><img src="assets/silent-pool/cover.webp" alt="" loading="lazy" decoding="async"></div><span data-en="Game Competition · Silent Pool" data-zh="游戏竞赛作品 · 静湖">Game Competition · Silent Pool</span></a>
+        <a class="work-feature" href="#silent-pool"><div class="work-cover"><img src="assets/silent-pool/cover.webp" alt="" width="1440" height="810" fetchpriority="high" decoding="async"></div><span data-en="Game Competition · Silent Pool" data-zh="游戏竞赛作品 · 静湖">Game Competition · Silent Pool</span></a>
         <a href="#touchdesigner"><div class="work-cover"><img src="assets/td-top-frame-2.webp" alt="" loading="lazy" decoding="async"></div><span data-en="TouchDesigner" data-zh="TD 作品">TouchDesigner</span></a>
         <a href="#td-interactions"><div class="work-cover"><img src="assets/td-badges-still.webp" alt="" loading="lazy" decoding="async"></div><span data-en="TD Interactions" data-zh="TD 交互体验">TD Interactions</span></a>
         <a href="#sound"><div class="work-cover"><img src="assets/fc-sound-study-waveform.webp" alt="" loading="lazy" decoding="async"></div><span data-en="Sound" data-zh="声音作品">Sound</span></a>
@@ -268,17 +268,18 @@
           <div><strong data-en="Listen to the film’s audio" data-zh="单独听影片的声音">Listen to the film’s audio</strong><p data-en="Rain, cooking, phone calls and hospital sounds" data-zh="雨声、做饭声、电话铃声和医院里的声音">Rain, cooking, phone calls and hospital sounds</p></div>
           <audio controls preload="none" src="assets/awake-mix.mp3" aria-label="Are You Awake? soundtrack"></audio>
         </div>
-        <section class="case-media fc-prototype" id="awake-figma" aria-labelledby="fc-figma-title">
+        <section class="case-media fc-prototype" id="awake-figma" aria-labelledby="fc-figma-title" data-image-gallery>
           <h3 id="fc-figma-title" data-en="The Figma prototype" data-zh="Figma 交互原型">The Figma prototype</h3>
           <p data-en="The first screen shows a text message: ‘Are you awake?’ Tap it to open the conversation and see the two rooms side by side. The timeline marks the two parts of the day when both people are awake." data-zh="原型打开是一条锁屏消息「你醒着吗？」。点进去能看到聊天记录和并排的两个房间。时间轴上标了两段两个人都醒着的时间。">The first screen shows a text message: ‘Are you awake?’ Tap it to open the conversation and see the two rooms side by side. The timeline marks the two parts of the day when both people are awake.</p>
-          <div class="prototype-links">
-            <a href="https://www.figma.com/proto/qimGx6EgDIg3kFJWxehUAO/ARE-YOU-AWAKE-%E2%80%94-Two-Rooms--Eight-Hours-Apart?node-id=3-41&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=3%3A41" target="_blank" rel="noopener noreferrer" data-en="Try the prototype" data-zh="试玩原型">Try the prototype</a>
-            <a href="https://www.figma.com/design/qimGx6EgDIg3kFJWxehUAO/ARE-YOU-AWAKE-%E2%80%94-Two-Rooms--Eight-Hours-Apart?node-id=0-1" target="_blank" rel="noopener noreferrer" data-en="View the design file" data-zh="查看设计稿">View the design file</a>
+          <div class="resource-actions">
+            <button type="button" class="resource-primary" data-gallery-start data-en="View the three prototype screens" data-zh="查看三张原型界面">View the three prototype screens</button>
+            <a href="https://www.figma.com/proto/qimGx6EgDIg3kFJWxehUAO/ARE-YOU-AWAKE-%E2%80%94-Two-Rooms--Eight-Hours-Apart?node-id=3-41&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=3%3A41" target="_blank" rel="noopener noreferrer" data-en="Try the prototype on Figma ↗" data-zh="在 Figma 体验原型 ↗">Try the prototype on Figma ↗</a>
+            <a href="https://www.figma.com/design/qimGx6EgDIg3kFJWxehUAO/ARE-YOU-AWAKE-%E2%80%94-Two-Rooms--Eight-Hours-Apart?node-id=0-1" target="_blank" rel="noopener noreferrer" data-en="Open the Figma design file ↗" data-zh="打开 Figma 设计稿 ↗">Open the Figma design file ↗</a>
           </div>
           <div class="case-stills prototype-stills">
-            <button type="button" data-gallery-image="fc-figma-lock.png"><img src="assets/fc-figma-lock.png" alt="" width="393" height="852" loading="lazy"><span data-en="The message that opens the prototype" data-zh="从锁屏那条「你醒着吗？」进入原型">The message that opens the prototype</span></button>
-            <button type="button" data-gallery-image="fc-figma-rooms.png"><img src="assets/fc-figma-rooms.png" alt="" width="393" height="852" loading="lazy"><span data-en="Both rooms on the same screen" data-zh="在同一屏看见隔着八小时的两个房间">Both rooms on the same screen</span></button>
-            <button type="button" data-gallery-image="fc-figma-delay.png"><img src="assets/fc-figma-delay.png" alt="" width="393" height="852" loading="lazy"><span data-en="The brief windows when both people are awake" data-zh="两个人同时醒着的那两段时间">The brief windows when both people are awake</span></button>
+            <button type="button" data-gallery-image="fc-figma-lock.png"><img src="assets/fc-figma-lock.png" alt="" width="393" height="852" loading="lazy"><span data-en="Lock-screen message" data-zh="锁屏消息">Lock-screen message</span></button>
+            <button type="button" data-gallery-image="fc-figma-rooms.png"><img src="assets/fc-figma-rooms.png" alt="" width="393" height="852" loading="lazy"><span data-en="The two rooms side by side" data-zh="并排的两间房">The two rooms side by side</span></button>
+            <button type="button" data-gallery-image="fc-figma-delay.png"><img src="assets/fc-figma-delay.png" alt="" width="393" height="852" loading="lazy"><span data-en="When both people are awake" data-zh="两人同时醒着的时段">When both people are awake</span></button>
           </div>
         </section>
         <section class="case-media fc-media" aria-labelledby="fc-images-title">
@@ -417,6 +418,7 @@
         <p class="pool-eyebrow" data-en="Game competition · VIVERSE Spark" data-zh="游戏竞赛作品 · VIVERSE Spark">Game competition · VIVERSE Spark</p>
         <h2 id="pool-title" data-en="Silent Pool" data-zh="静湖">Silent Pool</h2>
         <p data-en="A first-person puzzle game about arriving somewhere unfamiliar and learning its rules by listening, looking and trying things out." data-zh="一款第一人称叙事解谜游戏。玩家来到一座陌生的英国村庄，听不懂当地人的语言，只能靠观察、倾听和试探，逐渐弄清这里的规矩。">A first-person puzzle game about arriving somewhere unfamiliar and learning its rules by listening, looking and trying things out.</p>
+        <p class="pool-intro-role" data-en="I led the overall game design, including the puzzles and level flow, and designed the score, ambience, footsteps and interaction sounds across all three chapters." data-zh="我负责游戏整体设计、玩法与关卡流程，以及三个章节的配乐、环境声、脚步声和交互音效。">I led the overall game design, including the puzzles and level flow, and designed the score, ambience, footsteps and interaction sounds across all three chapters.</p>
       </header>
       <div class="pool-jump case-jump">
         <a href="#pool-play" data-en="Play" data-zh="试玩">Play</a>
@@ -590,9 +592,9 @@
         </div>
       </section>
       <section class="pool-section pool-role" aria-labelledby="pool-role-title">
-        <h3 id="pool-role-title" data-en="My role · Game audio" data-zh="我的分工 · 游戏声音">My role · Game audio</h3>
+        <h3 id="pool-role-title" data-en="Sound across the three chapters" data-zh="三个章节的声音设计">Sound across the three chapters</h3>
         <div>
-          <p data-en="I worked on the score, environmental sound and effects across the three chapters. At the station, I layered the platform ambience with train arrivals, footsteps and the clicks of the lockbox. In the village, I edited sounds for the textile workshop and the shop’s listening puzzle. By the lake, I separated the canopy, insects, reeds and water into individual tracks so they could sit at different levels in the scene." data-zh="我负责三个章节的配乐、环境声和交互音效。车站里，我分别处理站台底声、列车进站、脚步和密码箱的几种反馈。村庄里，我剪辑了织物工坊的声音，也为商店里的听音谜题准备了提示和反馈。到了湖边，我把树冠、虫鸣、芦苇和水声拆成独立音轨，便于在场景里分别调整响度。">I worked on the score, environmental sound and effects across the three chapters. At the station, I layered the platform ambience with train arrivals, footsteps and the clicks of the lockbox. In the village, I edited sounds for the textile workshop and the shop’s listening puzzle. By the lake, I separated the canopy, insects, reeds and water into individual tracks so they could sit at different levels in the scene.</p>
+          <p data-en="At the station, I layered the platform ambience with train arrivals, footsteps and the clicks of the lockbox. In the village, I edited sounds for the textile workshop and the shop’s listening puzzle. By the lake, I separated the canopy, insects, reeds and water into individual tracks so they could sit at different levels in the scene." data-zh="车站里，我分别处理站台底声、列车进站、脚步和密码箱的几种反馈。村庄里，我剪辑了织物工坊的声音，也为商店里的听音谜题准备了提示和反馈。到了湖边，我把树冠、虫鸣、芦苇和水声拆成独立音轨，便于在场景里分别调整响度。">At the station, I layered the platform ambience with train arrivals, footsteps and the clicks of the lockbox. In the village, I edited sounds for the textile workshop and the shop’s listening puzzle. By the lake, I separated the canopy, insects, reeds and water into individual tracks so they could sit at different levels in the scene.</p>
         </div>
       </section>
       <section class="pool-section" id="pool-cubase" aria-labelledby="pool-cubase-title">
@@ -653,8 +655,8 @@
           <article>
             <h4 data-en="Silent Pool script" data-zh="《静湖》脚本">Silent Pool script</h4>
             <p data-en="The team’s script document covers dialogue, interaction triggers, and the picture and sound cues for each scene." data-zh="团队脚本文档，收录各场景的对白、交互触发条件、画面和声音提示。">The team’s script document covers dialogue, interaction triggers, and the picture and sound cues for each scene.</p>
+            <a class="pool-document-primary" href="assets/silent-pool/silent-pool-script.pdf" target="_blank" rel="noopener" data-en="Read the searchable script · A4 PDF, 30 pages" data-zh="阅读可搜索的 A4 脚本 PDF · 30 页">Read the searchable script · A4 PDF, 30 pages</a>
             <a href="assets/silent-pool/silent-pool-script-board.pdf" target="_blank" rel="noopener" data-en="Open Miro export · PDF, 8 pages" data-zh="查看 Miro 原板 PDF · 8 页">Open Miro export · PDF, 8 pages</a>
-            <a href="assets/silent-pool/silent-pool-script.pdf" target="_blank" rel="noopener" data-en="Read the script in A4 · PDF, 30 pages" data-zh="查看 A4 脚本文档 PDF · 30 页">Read the script in A4 · PDF, 30 pages</a>
             <a href="https://miro.com/app/board/uXjVECrL12k=/?share_link_id=280383800729" target="_blank" rel="noopener" data-en="Open original Miro board ↗" data-zh="打开 Miro 原板 ↗">Open original Miro board ↗</a>
           </article>
         </div>
@@ -699,22 +701,23 @@
           </div>
         </div>
 
-        <section class="collab-question" aria-labelledby="off-record-question">
-          <h4 id="off-record-question" data-en="Key question" data-zh="项目的关键问题">Key question</h4>
-          <blockquote data-en="What if students had a space at the RCA where they could express themselves anonymously, free from the pressure of judgement, comparison, surveillance and perfection?" data-zh="如果 RCA 有一个地方，学生可以匿名说出真实想法，暂时放下被评判、被比较、被注视和追求完美的压力，会怎样？">What if students had a space at the RCA where they could express themselves anonymously, free from the pressure of judgement, comparison, surveillance and perfection?</blockquote>
-          <p data-en="We asked students what they worried about when they saw other people’s work. Nine of the eleven replies mentioned feeling that they or their work fell short. We kept the question for the workshop and revised the card so the prompt and handwritten reply could be read together once it was pinned up." data-zh="问卷里有一题问大家，看到同学的作品时，会担心什么。十一条回答中有九条提到觉得自己做得不够，或作品还不够好。我们把这道题放进工作坊的明信片，后来又调整了印刷位置，让人站在墙前能一起读到题目和手写回答。">We asked students what they worried about when they saw other people’s work. Nine of the eleven replies mentioned feeling that they or their work fell short. We kept the question for the workshop and revised the card so the prompt and handwritten reply could be read together once it was pinned up.</p>
-        </section>
-
         <div class="collab-credits">
           <div>
             <h4 data-en="My contribution" data-zh="我做的部分">My contribution</h4>
-            <p data-en="I independently researched four artworks and two theoretical references, including projects that used writing booths and mailed postcards to gather anonymous responses. I worked with the group to sort survey answers and write the project text. I also planned the workshop layout with Yuxuan Zhang and Daniel Santangelo, including where visitors could write and display their cards." data-zh="我独立整理了四个作品案例和两份理论笔记，重点看别的作品怎样用写字隔间、邮寄明信片等方式收集匿名回答。我和组员一起归纳问卷里的回答、写项目文字，并与 Yuxuan Zhang、Daniel Santangelo 一起规划现场，安排观众在哪里写、写完的卡片在哪里展示。">I independently researched four artworks and two theoretical references, including projects that used writing booths and mailed postcards to gather anonymous responses. I worked with the group to sort survey answers and write the project text. I also planned the workshop layout with Yuxuan Zhang and Daniel Santangelo, including where visitors could write and display their cards.</p>
+            <p data-en="I designed the project website and exhibition boards. I co-designed the postcards with Yuxuan Zhang and planned and set up the workshop with Yuxuan Zhang and Daniel Santangelo." data-zh="我负责合作网站和展板设计，与 Yuxuan Zhang 共同设计明信片，并和 Yuxuan Zhang、Daniel Santangelo 一起规划和布置工作坊现场。">I designed the project website and exhibition boards. I co-designed the postcards with Yuxuan Zhang and planned and set up the workshop with Yuxuan Zhang and Daniel Santangelo.</p>
+            <p data-en="I researched four artworks and two theoretical references independently, then worked with the group to sort the survey responses and write the project text." data-zh="我独立整理了四个作品案例和两份理论笔记，也和组员一起归纳问卷回答、撰写项目文字。">I researched four artworks and two theoretical references independently, then worked with the group to sort the survey responses and write the project text.</p>
           </div>
           <div>
             <h4 data-en="Team" data-zh="小组成员">Team</h4>
             <p>Yuxuan Zhang, Yunfeng Long, Yunzhu Fu, Jiaxin Zhang, Ziyang Zhang, Daniel Santangelo</p>
           </div>
         </div>
+
+        <section class="collab-question" aria-labelledby="off-record-question">
+          <h4 id="off-record-question" data-en="Key question" data-zh="项目的关键问题">Key question</h4>
+          <blockquote data-en="What if students had a space at the RCA where they could express themselves anonymously, free from the pressure of judgement, comparison, surveillance and perfection?" data-zh="如果 RCA 有一个地方，学生可以匿名说出真实想法，暂时放下被评判、被比较、被注视和追求完美的压力，会怎样？">What if students had a space at the RCA where they could express themselves anonymously, free from the pressure of judgement, comparison, surveillance and perfection?</blockquote>
+          <p data-en="We asked students what they worried about when they saw other people’s work. Nine of the eleven replies mentioned feeling that they or their work fell short. We kept the question for the workshop and revised the card so the prompt and handwritten reply could be read together once it was pinned up." data-zh="问卷里有一题问大家，看到同学的作品时，会担心什么。十一条回答中有九条提到觉得自己做得不够，或作品还不够好。我们把这道题放进工作坊的明信片，后来又调整了印刷位置，让人站在墙前能一起读到题目和手写回答。">We asked students what they worried about when they saw other people’s work. Nine of the eleven replies mentioned feeling that they or their work fell short. We kept the question for the workshop and revised the card so the prompt and handwritten reply could be read together once it was pinned up.</p>
+        </section>
 
         <section class="collab-section" id="across-website" aria-labelledby="across-website-title">
           <div class="category-heading collab-website-heading">
@@ -915,12 +918,13 @@
         </section>
 
         <section class="collab-section" id="across-references" aria-labelledby="reference-title">
-          <div class="category-heading reference-heading">
-            <h4 id="reference-title" data-en="Case Studies and Theory" data-zh="案例与理论参考">Case Studies and Theory</h4>
-            <a href="https://www.figma.com/design/GfIpxtWRcOrXJERyuPetf8/Untitled?node-id=0-1" target="_blank" rel="noopener noreferrer" data-en="Open the original Figma board" data-zh="打开 Figma 调研板">Open the original Figma board</a>
-          </div>
+          <h4 id="reference-title" data-en="Case Studies and Theory" data-zh="案例与理论参考">Case Studies and Theory</h4>
           <p class="collab-byline" data-en="Research, writing and Figma board · Ziyang Zhang" data-zh="资料收集、笔记撰写及 Figma 调研板制作 · 张子阳">Research, writing and Figma board · Ziyang Zhang</p>
           <p data-en="I researched and wrote these six notes for Off the Record. I compared where people wrote or recorded their responses, what they shared about themselves and how those responses reached an audience." data-zh="这六份笔记是我为《Off the Record》独立查找资料并撰写的。我比较了参与者在哪里写字或录影、愿意透露哪些个人信息，以及这些回答后来怎样被展出。">I researched and wrote these six notes for Off the Record. I compared where people wrote or recorded their responses, what they shared about themselves and how those responses reached an audience.</p>
+          <div class="resource-actions">
+            <button type="button" class="resource-primary" id="open-research-notes" data-en="Browse the six original notes" data-zh="浏览六份调研原稿">Browse the six original notes</button>
+            <a href="https://www.figma.com/design/GfIpxtWRcOrXJERyuPetf8/Untitled?node-id=0-1" target="_blank" rel="noopener noreferrer" data-en="Open the original board on Figma ↗" data-zh="打开 Figma 调研板 ↗">Open the original board on Figma ↗</a>
+          </div>
           <h5 data-en="Artworks" data-zh="作品案例">Artworks</h5>
           <div class="reference-grid">
             <article class="reference-card" aria-labelledby="reference-confessions">

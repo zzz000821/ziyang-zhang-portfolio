@@ -32,7 +32,7 @@ button { font: inherit; cursor: pointer; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #9260ce; outline-offset: 4px; }
 .wrap { width: min(100% - var(--gutter) * 2, 1320px); margin-inline: auto; }
-.skip { position: absolute; z-index: 10; left: 1rem; top: -5rem; padding: .8rem; background: white; }
+.skip { position: fixed; z-index: 10; left: 1rem; top: -5rem; padding: .8rem; background: white; }
 .skip:focus { top: .5rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .top { position: sticky; inset-block-start: 0; z-index: 5; background: var(--slate); color: var(--light-ink); border-bottom: 1px solid #3c3f37; }
@@ -136,17 +136,29 @@ dd { margin: .2rem 0 0; color: var(--muted); }
 .awake .case-stills img { background: #0a1020; object-fit: contain; }
 .fc-process-group + .fc-process-group { margin-top: 1.65rem; }
 .fc-process-group h4 { margin: 0 0 .65rem; font-size: 1rem; }
-.collab-question { margin-top: 2rem; padding: 1.15rem clamp(1rem, 3vw, 2rem); border-inline-start: 3px solid var(--blue); background: #ebe5d9; }
+.collab-question { margin-block: 2rem 2.75rem; padding: 1.15rem clamp(1rem, 3vw, 2rem); border-inline-start: 3px solid var(--blue); background: #ebe5d9; }
 .collab-question h4 { margin: 0; font-size: .95rem; }
 .collab-question blockquote { max-width: 64ch; margin: .55rem 0 .8rem; font: 500 clamp(1.25rem,2.2vw,2rem)/1.34 Georgia, "Songti SC", SimSun, serif; }
 .collab-question p { max-width: 70ch; margin: 0; }
 .collab-materials span, .case-stills span { overflow-wrap: anywhere; }
 .fc-prototype { margin-block-start: 2.75rem; }
 .fc-prototype > p { max-width: 56ch; margin: .5rem 0 1.1rem; color: #d0d8ed; }
-.prototype-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; margin-bottom: 1.25rem; }
-.prototype-links a { color: #f4f6ff; font-weight: 650; text-underline-offset: .2em; }
-.prototype-links a:first-child { padding: .55rem .95rem; border-radius: .35rem; background: var(--pop); color: var(--night); text-decoration: none; }
-.prototype-links a:first-child:hover { background: #ffd3ad; }
+.resource-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.05rem; margin-block: 1rem 1.2rem; }
+.resource-actions a { color: var(--blue); text-underline-offset: .2em; }
+.resource-primary {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .48rem .85rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  background: var(--blue);
+  color: white;
+  font-weight: 650;
+}
+.resource-primary:hover { background: #4f2e73; }
+.awake .resource-actions a { color: #f4f6ff; }
+.awake .resource-primary { background: #dec6ff; color: #1e1925; }
+.awake .resource-primary:hover { background: #efdeff; }
 .prototype-stills { max-width: 43rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .awake .prototype-stills img { height: auto; aspect-ratio: 393 / 852; }
 .build-note { color: var(--muted); margin: 1rem 0 .3rem; }
@@ -200,7 +212,6 @@ dd { margin: .2rem 0 0; color: var(--muted); }
 .collab-materials a:hover { border-color: var(--blue); }
 .collab-materials img { height: auto; aspect-ratio: 16 / 9; background: #e7e4dc; object-fit: contain; }
 .collab-materials span { display: block; padding: .65rem .75rem; font-size: .9rem; font-weight: 650; }
-.reference-heading h4 { margin: 0; }
 #across-references h5 { margin: clamp(1.5rem, 3vw, 2.5rem) 0 .7rem; font-size: 1.05rem; }
 .reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .reference-card {
@@ -292,6 +303,9 @@ dd { margin: .2rem 0 0; color: var(--muted); }
 .video-start:hover { background: #243251; }
 .video-start[aria-disabled="true"] { cursor: progress; }
 .video-start[aria-disabled="true"]::before { display: none; }
+.video-frame .video-start[aria-disabled="true"] {
+  background: linear-gradient(90deg, #574270 var(--media-progress, 0%), #0b1120ee var(--media-progress, 0%));
+}
 .footer { position: relative; display: block; isolation: isolate; overflow: hidden; background: var(--slate); color: var(--light-ink); }
 .footer-inner { padding-block: clamp(2rem, 6vw, 5rem) 1.4rem; }
 .footer-next { display: block; width: fit-content; max-width: 100%; margin-block-end: clamp(2rem, 5vw, 4rem); text-decoration: none; }

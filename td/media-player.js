@@ -1,3 +1,32 @@
+async function readVideoWithProgress(response, reportProgress) {
+  const total = Number(response.headers.get("Content-Length"));
+  const encoding = response.headers.get("Content-Encoding");
+  if (!response.body || !(total > 0) || (encoding && encoding !== "identity")) {
+    return response.blob();
+  }
+
+  const reader = response.body.getReader();
+  const chunks = [];
+  let received = 0;
+  let previousPercent = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      received += value.byteLength;
+      const percent = Math.min(100, Math.floor(received * 100 / total));
+      if (percent !== previousPercent) {
+        reportProgress(percent);
+        previousPercent = percent;
+      }
+    }
+    return new Blob(chunks, { type: response.headers.get("Content-Type") || "" });
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 function mountSeekablePlayer(media, label) {
   const source = media.querySelector("source");
   let file = source?.dataset.src ?? source?.getAttribute("src") ?? media.getAttribute("src");
@@ -49,6 +78,7 @@ function mountSeekablePlayer(media, label) {
     media.controls = false;
     media.hidden = audio;
     start.hidden = false;
+    start.style.removeProperty("--media-progress");
     start.setAttribute("aria-disabled", "true");
     label(start, ...loadingLabel);
     const controller = new AbortController();
@@ -63,7 +93,11 @@ function mountSeekablePlayer(media, label) {
       if (!response.ok || (!contentType.startsWith(kind + "/") && !contentType.startsWith("application/octet-stream"))) {
         throw new Error("Invalid media response");
       }
-      const data = await response.blob();
+      const data = audio ? await response.blob() : await readVideoWithProgress(response, (percent) => {
+        if (signal.aborted) return;
+        start.style.setProperty("--media-progress", percent + "%");
+        label(start, `正在加载视频… ${percent}%`, `Loading video… ${percent}%`);
+      });
       if (signal.aborted) return;
       if (!data.size) throw new Error("Empty media response");
       blobUrl = URL.createObjectURL(data.type.startsWith(kind + "/") ? data : new Blob([data], { type }));
@@ -102,6 +136,7 @@ function mountSeekablePlayer(media, label) {
       if (request === controller) {
         request = undefined;
         start.removeAttribute("aria-disabled");
+        start.style.removeProperty("--media-progress");
       }
     }
   }

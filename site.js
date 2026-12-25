@@ -835,9 +835,12 @@ document.querySelectorAll("video[data-poster]").forEach((media) => {
   else prepareMedia(media);
 });
 
-function showView(animateFocus) {
-  const anchor = location.hash.slice(1);
-  const active = Object.hasOwn(projectView, anchor) ? projectView[anchor] : "home";
+function routeFor(anchor) {
+  return Object.hasOwn(projectView, anchor) ? projectView[anchor] : "home";
+}
+
+function showView(anchor, moveFocus, smooth = false) {
+  const active = routeFor(anchor);
   const root = document.documentElement;
   const changedView = root.dataset.activeView !== active;
   root.dataset.activeView = active;
@@ -891,14 +894,102 @@ function showView(animateFocus) {
   }
   const target = document.getElementById(anchor);
   const routeAnchor = anchor === "projects" || (target && Object.hasOwn(projectView, anchor) && anchor !== active);
-  if (routeAnchor && target) target.scrollIntoView({block: "start"});
-  else window.scrollTo(0, 0);
-  if (animateFocus) {
+  const behavior = smooth ? "smooth" : "instant";
+  if (routeAnchor && target) target.scrollIntoView({ block: "start", behavior });
+  else window.scrollTo({ top: 0, behavior });
+  if (moveFocus) {
     const visibleView = views.find((view) => view.dataset.view === active);
     focusContent(routeAnchor && target ? target : visibleView);
   }
 }
 
+const routeRoot = document.documentElement;
+const mainContent = document.getElementById("main");
+const routeMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let routeRevision = 0;
+let viewTransition;
+let pageFades = [];
+
+function clearPageFades() {
+  pageFades.forEach((animation) => animation.cancel());
+  pageFades = [];
+}
+
+function fadePage(from, to, duration, easing) {
+  pageFades = [mainContent, footer].map((part) => part.animate(
+    [{ opacity: from }, { opacity: to }], { duration, easing, fill: "both" }
+  ));
+  return Promise.all(pageFades.map((animation) => animation.finished));
+}
+
+async function fadeToView(anchor, revision) {
+  try {
+    await fadePage(1, .12, 120, "ease-in");
+    if (revision !== routeRevision) return;
+    clearPageFades();
+    showView(anchor, true);
+    await fadePage(.12, 1, 245, "ease-out");
+  } catch {
+    // A later navigation can cancel either phase.
+  } finally {
+    if (revision === routeRevision) clearPageFades();
+  }
+}
+
+function changeRoute() {
+  const anchor = location.hash.slice(1);
+  const revision = ++routeRevision;
+  viewTransition?.skipTransition();
+  viewTransition = undefined;
+  routeRoot.removeAttribute("data-view-transition");
+  clearPageFades();
+  const sameView = routeRoot.dataset.activeView === routeFor(anchor);
+  if (sameView || routeMotion.matches) {
+    showView(anchor, true, sameView && !routeMotion.matches);
+    return;
+  }
+
+  routeRoot.toggleAttribute("data-soft-route", true);
+  if (typeof document.startViewTransition === "function") {
+    routeRoot.toggleAttribute("data-view-transition", true);
+    try {
+      const transition = document.startViewTransition(() => {
+        if (revision === routeRevision) showView(anchor, true);
+      });
+      viewTransition = transition;
+      // A second click may skip the snapshot before it becomes ready.
+      transition.ready.catch(() => {});
+      const finish = () => {
+        if (viewTransition !== transition) return;
+        viewTransition = undefined;
+        routeRoot.removeAttribute("data-view-transition");
+      };
+      transition.finished.then(finish, finish);
+      return;
+    } catch {
+      routeRoot.removeAttribute("data-view-transition");
+    }
+  }
+  if (typeof mainContent.animate === "function") void fadeToView(anchor, revision);
+  else showView(anchor, true);
+}
+
 updateLanguage();
-showView(false);
-window.addEventListener("hashchange", () => showView(true));
+showView(location.hash.slice(1), false);
+
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+  const anchor = link.hash.slice(1);
+  if (anchor !== "main" && anchor !== "projects" && !Object.hasOwn(projectView, anchor)) return;
+
+  // Keep the browser from scrolling to the fragment before the old view is captured.
+  event.preventDefault();
+  if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
+  changeRoute();
+});
+window.addEventListener("hashchange", changeRoute);
+routeMotion.addEventListener("change", () => {
+  if (routeMotion.matches && (viewTransition || pageFades.length)) changeRoute();
+});

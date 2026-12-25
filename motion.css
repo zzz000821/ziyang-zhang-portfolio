@@ -336,9 +336,9 @@ body { line-height: 1.67; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .masthead-copy { animation: opening-title .84s cubic-bezier(.22, .61, .36, 1); }
-  .masthead-art { animation: opening-title 1s ease-out; }
-  .route-heading h2 { animation: opening-title .64s cubic-bezier(.22, .61, .36, 1); }
+  :root:not([data-soft-route]) .masthead-copy { animation: opening-title .84s cubic-bezier(.22, .61, .36, 1); }
+  :root:not([data-soft-route]) .masthead-art { animation: opening-title 1s ease-out; }
+  :root:not([data-soft-route]) .route-heading h2 { animation: opening-title .64s cubic-bezier(.22, .61, .36, 1); }
   .route-heading::before { animation: field-entry 1.15s ease-out, field-drift 8s 1.15s ease-in-out infinite alternate; }
   .route-heading::after { animation: accent-rail .86s cubic-bezier(.22, .61, .36, 1); }
   .footer.in-view .footer-next { animation: opening-title .65s ease-out; }
@@ -348,6 +348,24 @@ body { line-height: 1.67; }
   [data-scroll-edge="top"] .route-heading::after { animation-name: accent-rail, arrival-flash; }
   [data-scroll-edge="bottom"] .footer::after { animation: accent-rail .76s ease-out; }
   .site-click-spark { animation: click-spark .52s ease-out both; }
+
+  [data-view-transition] .top { view-transition-name: portfolio-nav; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(root),
+  ::view-transition-group(portfolio-nav) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(.22, .62, .36, 1);
+  }
+  ::view-transition-old(root) { animation: soft-route-out 320ms cubic-bezier(.22, .62, .36, 1) both; }
+  ::view-transition-new(root) { animation: soft-route-in 320ms cubic-bezier(.22, .62, .36, 1) both; }
+}
+@keyframes soft-route-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes soft-route-in {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes opening-title {
   from { opacity: .43; transform: translateY(1rem); }

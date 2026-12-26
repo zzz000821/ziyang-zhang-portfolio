@@ -15,7 +15,7 @@
   <script defer src="media-player.js?v=3"></script>
   <script defer src="site-motion.js?v=4"></script>
   <script defer src="site.js?v=35"></script>
-  <script defer src="silent-pool.js?v=5"></script>
+  <script defer src="silent-pool.js?v=6"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
@@ -636,7 +636,11 @@
           <h3 id="pool-sounds-title" data-en="Sound library" data-zh="声音试听">Sound library</h3>
           <p data-en="Listen to any of the 93 sounds and open its Cubase screenshot. Filter by scene or search by name." data-zh="93 条声音均可试听，也可以打开各自的 Cubase 工程截图。按场景筛选，或按名称查找。">Listen to any of the 93 sounds and open its Cubase screenshot. Filter by scene or search by name.</p>
         </div>
-        <div id="pool-library"><p data-en="Loading the sound library…" data-zh="正在加载声音目录…">Loading the sound library…</p></div>
+        <div id="pool-library">
+          <p id="pool-library-loading" role="status" data-en="Loading the sound library…" data-zh="正在加载声音目录…">Loading the sound library…</p>
+          <p id="pool-library-error" role="status" hidden data-en="The sound library could not load. Try again." data-zh="声音目录暂时无法加载，可以重试。">The sound library could not load. Try again.</p>
+          <button id="pool-library-retry" class="pool-proof-zoom" type="button" hidden data-en="Retry loading sounds" data-zh="重新加载试听">Retry loading sounds</button>
+        </div>
       </section>
       <section class="pool-section" id="pool-boards" aria-labelledby="pool-boards-title">
         <div class="pool-heading">

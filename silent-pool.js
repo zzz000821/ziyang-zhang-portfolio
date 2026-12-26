@@ -1,6 +1,9 @@
 (() => {
   const section = document.querySelector("#silent-pool");
   const library = section.querySelector("#pool-library");
+  const loadingMessage = library.querySelector("#pool-library-loading");
+  const errorMessage = library.querySelector("#pool-library-error");
+  const retryButton = library.querySelector("#pool-library-retry");
   const mediaRoot = "assets/silent-pool/";
   const stages = [
     ["background", "Score", "配乐"],
@@ -56,9 +59,15 @@
     return item;
   };
   const fetchIndex = async (name) => {
-    const response = await fetch(mediaRoot + name);
-    if (!response.ok) throw new Error(name);
-    return response.json();
+    const request = new AbortController();
+    const timer = setTimeout(() => request.abort(), 15000);
+    try {
+      const response = await fetch(mediaRoot + name, { signal: request.signal });
+      if (!response.ok) throw new Error(name);
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
   };
   const pathParts = (track) => track.path.split("/");
   const plainName = (track) => pathParts(track).at(-1).slice(0, -4);
@@ -98,13 +107,19 @@
   async function openLibrary() {
     if (tracks || wasLoading) return;
     wasLoading = true;
+    loadingMessage.hidden = false;
+    errorMessage.hidden = retryButton.hidden = true;
     try {
       tracks = await fetchIndex("sounds.json?v=4");
-      buildLibrary();
     } catch {
-      library.textContent = label("Sound library unavailable. Reload this page to try again.", "暂时无法加载声音目录，请刷新页面重试。");
+      loadingMessage.hidden = true;
+      errorMessage.hidden = retryButton.hidden = false;
+    } finally {
+      wasLoading = false;
     }
+    if (tracks) buildLibrary();
   }
+  retryButton.addEventListener("click", openLibrary);
   const openedProjects = new Set();
   function buildLibrary() {
     const tools = element("div", "", "pool-library-tools");

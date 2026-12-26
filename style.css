@@ -124,7 +124,6 @@ dd { margin: .2rem 0 0; color: var(--muted); }
 .case-stills button:hover { border-color: var(--blue); }
 .case-stills img { aspect-ratio: 1.48; object-fit: cover; background: var(--pale); }
 .case-stills span:not(.sr-only) { display: block; max-width: 100%; padding: .65rem .75rem; font-size: .875rem; font-weight: 600; line-height: 1.45; }
-.project-archive { scroll-margin-top: 5.5rem; }
 .project-archive > p { max-width: 68ch; color: var(--muted); }
 .project-archive .photo-archive { margin-bottom: .6rem; }
 .game-photo-group p { margin: 0; padding: 0 .9rem .9rem; max-width: 70ch; color: var(--muted); }
@@ -326,6 +325,21 @@ dd { margin: .2rem 0 0; color: var(--muted); }
 #viewer #close-viewer { font-size: 1.4rem; line-height: 1; min-height: 2.5rem; min-width: 2.5rem; }
 .viewer-image { min-height: 5rem; }
 .viewer-image img { max-height: 75vh; object-fit: contain; }
+.viewer-status {
+  position: absolute;
+  inset: auto .65rem 3.5rem;
+  width: fit-content;
+  max-width: calc(100% - 1.3rem);
+  margin: auto;
+  padding: .35rem .65rem;
+  border-radius: .32rem;
+  background: #202941;
+  color: white;
+  font-size: .85rem;
+  pointer-events: none;
+}
+.viewer-status:empty { width: 1px; height: 1px; padding: 0; clip-path: inset(50%); }
+#viewer.one-image .viewer-status { bottom: .55rem; }
 .viewer-actions { display: flex; flex: none; align-items: center; gap: .4rem; }
 #viewer.portrait-view header { justify-content: flex-end; }
 #viewer.portrait-view img { width: auto; max-width: 100%; height: auto; margin-inline: auto; }

@@ -1,4 +1,4 @@
-import {loadStationModel} from './load-station.js';
+import {loadStationModel} from './load-station.js?v=2';
 import * as THREE from 'three';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {DRACOLoader} from './vendor/DRACOLoader.js';
@@ -122,7 +122,9 @@ try {
    const percent=Math.floor(100*event.loaded/event.total);
    if(percent===reportedProgress)return;
    reportedProgress=percent;
-   status.textContent=percent===100?'正在解码模型与贴图…':'正在读取车站模型 '+percent+'%';
+   const megabytes=Math.round(event.loaded/1e6);
+   const totalMegabytes=Math.round(event.total/1e6);
+   status.textContent=percent===100?'正在解码模型与贴图…':`正在读取车站模型 ${percent}% · ${megabytes} / ${totalMegabytes} MB`;
   }),
   fetch('./terrain.bin'),
   new THREE.TextureLoader().loadAsync('./world-sky.png').catch(()=>{throw Error('无法读取世界环境贴图 world-sky.png');}),

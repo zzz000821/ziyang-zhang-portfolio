@@ -27,7 +27,7 @@ async function readVideoWithProgress(response, reportProgress) {
   }
 }
 
-function mountSeekablePlayer(media, label) {
+function mountSeekablePlayer(media, label, playback) {
   const source = media.querySelector("source");
   let file = source?.dataset.src ?? source?.getAttribute("src") ?? media.getAttribute("src");
   if (!file) return;
@@ -56,7 +56,8 @@ function mountSeekablePlayer(media, label) {
   let request;
   let blobUrl;
   const play = () => {
-    if (!media.closest("[hidden], details:not([open])")) media.play().catch(() => {});
+    if (media.closest("[hidden], details:not([open])") || (playback && !playback.canStart(media))) return;
+    media.play().catch(() => {});
   };
 
   async function load(nextFile = file) {
@@ -141,6 +142,9 @@ function mountSeekablePlayer(media, label) {
     }
   }
 
-  start.addEventListener("click", () => load());
+  start.addEventListener("click", () => {
+    playback?.select(media);
+    load();
+  });
   return { load };
 }

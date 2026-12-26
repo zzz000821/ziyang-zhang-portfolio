@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#191622">
   <meta name="description" content="Ziyang Zhang’s portfolio of interaction design, sound and TouchDesigner projects.">
   <title>Ziyang Zhang | Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=31">
-  <link rel="stylesheet" href="td-live.css?v=15">
+  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="td-live.css?v=16">
   <link rel="stylesheet" href="motion.css?v=6">
-  <link rel="stylesheet" href="silent-pool.css?v=5">
+  <link rel="stylesheet" href="silent-pool.css?v=6">
   <script defer src="media-archive.js?v=9"></script>
   <script defer src="game-photo-galleries.js?v=13"></script>
-  <script defer src="media-player.js?v=2"></script>
+  <script defer src="media-player.js?v=3"></script>
   <script defer src="site-motion.js?v=4"></script>
-  <script defer src="site.js?v=34"></script>
+  <script defer src="site.js?v=35"></script>
   <script defer src="silent-pool.js?v=5"></script>
 </head>
 <body>
@@ -434,6 +434,7 @@
           <h3 data-en="Play Silent Pool" data-zh="试玩《静湖》">Play Silent Pool</h3>
           <p data-en="Explore the station, village and lakeshore in your browser." data-zh="在浏览器里探索车站、村庄和湖边。">Explore the station, village and lakeshore in your browser.</p>
           <p class="pool-device-note" data-en="Mobile play is unsupported. Use a computer with a keyboard and mouse." data-zh="手机不支持试玩游戏。请使用电脑、键盘和鼠标。">Mobile play is unsupported. Use a computer with a keyboard and mouse.</p>
+          <p data-en="The station alone downloads about 120 MB of 3D assets on the first visit. On a slow connection, the offline version is available below." data-zh="首次试玩仅车站的 3D 模型就需要加载约 120 MB。网速较慢时，可以下载下方的离线版。">The station alone downloads about 120 MB of 3D assets on the first visit. On a slow connection, the offline version is available below.</p>
           <a class="pool-button" href="silent-pool/play/?safe=2" target="_blank" rel="noopener" data-en="Launch game ↗" data-zh="打开游戏 ↗">Launch game ↗</a>
           <a class="pool-inline" href="silent-pool/play/" target="_blank" rel="noopener" data-en="Play with standard graphics ↗" data-zh="标准画质试玩 ↗">Play with standard graphics ↗</a>
           <a class="pool-inline" href="#pool-downloads" data-en="Get the offline build" data-zh="下载离线版">Get the offline build</a>
@@ -1049,6 +1050,7 @@
       </div>
     </header>
     <div class="viewer-image"><img id="viewer-image" alt=""></div>
+    <p id="viewer-status" class="viewer-status" role="status"></p>
     <footer><button id="previous" type="button" data-en="Previous page" data-zh="上一页">Previous page</button><span id="viewer-count" aria-live="polite"></span><button id="next" type="button" data-en="Next page" data-zh="下一页">Next page</button></footer>
   </dialog>
 </body>

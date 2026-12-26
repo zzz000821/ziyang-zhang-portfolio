@@ -13,45 +13,64 @@ export async function loadStationModel(parse, onProgress){
   return {name,length,start};
  });
  const abort=new AbortController();
- let idleTimer;
- function resetIdleTimer(){
-  clearTimeout(idleTimer);
-  idleTimer=setTimeout(()=>abort.abort(new Error('车站模型下载已停滞，请刷新后重试。')),45000);
- }
- resetIdleTimer();
- async function download(){
-  while(next<requests.length){
-   const {name,length,start}=requests[next++];
-   const response=await fetch(new URL(name,path),{signal:abort.signal});
+ async function readPart({name,length,start},onBytes,retry=false){
+  const connection=new AbortController();
+  const stop=()=>connection.abort(abort.signal.reason);
+  abort.signal.addEventListener('abort',stop,{once:true});
+  let idleTimer;
+  const resetIdleTimer=()=>{
+   clearTimeout(idleTimer);
+   idleTimer=setTimeout(()=>connection.abort(new Error('车站模型下载已停滞，请重试。')),30000);
+  };
+  resetIdleTimer();
+  let reader;
+  try{
+   const response=await fetch(new URL(name,path),{signal:connection.signal,cache:retry?'reload':'default'});
    if(!response.ok||!response.body)throw Error('无法读取车站模型 '+name+'（HTTP '+response.status+'）');
    resetIdleTimer();
+   reader=response.body.getReader();
    let written=0;
-   const reader=response.body.getReader();
-   try{
-    for(;;){
-     const {done,value:bytes}=await reader.read();
-     if(done)break;
-     resetIdleTimer();
-     if(written+bytes.length>length)throw Error('车站模型文件尺寸异常 '+name);
-     buffer.set(bytes,start+written);
-     written+=bytes.length;
-     loaded+=bytes.length;
-     onProgress({loaded,total});
-    }
-   }finally{
-    reader.releaseLock();
+   for(;;){
+    const {done,value:bytes}=await reader.read();
+    if(done)break;
+    resetIdleTimer();
+    if(written+bytes.length>length)throw Error('车站模型文件尺寸异常 '+name);
+    buffer.set(bytes,start+written);
+    written+=bytes.length;
+    onBytes(written);
    }
    if(written!==length)throw Error('车站模型文件不完整 '+name);
+  }finally{
+   clearTimeout(idleTimer);
+   reader?.releaseLock();
+   connection.abort();
+   abort.signal.removeEventListener('abort',stop);
+  }
+ }
+ async function download(){
+  while(!abort.signal.aborted&&next<requests.length){
+   const part=requests[next++];
+   let highWaterMark=0;
+   function countBytes(written){
+    if(written<=highWaterMark)return;
+    loaded+=written-highWaterMark;
+    highWaterMark=written;
+    onProgress({loaded,total});
+   }
+   try{
+    await readPart(part,countBytes);
+   }catch(error){
+    if(abort.signal.aborted)throw error;
+    await readPart(part,countBytes,true);
+   }
   }
  }
  try{
-  await Promise.all([download(),download()]);
+  await Promise.all([download(),download(),download()]);
  }catch(error){
   const reason=abort.signal.aborted?abort.signal.reason:error;
   abort.abort();
   throw reason;
- }finally{
-  clearTimeout(idleTimer);
  }
  return parse(buffer.buffer,path);
 }

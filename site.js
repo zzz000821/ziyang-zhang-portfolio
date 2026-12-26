@@ -429,16 +429,21 @@ const prev = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const close = document.querySelector("#close-viewer");
 const referenceZoom = document.querySelector("#reference-zoom");
+const viewerStatus = document.querySelector("#viewer-status");
 const imagePane = display.parentElement;
 const routeMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let images = [];
 let selected = 0;
+let displayedPage = 0;
 let opener;
 let imageRevision = 0;
 let imageMotion;
 
 function showPage() {
+  displayedPage = selected;
   const item = images[selected];
+  viewerStatus.textContent = "";
+  display.hidden = false;
   display.src = "assets/" + item.file;
   display.alt = item.label ? local(item.label) : "";
   viewerLabel.textContent = item.label ? display.alt : local(["Photographs", "照片"]);
@@ -452,8 +457,11 @@ function showPage() {
   else imagePane.removeAttribute("tabindex");
   imagePane.scrollTo(0, 0);
   count.textContent = `${selected + 1} / ${images.length}`;
+  const focused = document.activeElement;
   prev.disabled = selected === 0;
   next.disabled = selected >= images.length - 1;
+  if (focused === prev && prev.disabled) next.focus({ preventScroll: true });
+  if (focused === next && next.disabled) prev.focus({ preventScroll: true });
   viewer.classList.toggle("one-image", images.length === 1);
 }
 
@@ -468,14 +476,18 @@ function openViewer(items, index, button) {
   close.focus();
 }
 
-function turnPage(offset) {
+async function turnPage(offset) {
   const candidate = selected + offset;
   if (candidate < 0 || candidate >= images.length) return;
   selected = candidate;
   const revision = ++imageRevision;
   const pending = new Image();
   pending.src = "assets/" + images[selected].file;
-  pending.decode().catch(() => {}).then(() => {
+  const loadingNotice = setTimeout(() => {
+    if (viewer.open && revision === imageRevision) viewerStatus.textContent = local(["Loading photo…", "正在加载图片…"]);
+  }, 180);
+  try {
+    await pending.decode();
     if (!viewer.open || revision !== imageRevision) return;
     imageMotion?.cancel();
     showPage();
@@ -485,7 +497,16 @@ function turnPage(offset) {
         { opacity: 1, transform: "none" },
       ], { duration: 265, easing: "cubic-bezier(.2,.65,.28,1)" });
     }
-  });
+  } catch {
+    if (!viewer.open || revision !== imageRevision) return;
+    selected = displayedPage;
+    viewerStatus.textContent = local([
+      "This photo could not load. Turn the page again to retry.",
+      "这张图片暂时无法加载，再翻一次即可重试。",
+    ]);
+  } finally {
+    clearTimeout(loadingNotice);
+  }
 }
 
 work.addEventListener("click", (event) => {
@@ -697,6 +718,14 @@ document.querySelectorAll("[data-image-gallery]").forEach((gallery) => {
 prev.addEventListener("click", () => turnPage(-1));
 next.addEventListener("click", () => turnPage(1));
 close.addEventListener("click", () => viewer.close());
+display.addEventListener("error", () => {
+  if (!viewer.open || !display.complete || display.naturalWidth) return;
+  display.hidden = true;
+  viewerStatus.textContent = local([
+    "This photo could not load. Reopen it to try again.",
+    "这张图片暂时无法加载，可以重新打开再试。",
+  ]);
+});
 const referenceLinks = [...document.querySelectorAll("[data-reference-page]")];
 const referenceItems = referenceLinks.map((link) => {
   const title = link.closest(".reference-card").querySelector("h6");
@@ -827,9 +856,13 @@ const projectView = {
   profile: "profile", contact: "profile",
 };
 
-function focusContent(section, scroll = false) {
+function contentHeading(section) {
   const headings = "h1, h2, h3, h4";
-  const heading = section?.matches(headings) ? section : section?.querySelector(headings);
+  return section?.matches(headings) ? section : section?.querySelector(headings);
+}
+
+function focusContent(section, scroll = false) {
+  const heading = contentHeading(section);
   if (!heading) return;
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
@@ -847,12 +880,24 @@ document.querySelector(".skip").addEventListener("click", (event) => {
   focusContent(currentSection, true);
 });
 
+let selectedMedia;
+const playback = {
+  select(media) {
+    if (selectedMedia === media) return;
+    selectedMedia?.pause();
+    selectedMedia = media;
+  },
+  canStart(media) {
+    return selectedMedia === media;
+  },
+};
+
 document.querySelectorAll("video, audio").forEach((media) => {
   mountSeekablePlayer(media, (button, zh, en) => {
     button.dataset.zh = zh;
     button.dataset.en = en;
     button.textContent = local([en, zh]);
-  });
+  }, playback);
 });
 
 const prepareMedia = (video) => {
@@ -878,10 +923,11 @@ function routeFor(anchor) {
 }
 
 function pauseMedia(container) {
+  if (selectedMedia && container.contains(selectedMedia)) selectedMedia = undefined;
   container.querySelectorAll("video, audio").forEach((media) => media.pause());
 }
 
-function showView(anchor, moveFocus, smooth = false) {
+function showView(anchor, moveFocus, smooth = false, previousPosition) {
   const active = routeFor(anchor);
   const root = document.documentElement;
   const changedView = root.dataset.activeView !== active;
@@ -935,9 +981,12 @@ function showView(anchor, moveFocus, smooth = false) {
   const target = document.getElementById(anchor);
   const routeAnchor = anchor === "projects" || (target && Object.hasOwn(projectView, anchor) && anchor !== active);
   const behavior = smooth ? "smooth" : "instant";
-  if (routeAnchor && target) target.scrollIntoView({ block: "start", behavior });
+  if (Number.isFinite(previousPosition)) window.scrollTo({ top: previousPosition, behavior: "instant" });
+  else if (routeAnchor && target) (contentHeading(target) ?? target).scrollIntoView({ block: "start", behavior });
   else window.scrollTo({ top: 0, behavior });
-  if (moveFocus) {
+  displayedEntry = history.state?.portfolioEntry;
+  rememberScrollPosition();
+  if (moveFocus && !Number.isFinite(previousPosition)) {
     const visibleView = views.find((view) => view.dataset.view === active);
     const heading = focusContent(routeAnchor && target ? target : visibleView);
     if (smooth) markArrival(heading);
@@ -946,6 +995,31 @@ function showView(anchor, moveFocus, smooth = false) {
 
 const routeRoot = document.documentElement;
 const mainContent = document.getElementById("main");
+mainContent.addEventListener("play", ({ target }) => {
+  if (target instanceof HTMLMediaElement && !target.paused) playback.select(target);
+}, true);
+const scrollPositions = new Map();
+let nextEntry = Date.now();
+let displayedEntry;
+
+function historyEntry() {
+  const entry = history.state?.portfolioEntry;
+  if (Number.isFinite(entry)) return entry;
+  const newEntry = ++nextEntry;
+  history.replaceState({ ...history.state, portfolioEntry: newEntry }, "");
+  return newEntry;
+}
+
+function rememberScrollPosition() {
+  if (displayedEntry !== undefined && displayedEntry === history.state?.portfolioEntry) {
+    scrollPositions.set(displayedEntry, window.scrollY);
+  }
+}
+
+history.scrollRestoration = "manual";
+historyEntry();
+window.addEventListener("scroll", rememberScrollPosition, { passive: true });
+
 mainContent.addEventListener("toggle", (event) => {
   if (event.target instanceof HTMLDetailsElement && !event.target.open) pauseMedia(event.target);
 }, true);
@@ -987,22 +1061,22 @@ function fadePage(from, to, duration, easing) {
   return Promise.all(pageFades.map((animation) => animation.finished));
 }
 
-async function fadeToView(anchor, revision) {
+async function fadeToView(anchor, revision, previousPosition) {
   try {
     await fadePage(1, .14, 180, "ease-in");
     if (revision !== routeRevision) return;
     clearPageFades();
-    showView(anchor, true);
+    showView(anchor, true, false, previousPosition);
     await fadePage(.14, 1, 350, "cubic-bezier(.22,.65,.3,1)");
   } catch {
     // A later navigation can cancel either phase.
-    if (revision === routeRevision) showView(anchor, true);
+    if (revision === routeRevision) showView(anchor, true, false, previousPosition);
   } finally {
     if (revision === routeRevision) clearPageFades();
   }
 }
 
-function changeRoute() {
+function changeRoute(previousPosition) {
   const anchor = location.hash.slice(1);
   const revision = ++routeRevision;
   clearPageFades();
@@ -1011,13 +1085,13 @@ function changeRoute() {
   arrivalMotion?.cancel();
   const sameView = routeRoot.dataset.activeView === routeFor(anchor);
   if (sameView || routeMotion.matches) {
-    showView(anchor, true, sameView && !routeMotion.matches);
+    showView(anchor, true, sameView && !routeMotion.matches, previousPosition);
     return;
   }
 
   routeRoot.toggleAttribute("data-soft-route", true);
-  if (typeof mainContent.animate === "function") void fadeToView(anchor, revision);
-  else showView(anchor, true);
+  if (typeof mainContent.animate === "function") void fadeToView(anchor, revision, previousPosition);
+  else showView(anchor, true, false, previousPosition);
 }
 
 updateLanguage();
@@ -1032,14 +1106,17 @@ document.addEventListener("click", (event) => {
 
   // Let the current view fade before scrolling to the new section.
   event.preventDefault();
-  if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
+  if (location.hash !== link.hash) {
+    rememberScrollPosition();
+    history.pushState({ ...history.state, portfolioEntry: ++nextEntry }, "", link.hash);
+  }
   changeRoute();
 });
-window.addEventListener("hashchange", changeRoute);
+window.addEventListener("hashchange", () => changeRoute(scrollPositions.get(historyEntry())));
 routeMotion.addEventListener("change", () => {
   if (!routeMotion.matches) return;
   imageMotion?.cancel();
   arrivalObserver?.disconnect();
   arrivalMotion?.cancel();
-  if (pageFades.length) changeRoute();
+  if (pageFades.length) changeRoute(scrollPositions.get(historyEntry()));
 });

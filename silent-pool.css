@@ -32,7 +32,6 @@
   font-weight: 650;
 }
 .pool-jump { margin: 1.35rem 0 1.65rem; }
-.pool-case [id^="pool-"] { scroll-margin-top: 9rem; }
 .pool-play {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
@@ -191,7 +190,6 @@
 @media (max-width: 720px) {
   .pool-play, .pool-role { grid-template-columns: 1fr; }
   .pool-play img { min-height: 0; height: auto; aspect-ratio: 16 / 9; }
-  .pool-case [id^="pool-"] { scroll-margin-top: 7rem; }
   .pool-sessions, .pool-scenes, .pool-documents { grid-template-columns: 1fr; }
   .pool-list { max-height: 65vh; }
   .pool-player, .pool-track-project { grid-column: 1 / -1; }

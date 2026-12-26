@@ -1,6 +1,5 @@
 .td-live, .td-exhibition {
   padding-block: clamp(1.5rem, 3vw, 3rem) clamp(2.6rem, 5vw, 5rem);
-  scroll-margin-top: 6rem;
 }
 .td-live-heading { max-width: 50rem; margin-bottom: 1.3rem; }
 .td-live-heading h3 {

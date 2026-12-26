@@ -950,7 +950,6 @@ mainContent.addEventListener("toggle", (event) => {
   if (event.target instanceof HTMLDetailsElement && !event.target.open) pauseMedia(event.target);
 }, true);
 let routeRevision = 0;
-let viewTransition;
 let pageFades = [];
 let arrivalObserver;
 let arrivalMotion;
@@ -997,6 +996,7 @@ async function fadeToView(anchor, revision) {
     await fadePage(.14, 1, 350, "cubic-bezier(.22,.65,.3,1)");
   } catch {
     // A later navigation can cancel either phase.
+    if (revision === routeRevision) showView(anchor, true);
   } finally {
     if (revision === routeRevision) clearPageFades();
   }
@@ -1005,9 +1005,6 @@ async function fadeToView(anchor, revision) {
 function changeRoute() {
   const anchor = location.hash.slice(1);
   const revision = ++routeRevision;
-  viewTransition?.skipTransition();
-  viewTransition = undefined;
-  routeRoot.removeAttribute("data-view-transition");
   clearPageFades();
   arrivalObserver?.disconnect();
   arrivalObserver = undefined;
@@ -1019,26 +1016,6 @@ function changeRoute() {
   }
 
   routeRoot.toggleAttribute("data-soft-route", true);
-  if (typeof document.startViewTransition === "function") {
-    routeRoot.toggleAttribute("data-view-transition", true);
-    try {
-      const transition = document.startViewTransition(() => {
-        if (revision === routeRevision) showView(anchor, true);
-      });
-      viewTransition = transition;
-      // A second click may skip the snapshot before it becomes ready.
-      transition.ready.catch(() => {});
-      const finish = () => {
-        if (viewTransition !== transition) return;
-        viewTransition = undefined;
-        routeRoot.removeAttribute("data-view-transition");
-      };
-      transition.finished.then(finish, finish);
-      return;
-    } catch {
-      routeRoot.removeAttribute("data-view-transition");
-    }
-  }
   if (typeof mainContent.animate === "function") void fadeToView(anchor, revision);
   else showView(anchor, true);
 }
@@ -1053,7 +1030,7 @@ document.addEventListener("click", (event) => {
   const anchor = link.hash.slice(1);
   if (anchor !== "main" && anchor !== "projects" && !Object.hasOwn(projectView, anchor)) return;
 
-  // Keep the browser from scrolling to the fragment before the old view is captured.
+  // Let the current view fade before scrolling to the new section.
   event.preventDefault();
   if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
   changeRoute();
@@ -1064,5 +1041,5 @@ routeMotion.addEventListener("change", () => {
   imageMotion?.cancel();
   arrivalObserver?.disconnect();
   arrivalMotion?.cancel();
-  if (viewTransition || pageFades.length) changeRoute();
+  if (pageFades.length) changeRoute();
 });

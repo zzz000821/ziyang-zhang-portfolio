@@ -352,26 +352,6 @@ body { line-height: 1.67; }
   .site-click-spark { animation: click-spark .52s ease-out both; }
   #viewer[open] { animation: gallery-open 250ms cubic-bezier(.2, .65, .28, 1) both; }
   #viewer[open]::backdrop { animation: gallery-backdrop 220ms ease-out both; }
-
-  [data-view-transition] .top { view-transition-name: portfolio-nav; }
-  ::view-transition { pointer-events: none; }
-  ::view-transition-group(root),
-  ::view-transition-group(portfolio-nav) {
-    animation-duration: 540ms;
-    animation-timing-function: cubic-bezier(.28, .62, .27, 1);
-  }
-  ::view-transition-old(root) { animation: soft-route-out 540ms linear both; }
-  ::view-transition-new(root) { animation: soft-route-in 540ms linear both; }
-}
-@keyframes soft-route-out {
-  0% { opacity: 1; transform: translateY(0); animation-timing-function: ease-in; }
-  35% { opacity: .78; transform: translateY(-7px); }
-  68%, 100% { opacity: 0; transform: translateY(-17px); }
-}
-@keyframes soft-route-in {
-  0%, 23% { opacity: 0; transform: translateY(22px); animation-timing-function: ease-out; }
-  55% { opacity: .62; transform: translateY(9px); animation-timing-function: cubic-bezier(.22, .65, .3, 1); }
-  100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes gallery-open {
   from { opacity: 0; transform: translateY(10px) scale(.98); }

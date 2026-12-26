@@ -13,7 +13,7 @@ export async function loadStationModel(parse, onProgress){
   return {name,length,start};
  });
  const abort=new AbortController();
- async function readPart({name,length,start},onBytes,retry=false){
+ async function readPart({name,length,start},onBytes,retryFrom){
   const connection=new AbortController();
   const stop=()=>connection.abort(abort.signal.reason);
   abort.signal.addEventListener('abort',stop,{once:true});
@@ -25,11 +25,19 @@ export async function loadStationModel(parse, onProgress){
   resetIdleTimer();
   let reader;
   try{
-   const response=await fetch(new URL(name,path),{signal:connection.signal,cache:retry?'reload':'default'});
+   const resume=retryFrom>0&&retryFrom<length;
+   const response=await fetch(new URL(name,path),{
+    signal:connection.signal,
+    cache:retryFrom===undefined?'default':'reload',
+    headers:resume?{Range:`bytes=${retryFrom}-`}:undefined
+   });
    if(!response.ok||!response.body)throw Error('无法读取车站模型 '+name+'（HTTP '+response.status+'）');
+   if(response.status===206&&(!resume||response.headers.get('Content-Range')!==`bytes ${retryFrom}-${length-1}/${length}`)){
+    throw Error('车站模型续传范围异常 '+name);
+   }
    resetIdleTimer();
    reader=response.body.getReader();
-   let written=0;
+   let written=response.status===206?retryFrom:0;
    for(;;){
     const {done,value:bytes}=await reader.read();
     if(done)break;
@@ -61,7 +69,7 @@ export async function loadStationModel(parse, onProgress){
     await readPart(part,countBytes);
    }catch(error){
     if(abort.signal.aborted)throw error;
-    await readPart(part,countBytes,true);
+    await readPart(part,countBytes,highWaterMark);
    }
   }
  }

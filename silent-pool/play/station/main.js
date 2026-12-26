@@ -1,4 +1,4 @@
-import {loadStationModel} from './load-station.js?v=2';
+import {loadStationModel} from './load-station.js?v=3';
 import * as THREE from 'three';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {DRACOLoader} from './vendor/DRACOLoader.js';
